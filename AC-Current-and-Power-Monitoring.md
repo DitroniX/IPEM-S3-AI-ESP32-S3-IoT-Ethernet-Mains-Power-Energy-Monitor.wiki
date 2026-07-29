@@ -1,0 +1,125 @@
+AC Mains Current on the **IPEM S3-AI**, is safely monitored using an inductive non-direct connection method. 
+
+## Current Measurement and Cables
+
+AC Current measurement is provided via CT Current Clamps, Current Transformers, or Rogowski Coils.  This electrical 'signal' is then passed to the ATM90E36, via a cable.  
+
+The ATM90E36 has seven ADC's which are analogue to digital convertors.  These convert the analogue signals into digital signals which the ATM chip can then process and produce meaningful information.
+
+* Four ADC's for AC current (Current 1, 2, 3 and N)
+* Three ADC's for AC voltage (Voltage 1, 2 and 3).
+
+![ATM90E36 has seven ADC's](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/ATM90E36A%20Block%20Diagram.png)
+
+### CT Clamps or Current Transformers
+
+ADC's measure only voltage, so the electrical current, that is produced by the CT Clamp, or Current Transformer, needs to be 'converted' into a voltage through what is called a Burden resistor. 
+
+The IPEM, and EPEM, series all have Burden resistors on the boards, (and NOT in the CT Clamp), which means that the cable from the CT Clamp, or Current Transformer, carries only low level current.   
+
+#### Ratings
+
+Due to the design nature of CT Clamps, they contain a ferrite core inside.  This ferrite core provides high accuracy for energy measurements from 0 to around 100A (although higher currents clamps are available).
+
+It is important to use a correctly rated CT clamp. A 100A clamp can be used to measure very low currents, up to 100A.  
+
+A 20A CT clamp, for example, can measure very low currents, up to 20A.  Measuring higher current will cause saturation of the ferrite core and incorrect measurements.  For this reason, 100A CT clamps are ideal for most installations.
+
+#### Cables
+
+CT Clamps cable is typically around 1M in length.
+
+Current can travel over long cables, which means you can safely extend the CT Cable up to around 100 metres.
+
+The ideal cable, if available, is twisted pairs, as you would find in standard networking CAT5e cable.  You can even use one pair for each CT clamp.  Thus a single CAT5e cable with it's four twisted pairs, allows you to connect four CT clamps.
+
+If you are able to use CAT5e Screened, this would also help keep away any stray electrical  (electromagnetic), noise.  It also helps to stop the cables acting like long antennas.
+
+### Rogowski Coils
+
+Unlike most CT Clamps, which are effectively transformers, Rogowski Coils are open air-cored loops.
+
+Rogowski Coils directly produce a voltage proportional to the rate of change of the primary current.  This is known as *di/dt*.
+
+#### Ratings
+
+The open-loop nature of Rogowski coils makes them more prone to electromagnetic interference, potentially affecting measurement accuracy.  
+
+The open-loop nature of Rogowski coils, and lack of magnetic core, also means they do not saturate at high currents (unlike CT clamps).  This makes them ideal for very high current monitoring and fault monitoring.
+
+Flexible Rogowski coils have very low internal resistance and the voltage output is low level.  For this reason, no Burden resistors are used and the ATM90E36 ADC directly measures the Rogowski voltage.
+
+#### Cables
+
+Rogowski coil cables are typically up to around 5 metres. 
+
+It is possible to extend the cables, using shielded twisted pair cables and ideally using low resistance, butt splice, inline, connectors.
+
+Cable lengths up to around 50 metres are shown but this depends on the installation.
+
+### Deriving Power 
+
+In order to derive the Power (P), you need both Current (I) and Voltage (V).  Power is measure in Watts.
+
+The simple formula being P = I x V.  
+
+Example being   240V x 0.5A = 120W
+
+The [mains voltage](https://github.com/DitroniX/IPEM-Plus-ESP32-C5-LoRa-LoRaWAN-IoT-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input ) is derived from safely sensing the mains AC voltage using a 'step-down' transformer, which importantly provides Galvanic Isolation and reduces the voltage from say 240V, down to 12V AC RMS.   A practical example is using a typical bell transformer.
+
+Once we have the AC Voltage, we then monitor the AC Current, which in most home installations, is using a CT Clamp.
+
+The two (AC Voltage and Current), are fed into **IPEM Plus** at a low level (0 to 3.3V AC) and using the special accurate ATM90E36 device on the board, it is able to provide all the calculations and data, which in turn, is send via SPI to the ESP32-C5 MCU.
+
+### Phasing
+
+When measuring AC. we are looking at an Alternating Current.  So we must ensure that the same 'phase' of AC is measured in both Voltage and Current.   If not, then the resulting power direction flow, could be 180 degrees out. 
+
+If you find that import and export values are the wrong way, simply either reverse (rotate), the CT clamp(s), or reverse the AC input to the board.
+
+The same applies to when measuring split, or three phase supplies.   You need to measure BOTH the current and voltages on EACH phase.  So that the align with each other.
+
+![Sinewave Plot](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/AC%20Three%20Phase%20Sinewave%20Plot.jpg)
+
+
+### CT (Current Transformer) - Home and Office
+
+This typically is by using a CT (Current Transformer), Current Clamp which can measure up to around 100A.   This normally is a split core, such as using the popular YHDC SCT-013 100A-50mA.
+
+Clip on Current Transformers are non-invasive current sensing and are suitable for whole-house, multi-circuit, or solar monitoring.
+
+![YHDC SCT-013 100A-50mA](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/YHDC%20SCT-013%20100A-50mA.JPG)
+
+The YHDC CT Clamps are available in a number of current ranges. although the 100A-50mA works well in most installations.
+
+Example Installation using YHDC SCT-013 100A-50mA.
+
+[Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/SCT013-000-100A-50mA.pdf)
+
+![IPEM Plus with YHDC SCT-013 100A-50mA](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-A%20Clamp%20connected%20to%20Consumer%20Unit%20Tails.jpg)
+
+Other CT Clamps are available.  It is important to get the right range Current v Voltage output.
+
+### Split core current transformers, or Rogowski - Commercial and Industrial
+
+For for larger solar farms, commercial and industrial currents, heavy duty split core current transformers, or Rogowski.
+
+The advantages of Rogowski coils, is that that are flexible air-core sensors, providing a wider, non-saturating range, ease of installation, and excellent high-frequency response.6
+
+**Part# PA3202NL**
+
+These allow for the cable to pass through the center hole. As such, installation is not as easy as the clip on CT clamps. However, they are smaller and should fit inside the consumer unit, so on separate circuits.
+
+Through Hole Current Transformers are non-invasive current sensing and are suitable for whole-building, industrial, multi-circuit, or solar monitoring.
+
+[PA3202NL Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/PA320xNL_Series_DS.pdf)
+
+![PA3202NL](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/PA3202NL%20Transformer%20Pulse%20Electronics.jpg)
+
+**Rogowski Flexible Current Transformer Example**
+
+These flexible current transformers are generally used for high current measuring and are not that ideal for typical domestic or offices etc. due to the size.
+
+Rogowski Current Transformers are non-invasive current sensing and are suitable for whole-building, industrial, multi-circuit, or solar monitoring.
+
+![Rogowski](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Rogowski%20Current%20Transofrmer%20Coil.jpg)
