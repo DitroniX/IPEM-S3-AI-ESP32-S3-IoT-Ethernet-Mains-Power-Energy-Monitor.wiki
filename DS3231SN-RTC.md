@@ -1,0 +1,40 @@
+The **IPEM S3-AI** includes an Analog Devices / Maxim DS3231SN RTC.
+
+* Extremely Accurate Real Time Clock
+* Compensates for Leap-Years
+* Battery Back Up Option
+* Integrated Temperature Compensated Built-in 32 kHz Crystal Oscillator
+* I2C Commands
+* Supported by Various Libraries
+
+The DS3231 can optionally have a battery connected to the RTC connector in order to maintain Date/Time when power is interrupted.
+
+It includes clocks, timers, and alarms which is ideal when data logging and time stamping.
+
+Temperature sensor which can be read using a library
+
+Alarms can be used for periodic tasks, or one-time alerts.
+
+### Datasheet
+
+[DS3231 Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/DS3231SN%20Accurate%20RTC%20Datasheet.pdf)
+
+### I2C
+
+Control of the DS3231 is via I2C.  The address is 0x68.
+
+### GPIO
+
+The /INT-SQW output, from the DS3231 Pin 3, is connected to GPIO1.  This is pulled HIGH by default.
+
+This outputs primary function is an Active LOW Interrupt output which the timekeeping registers can activate if the alarm is enabled.
+
+
+### Battery Backup
+
+You may optionally connect a 3V coin cell battery such as a CR2032.  
+
+The battery connector is a JST-BM02B-SRSS-TB(LF)(SN).  This is the same type (JST SH), such as used on the Raspberry Pi 5.  This is a 1mm x 2.
+
+
+
