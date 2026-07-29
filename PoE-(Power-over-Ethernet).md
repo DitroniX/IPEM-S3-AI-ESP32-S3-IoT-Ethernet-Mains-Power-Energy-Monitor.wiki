@@ -11,7 +11,7 @@ This on-board power supply allows the board to be completely powered from an ext
 
 The **IPEM S3-AI** PoE is isolated, which means the external PoE (Power-Over-Ethernet), supply which is connected to the Ethernet port, is completely isolated from the **IPEM S3-AI** boards 3V3 and ground.
 
-The board PoE is completely isolated found ground and any protective earth, through an on-board transformer.
+The board PoE is completely isolated from ground and any protective earth, through an on-board transformer.
 
 ## PoE Ethernet Pin Connections
 
