@@ -29,9 +29,9 @@ The default board jumpers are those that relate to Single Phase, three Current i
 
 _Info to Follow_
 
-## DUAL ATM90E32AS
+## ATM90E36A
 
-The **IPEM S3-AI** has an ATM90E36A Mains monitoring device.
+The **IPEM S3-AI** has an ATM90E36A Mains monitoring device which monitors the mains voltage and current.
 
 ## Voltage
 
