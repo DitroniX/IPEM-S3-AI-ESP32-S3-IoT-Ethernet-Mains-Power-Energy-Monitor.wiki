@@ -27,13 +27,11 @@ The first thing you will need to do is power the board.  This can be from any of
 
 The default board jumpers are those that relate to Single Phase, three Current input operation.
 
-![IPEM SIX - Baseline Default Jumpers Single Phase](https://github.com/DitroniX/IPEM-SIX-ESP32C5-ATM90E32-IoT-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20SIX%20-%20Baseline%20Default%20Jumpers%20Single%20Phase.png)
+_Info to Follow_
 
 ## DUAL ATM90E32AS
 
-The **IPEM SIX** has TWO independent ATM90E32AS Mains monitoring devices.  
-
-Although these share the same mains AC sense inputs, the current monitoring is totally independent, so 2 Banks of 3 current inputs = 6 Inputs.
+The **IPEM S3-AI** has an ATM90E36A Mains monitoring device.
 
 ## Voltage
 
