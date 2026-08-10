@@ -1,5 +1,20 @@
 The **IPEM S3-AI** has been designed to be flexible and whilst providing Energy Monitoring functionality, it also has many options for experimenting.
 
+## AC Monitoring
+All AC Mains is safely and galvanically isolated using a low voltage transformer. Examples are bell transformers.
+
+Supports AC Monitoring Around The [World](https://en.wikipedia.org/wiki/Mains_electricity_by_country)
+Europe and UK which typically is 230 V @ 50 Hz
+
+With ranges around 216 V to 253 V
+USA and Canada which typically is 120 V or 230 V @ 60 Hz
+
+With ranges around 114 V to 126 V
+Japan which typically is 100 V @ 50 Hz or 60 Hz
+
+Eastern Japan is 50 Hz, and Western Japan is 60 Hz
+World typically is 220V-240 V @ 50 Hz
+
 ## AC Voltage Inputs
 
 The boards have a four input terminal block, which allows you to provide a _low voltage_ AC 'signal' which is used by the ATM90E36, to synchronise the mains electricity sinewave and determine the flow of energy, i.e. import and export.
