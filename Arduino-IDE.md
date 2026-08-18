@@ -17,16 +17,19 @@ You may also power the board from the external DC input 5-20V, and safely plug i
 
 ### Connect the Board
 
-Select the COM Serial port and then Search the ESP32-S3 device.
+Use the Type C USB.  This is connected to the on-board UART.  The port will provide both a COM port and allow you to display the serial print output with Arduino IDE.
 
-Normal use is the right hand Type C USB.  This is connected to the on-board UART.  The port will provide both a COM port and allow you to display the serial print output with Arduino IDE.
+![ESP32S3 Dev Module](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Arduino%20S3.png)
+
 
 ### Select the Board
 
 Set the BOARD to any **ESP32-S3**.  Example board options include:
 	 
- 1. ESP32S3 Dev Board
-
+  - Set the BOARD to Use ESP32S3 Dev Module (or similar).
+  - You can also set the BAUD rate up to 921600 to speed up flashing.
+  - The SDK does NOT need external power to flash.  It will take Power from the USB 5V.
+  - The Serial Monitor is configured for BAUD 115200
 
 ### Good to start coding
 
