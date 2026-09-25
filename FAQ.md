@@ -78,6 +78,16 @@ Yes, they both are, selectable inputs via jumpers, for each channel.
 See this video.  Although it is for the IPEM SIX, the functionality, and settings, is the same.
 https://www.youtube.com/watch?v=qVG5GQhBSsg&t=360s
 
+## Do I have to use the SCT-013-100 100A/50mA?
+
+Absolutely not. This CT is simply the CT I use a as a baseline and for testing.   
+
+You could use other CT, of different makes and current ranges.   
+
+The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suite the CT in use.
+
+For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
+
 ## Is the ATM Warning Out connected to a GPIO?
 
 Yes, ATM WO pin 29, is connected to the ESP32-S3 GPIO 46.  With a pull down.
