@@ -67,3 +67,40 @@ However, I know other IPEM E36 boards have been used for this.
 
 Also Professor Busvelle, Universite de Toulon, also used the IPEM E36 during an in-depth investigation.  Details can be found [here.](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Non%E2%80%90intrusive-load-monitoring-(NILM))
 
+## Can the board switch between normal ATM90E36A register mode (RMS, P/Q/S, PF, harmonics, etc.) and raw ADC DMA mode in software without hardware modification?
+
+Yes, you can using the ATM DMA Pin 36, and connected ESP32_S3 GPIO 42.
+
+## Are both standard CTs such as SCT-013-100 100A/50mA and Rogowski coils supported on the current S3-AI hardware? 
+
+Yes, they both are, selectable inputs via jumpers, for each channel.
+
+See this video.  Although it is for the IPEM SIX, the functionality, and settings, is the same.
+https://www.youtube.com/watch?v=qVG5GQhBSsg&t=360s
+
+## Is the ATM Warning Out connected to a GPIO?
+
+Yes, ATM WO pin 29, is connected to the ESP32-S3 GPIO 46.  With a pull down.
+
+## What is the maximum current of the OPTO output?
+
+The OPTO is a PC817C and has a maximum collector current (Ic), of 50mA
+
+## Can I use the ADC input as a means of control?
+
+Absolutely, the ADS1115 can be used as a 'binary' input, or a voltage input.  
+
+## What is the ADC voltage input range?
+
+The ADC input is controllable.  0 to 3V3, or 0 to 75V maximum.
+
+## Can the ADC monitor AC and DC?
+
+Yes, you can sample either AC or DC, using the ADS1115 16bit ADC.
+
+
+
+
+
+
+
