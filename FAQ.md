@@ -98,6 +98,26 @@ The ADC input is controllable.  0 to 3V3, or 0 to 75V maximum.
 
 Yes, you can sample either AC or DC, using the ADS1115 16bit ADC.
 
+## What is the PoE voltage range?
+
+Whilst the nominal voltage is 48V DC, the Voltage range of the PoE is typically 37V to 57V.   The dropout voltage is around 32V.
+
+## Is the Ethernet and ATM device on different SPI ports?
+
+Yes they are of different SPI ports, and so run independently.  This is also important for ESPHome users.
+
+## Do I need a battery on the DS3231SN RTC?
+
+No, this is optional.  It enables the RTC to maintain time and date, upon power fail.
+
+## Can I monitor the RTC /INT on the ESP32-S3?
+
+Yes the DS3231SN /INT, pin 3, is connected to the ESP32-S3 GPIO 41
+
+
+
+
+
 
 
 
