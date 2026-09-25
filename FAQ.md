@@ -84,7 +84,15 @@ Absolutely not. This CT is simply the CT I use a as a baseline and for testing.
 
 You could use other CT, of different makes and current ranges.   
 
-The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suite the CT in use.
+The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suite the CTs in use.
+
+For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
+
+## Can I have different CT's on the inputs
+
+You could, although the ideal is to use the same brand and type.
+
+The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suite the CTs in use.
 
 For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
 
@@ -99,6 +107,8 @@ The OPTO is a PC817C and has a maximum collector current (Ic), of 50mA
 ## Can I use the ADC input as a means of control?
 
 Absolutely, the ADS1115 can be used as a 'binary' input, or a voltage input.  
+
+Just read the ADC input an apply your firmware logic as needed.
 
 ## What is the ADC voltage input range?
 
