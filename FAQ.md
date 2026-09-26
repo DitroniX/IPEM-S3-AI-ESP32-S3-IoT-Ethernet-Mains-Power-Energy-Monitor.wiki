@@ -5,7 +5,7 @@
 
 ## What Voltage range can the board can be powered from?
 
-IPEM S3~Ai can be powered from a voltage range, 5V through to 20V, with an absolute maximum voltage of 35V DC, or RMS AC.
+IPEM S3~Ai can be powered from a voltage range, 5V through to 20V, with an absolute maximum voltage of 32V DC, or RMS AC.
 
 ## Are all current inputs to the ATM90E36A available.
 
