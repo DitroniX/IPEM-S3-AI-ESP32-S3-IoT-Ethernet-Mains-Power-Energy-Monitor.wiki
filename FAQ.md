@@ -102,7 +102,7 @@ Yes, ATM WO pin 29, is connected to the ESP32-S3 GPIO 46.  With a pull down.
 
 ## What is the maximum current of the OPTO output?
 
-The OPTO is a PC817C and has a maximum collector current (Ic), of 50mA
+The OPTO is a PC817C and has a absolute maximum collector current (Ic), of 50mA
 
 ## Can I use the ADC input as a means of control?
 
