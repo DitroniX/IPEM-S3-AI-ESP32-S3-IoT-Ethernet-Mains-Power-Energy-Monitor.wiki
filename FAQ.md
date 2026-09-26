@@ -116,7 +116,7 @@ The ADC input is controllable.  0 to 3V3, or 0 to 75V maximum.
 
 ## Can the ADC monitor AC and DC?
 
-Yes, you can sample either AC or DC, using the ADS1115 16bit ADC.
+Yes, and no.  Providing the AC negative is ABOVE ground then it will be OK.
 
 ## What is the PoE voltage range?
 
