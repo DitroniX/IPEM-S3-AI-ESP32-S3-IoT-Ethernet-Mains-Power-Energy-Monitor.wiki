@@ -4,32 +4,32 @@
 
 ![IPEM S3AI Pin Matrix - Pin Order](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/EPEM%20S3%20AI%20Pin%20Matrix%20-%20Pin%20Order.png)
 
-### SPI ATM (ATM90E36A)
+### SPI ATM (ATM90E36A, MicroSD, Expansion Port)
 
 * ATM_MOSI GP6
 * ATM_MISO GP5
 * ATM_SCLK GP7
+
+## Other Related for ATM90E36A
+
 * /ATM_CS GP4
-
-## Other Related
-
-* ATM_RST GP16
+* /ATM_RST GP16
 * ATM_IRQ0 GP38
 * ATM_IRQ1 GP1
 * ATM_DMA GP42
-* ATM_WO GP40 (On PreProd version GP46)
+* ATM_WO GP40 (On Pre-Prod version GP46)
 
 ### SPI ETH (Ethernet)
 
 * ETH_MOSI GP11
 * ETH_MISO GP13
 * ETH_SCLK GP12
-* /ETH_CS GP10
 
 ## Other Related
 
-* ETH_RST GP15
-* ETH_INT GP14
+* /ETH_CS GP10
+* /ETH_RST GP15
+* /ETH_INT GP14
 
 ### I2C
 
@@ -49,7 +49,8 @@
 
 ### GPIO
 
-External GPI2
+* External GPI2
+* GP46
 
 ### LEDs
 
@@ -63,6 +64,15 @@ External GPI2
 ### MicroSD SPI (On SPI ATM)
 
 * /SD_CS GP21
+
+### DS3231SN
+
+* /DS_INT
+
+### ADS1115 
+
+* /ADC_ALRT GP47
+
 
 
 
