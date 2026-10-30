@@ -1,5 +1,14 @@
 The **IPEM S3-AI** I2C Bus is used for the below devices, along with whatever is connected to the expansion port.
 
+[Port Details](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix)
+
+### I2C
+
+* SDA GP8
+* SCL GP9
+
+### Scan
+
 Scanning I2C Bus for Devices for Auto Configuration ...
 
  I2C Possible Device(s) found at Address:
@@ -10,4 +19,4 @@ Scanning I2C Bus for Devices for Auto Configuration ...
  * Hex 0x58 (88)         EEPROM
  * Hex 0x68 (104)        DS3231SN Accurate RTC
 
- I2C Bus Scan Complete
+ I2C Bus Scan Complete](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix)
