@@ -73,3 +73,41 @@
 
 * /ADC_ALRT GP47
 
+## Complete functional GPIO mapping comparison Pre-Prod and Production
+
+| ESP32 GPIO | Pre-Production (No PoE .102) function/net | Production (.103 Onwards) function/net |
+|---:|---|---|
+| 0 | PGM | PGM |
+| 1 | ATM_IRQ1 | ATM_IRQ1 |
+| 2 | GPIO2 | GPIO2 |
+| 3 | EXT_CS | EXT_CS |
+| 4 | ATM_CS | ATM_CS |
+| 5 | ATM_MISO | ATM_MISO |
+| 6 | ATM_MOSI | ATM_MOSI |
+| 7 | ATM_SCLK | ATM_SCLK |
+| 8 | SDA | SDA |
+| 9 | SCL | SCL |
+| 10 | ETH_CS | ETH_CS |
+| 11 | ETH_MOSI | ETH_MOSI |
+| 12 | ETH_SCLK | ETH_SCLK |
+| 13 | ETH_MISO | ETH_MISO |
+| 14 | ETH_INT | ETH_INT |
+| 15 | ETH_RST | ETH_RST |
+| 16 | ATM_RST | ATM_RST |
+| 17 | RS485_TXD | RS485_TXD |
+| 18 | RS485_RXD | RS485_RXD |
+| 19 | USBN | USBN |
+| 20 | USBP | USBP |
+| 21 | /SD_CS | /SD_CS |
+| 35–37 | Module symbol marks unavailable/NC | Same |
+| 38 | ATM_IRQ0 | ATM_IRQ0 |
+| 39 | OPTO_PWM-TCK | OPTO_PWM |
+| **40** | **TDO** | **ATM_WO** |
+| 41 | DS_INT-TDI | DS_INT |
+| 42 | ATM_DMA-TMS | ATM_DMA |
+| 43 | USB_TXD / UART0 TX | Same |
+| 44 | USB_RXD / UART0 RX | Same |
+| 45 | RS485_EN | RS485_EN |
+| **46** | **ATM_WO** | **GP46** |
+| 47 | ADC_ALRT | ADC_ALRT |
+| 48 | LED_RGB | LED_RGB |
