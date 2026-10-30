@@ -73,6 +73,10 @@
 
 * /ADC_ALRT GP47
 
+## JTAG Header
+
+Removed in production version.  Only on Pre-Prod version.
+
 ## Complete functional GPIO mapping comparison Pre-Prod and Production
 
 | ESP32 GPIO | Pre-Production (No PoE .102) function/net | Production (.103 Onwards) function/net |
