@@ -1,5 +1,7 @@
 The **IPEM S3-AI** has an on-board Power-Over-Ethernet (PoE), Switch mode power supply.
 
+_PoE not enabled on the Pre-Production Version of the board._
+
 ## Power Source
 
 This on-board power supply allows the board to be completely powered from an external PoE 48V DC source.   The power source could be derived from:
