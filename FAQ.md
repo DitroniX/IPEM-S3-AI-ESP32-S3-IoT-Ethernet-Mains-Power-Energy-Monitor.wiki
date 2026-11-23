@@ -11,6 +11,12 @@ IPEM S3~Ai can be powered from a voltage range, 5V through to 20V, with an absol
 
 Yes, all FOUR current inputs are available from the terminal blocks.  So I1, I2, I3 (for the 1, 2 or 3 phases), and I4 (which is neutral on three phase).
 
+## Can I monitor Neutral
+
+All the IPEM ATM90E36A boards include the Neutral monitoring.  This IPEM S3AI is included.
+
+You can thus monitor full 3 phase, with Neutral, or Split (2) phase, with Neutral.
+
 ## Does the ATM90E36A share its SPI port?
 
 Not in the default board use case, so allowing the ATM to operate at full DMA mode.  
