@@ -90,7 +90,7 @@ Absolutely not. This CT is simply the CT I use a as a baseline and for testing.
 
 You could use other CT, of different makes and current ranges.   
 
-The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suite the CTs in use.
+The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suit the CTs in use.
 
 For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
 
@@ -98,7 +98,7 @@ For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3
 
 You could, although the ideal is to use the same brand and type.
 
-The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suite the CTs in use.
+The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suit the CTs in use.
 
 For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
 
