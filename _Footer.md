@@ -1,3 +1,4 @@
+[IPEM S3-AI project README](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/README.md)
 
 ## **Further Information**
 
