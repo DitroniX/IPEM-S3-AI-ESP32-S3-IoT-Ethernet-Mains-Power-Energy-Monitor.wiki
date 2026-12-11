@@ -93,3 +93,5 @@ The main process typically used for publishing data (internally or externally), 
 - [Expansion ports and pinouts](https://ditronix.github.io/projects/ipem-s3-ai/Expansion-Ports-and-Pinouts.html)
 - [I²C](https://ditronix.github.io/projects/ipem-s3-ai/I2C.html)
 - [Power over Ethernet](https://ditronix.github.io/projects/ipem-s3-ai/PoE-(Power-over-Ethernet).html)
+
+[DitroniX Home Assistant and ESPHome documentation](https://ditronix.github.io/projects/home-assistant/)

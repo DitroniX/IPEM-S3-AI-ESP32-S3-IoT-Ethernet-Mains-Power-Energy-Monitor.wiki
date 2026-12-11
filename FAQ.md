@@ -140,13 +140,4 @@ No, this is optional.  It enables the RTC to maintain time and date, upon power 
 
 Yes the DS3231SN /INT, pin 3, is connected to the ESP32-S3 GPIO 41
 
-
-
-
-
-
-
-
-
-
-
+[DitroniX Home Assistant and ESPHome documentation](https://ditronix.github.io/projects/home-assistant/)

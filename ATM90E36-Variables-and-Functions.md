@@ -12,7 +12,7 @@ An existing library of ATM90E36 functions will be taken from my [IPEM FLIX](http
 
 ## Home Assistant
 
-The existing IPEM/EPEM (ESPHome Components) [Home Assistant integrations](https://github.com/DitroniX/Home-Assistant-Dev) are being updated.  This is another basic example [IPEM Example](https://github.com/DitroniX/IPEM-IoT-Power-Energy-Monitor/tree/main/Code/Home%20Assistant)  
+The existing IPEM/EPEM (ESPHome Components) [Home Assistant integrations](https://ditronix.github.io/projects/home-assistant/) are being updated.  This is another basic example [IPEM Example](https://github.com/DitroniX/IPEM-IoT-Power-Energy-Monitor/tree/main/Code/Home%20Assistant)
 
 *Although the 'ESPHome Component' route works, any help would be appreciated to integrate this in the main HA Build.*
 
