@@ -1,4 +1,4 @@
-[Project README](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/README.md) · [Hardware specifications](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/README.md#hardware-specifications)
+[Project documentation](https://ditronix.github.io/projects/ipem-s3-ai/) · [Hardware specifications](#hardware-specifications)
 
 This page covers the IPEM S3-AI board interfaces and the measurements available from its ATM90E36A meter.
 
@@ -84,6 +84,67 @@ The main process typically used for publishing data (internally or externally), 
     -   Harmonic Power
     -   Power Factor
     -   Phase Angle
+
+## Hardware specifications
+
+Production board revision 1.2611.104.
+
+ - **Espressif ESP32-S3-WROOM-1U-N16R8**
+	 - Xtensa® dual-core 32-bit LX7 microprocessor (Clock frequency up to 240 MHz)
+	 - ESP32-S3-WROOM-1U-N16R8
+	 - Edge AI and AIoT Computing Applications
+	 - Dedicated vector instructions designed to accelerate neural network (NN)
+	 - 16 MB Quad SPI Flash and 8 MB PSRAM (Pseudo Static RAM)
+	 - 512 KB SRAM and 384 KB ROM
+	 - 2.4 GHz Wi-Fi (802.11 b/g/n up to 150 Mbps), Bluetooth®  and Bluetooth 5 Low Energy (LE), with long-range support
+	 - AI Acceleration vector instructions that accelerate neural network computing and signal processing workloads
+	 - Ultra-Low Power (ULP) Co-processor allows the module to remain in deep sleep while performing simple tasks, preserving battery life
+
+ - **Microchip ATM90E36A**
+	 - High-performance poly-phase energy metering
+	 - Wide Dynamic Range 6000:1
+	 - Supports 3-phase 4-wire, 3-phase 3-wire, 2-phase, split-phase systems and singles phases
+	 - High Accuracy Measuring active energy to within ±0.1% and reactive energy to ±0.2%
+
+ - **Ethernet (on Dedicated SPI Port)**
+	 -   W5500 - Ethernet Controller with Full TCP/IP Stack
+	 -   SI3402 - Isolated IEEE 802.3af Type 1 PoE
+
+ - **RS-485 / DMX / MODBUS**
+	 - CS48520AD - High-speed, half-duplex RS-485
+	 - For local data gathering and interfacing
+	 - For connection to other site equipment and sensors
+
+ - **Real Time Clock**
+	 - DS3231SN - Accurate RTC (with optional Battery Backup)
+
+ - **MicroSD**
+	 - On-board MicroSD Holder (Board Underside)
+
+ - **OPTO Output**
+	 - Galvanically Isolated Output
+
+ - **OneWire**
+   - Powered DS18B20 support on GPIO39 (OPTO_PWM) with jumper selection and an external pull-up.
+   - See the [OneWire setup](https://ditronix.github.io/projects/ipem-s3-ai/Interfaces-and-Measurements.html#onewire-and-the-optopwm-connector) for wiring and jumper settings.
+
+ - **I²C peripherals**
+   - TMP102 board temperature sensor and 24C64 EEPROM, alongside the ADS1115 and DS3231SN.
+   - OLED connection on GP8 (SDA) and GP9 (SCL) for a compatible optional display.
+
+ - **ADS1115**
+	 - DC Voltage Sensing
+	 - Jumper-selectable 0–3.3 V analog input or 5–75 V DC sensing on ADC3
+
+ - **Board Power**
+	 - USB C 5V
+	 - DC Input 5-20V
+	 - AC Input 8–19 V RMS
+	 - PoE 37–57 V DC operating range
+
+ - **DIN Mountable**
+	 - External Interface (12W)
+	 - SPI Interface (6W)
 
 ## Related wiki pages
 
