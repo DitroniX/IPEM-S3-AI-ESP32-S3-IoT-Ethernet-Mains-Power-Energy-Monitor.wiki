@@ -71,7 +71,7 @@ Not that I am aware (yet), and also on the IPEM S3-AI as it is so new.
 
 However, I know other IPEM E36 boards have been used for this.  
 
-Also Professor Busvelle, Universite de Toulon, also used the IPEM E36 during an in-depth investigation.  Details can be found [here.](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Non%E2%80%90intrusive-load-monitoring-(NILM))
+Also Professor Busvelle, Universite de Toulon, also used the IPEM E36 during an in-depth investigation.  Details can be found [here.](https://ditronix.github.io/projects/ipem-s3-ai/Non%E2%80%90intrusive-load-monitoring-(NILM).html)
 
 ## Can the board switch between normal ATM90E36A register mode (RMS, P/Q/S, PF, harmonics, etc.) and raw ADC DMA mode in software without hardware modification?
 

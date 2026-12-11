@@ -92,4 +92,4 @@ The main process typically used for publishing data (internally or externally), 
 - [ATM90E36A registers](https://ditronix.github.io/projects/ipem-s3-ai/ATM90E36A-Registers.html)
 - [Expansion ports and pinouts](https://ditronix.github.io/projects/ipem-s3-ai/Expansion-Ports-and-Pinouts.html)
 - [I²C](https://ditronix.github.io/projects/ipem-s3-ai/I2C.html)
-- [Power over Ethernet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/PoE-(Power-over-Ethernet))
+- [Power over Ethernet](https://ditronix.github.io/projects/ipem-s3-ai/PoE-(Power-over-Ethernet).html)
