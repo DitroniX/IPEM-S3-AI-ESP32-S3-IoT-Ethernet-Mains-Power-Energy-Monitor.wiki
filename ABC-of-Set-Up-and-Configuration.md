@@ -24,7 +24,7 @@ These measurement options are through a combination of
 
 ## Accurate Monitoring
 
-In order to accurately monitor both the AC Voltage and Current, the **IPEM S3-AI** incorporates a dedicated [ATM90E36A](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) high-performance, poly-phase energy metering IC designed for precise AC mains power monitoring.
+In order to accurately monitor both the AC Voltage and Current, the **IPEM S3-AI** incorporates a dedicated [ATM90E36A](https://ditronix.github.io/projects/ipem-s3-ai/ATM90E36-Variables-and-Functions.html) high-performance, poly-phase energy metering IC designed for precise AC mains power monitoring.
 
 The **IPEM S3-AI** board interfaces the ATM90E36A, at the correct electrical levels, in order that it performs with the accuracy of your property electric meter.  Data is then collected via the ESP32-S3 and sent out, via Wi-Fi, Ethernet or RS485 to your Home Automation, or other IoT system in use.
 
@@ -41,7 +41,7 @@ The **IPEM Plus** board has the following inputs:
 
 ## Mains Voltage
 
-The [Mains AC Voltage sensing Inputs](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input) are used to sense:
+The [Mains AC Voltage sensing Inputs](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html) are used to sense:
  - Mains Voltage (i.e. 110V, 240V)
  - Mains Frequency (i.e. 50Hz or 60Hz).
  - Direction of Power Flow (Such as Import or Export).
@@ -59,31 +59,31 @@ Most users use a Bell Transformer, such as a GreenBrook DAT01A. or TLC TC TR7.
 
 When sensing Single phase installation, only V1 is used.  
 
-A [single mains transformer](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input#transformers) is used across all three AC inputs V1, V2, and V3.
+A [single mains transformer](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html#transformers) is used across all three AC inputs V1, V2, and V3.
 
- In this instance, set of '[PCB jumpers](https://github.com/DitroniX/IPEM-Plus-ESP32-C5-LoRa-LoRaWAN-IoT-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations)' are used to 'electrically short' V1, V2 and V3 together.  
+ In this instance, set of '[PCB jumpers](https://ditronix.github.io/projects/ipem-plus/Jumper-Configurations.html)' are used to 'electrically short' V1, V2 and V3 together.  
 
 *NB. You could do the same simply by externally electrically linking V1, V2 and V3.*
 
 ### Split Phase
 
-When sensing Split phase installation, only V1 and V3 are used.   In this instance, set of '[PCB jumpers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations)' are used to correctly configure the unused inputs.
+When sensing Split phase installation, only V1 and V3 are used.   In this instance, set of '[PCB jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html)' are used to correctly configure the unused inputs.
 
-Separate AC inputs are used for each phase, so you need to use [V1 and V3](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input#transformers).  
+Separate AC inputs are used for each phase, so you need to use [V1 and V3](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html#transformers).  
 
 ### Three Phases
 
 When sensing voltages in a Three phase installation, all three AC Voltage inputs are used, V1, V2 and V3.   
 
-In this instance, no '[PCB jumpers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations)' are used.  
+In this instance, no '[PCB jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html)' are used.  
 
-Separate AC inputs are used for each phase, so you need to use [V1, V2 and V3](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input#transformers). 
+Separate AC inputs are used for each phase, so you need to use [V1, V2 and V3](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html#transformers). 
 
 ## Mains Current Monitoring
 
-[Mains AC Current](https://github.com/DitroniX/IPEM-Plus-ESP32-C5-LoRa-LoRaWAN-IoT-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring) is typically monitored via a Current CT Clamp but could equally be a Rogowski Current Transformer (although these are normally used for high current monitoring such as over 150A).
+[Mains AC Current](https://ditronix.github.io/projects/ipem-plus/AC-Current-and-Power-Monitoring.html) is typically monitored via a Current CT Clamp but could equally be a Rogowski Current Transformer (although these are normally used for high current monitoring such as over 150A).
 
-Four Current inputs are provided and each are configured via [PCB Jumpers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations), to configure the type of current sensor.
+Four Current inputs are provided and each are configured via [PCB Jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html), to configure the type of current sensor.
 
 ### Current Clamp or Rogowski Cables
 
@@ -99,7 +99,7 @@ It is also possible to connect a current sensor to each pair, so up to four pair
 
 # Configurations
 
-## [Single Phases](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations#single-phase)
+## [Single Phases](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#single-phase)
 
 Up to 3 individual current inputs on the same installation, such as ring, kitchen and garage.
 
@@ -110,7 +110,7 @@ AC Voltage sense input is from a transformer.
 THREE Current inputs may be used, to CT1, CT2 and CT3
 
 
-## [Two Phase, Dual Phase and Split Phase](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations#split-phase)
+## [Two Phase, Dual Phase and Split Phase](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#split-phase)
 
 Typically for USA i.e. 2 x 110V
 
@@ -118,14 +118,14 @@ AC Voltage sense inputs from transformer, are to V1 and V3.
 
 TWO Current inputs are to CT1 and CT3
 
-## [Three-Phase](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations#three-phase) Three-Wire (3P3W, Y or Δ), Systems (3 x Live)
+## [Three-Phase](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#three-phase) Three-Wire (3P3W, Y or Δ), Systems (3 x Live)
 
 AC Voltage sense inputs from transformer, are to V1, V2 and V3.
 
 THREE Current inputs are to CT1, CT2 and CT3
 
 
-## [Three-Phase](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations#three-phase) Four-Wire (3P4W, Y0, Three Phase Live with Neutral)
+## [Three-Phase](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#three-phase) Four-Wire (3P4W, Y0, Three Phase Live with Neutral)
 
 AC Voltage sense inputs from transformer, are to V1, V2 and V3.
 

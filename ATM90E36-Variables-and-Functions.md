@@ -2,7 +2,7 @@ Below is an example list of the **IPEM S3-AI** variables, which are available fr
 
 ## Basics
 
-In basic terms, you have [Voltage (V)](https://github.com/DitroniX/IPEM-Plus-ESP32-C5-LoRa-LoRaWAN-IoT-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input) and [Current (I)](https://github.com/DitroniX/IPEM-Plus-ESP32-C5-LoRa-LoRaWAN-IoT-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring).  From these, you can easily derive [Power (W)](https://github.com/DitroniX/IPEM-Plus-ESP32-C5-LoRa-LoRaWAN-IoT-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring#deriving-power), via the standard formula P = I x V.
+In basic terms, you have [Voltage (V)](https://ditronix.github.io/projects/ipem-plus/AC-Mains-Voltage-Sense-Input.html) and [Current (I)](https://ditronix.github.io/projects/ipem-plus/AC-Current-and-Power-Monitoring.html).  From these, you can easily derive [Power (W)](https://ditronix.github.io/projects/ipem-plus/AC-Current-and-Power-Monitoring.html#deriving-power), via the standard formula P = I x V.
 
 The direction of AC current flow, determines if you are importing or exporting.
 

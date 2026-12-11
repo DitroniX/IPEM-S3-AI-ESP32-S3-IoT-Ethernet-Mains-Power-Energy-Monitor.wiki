@@ -26,11 +26,11 @@ Most users use a Bell Transformer, such as a GreenBrook DAT01A. or TLC TC TR7.  
 
 ### Jumpers
 
-[Jumpers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations) are used to configure the type of Voltage and current use.
+[Jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html) are used to configure the type of Voltage and current use.
 
 ## AC Current
 
-[AC Current Monitoring](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring)
+[AC Current Monitoring](https://ditronix.github.io/projects/ipem-s3-ai/AC-Current-and-Power-Monitoring.html)
 
 ## Inputs
 

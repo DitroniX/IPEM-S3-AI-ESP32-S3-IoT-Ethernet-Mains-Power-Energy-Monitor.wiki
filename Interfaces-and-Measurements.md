@@ -10,7 +10,7 @@ Rev 1.2611.104 supports a powered DS18B20 on GPIO39 (OPTO_PWM). OneWire and the 
 - Set **JP3 to 1+2** for 3.3 V on OUT2 and **JP2 to 1+2** for GPIO39 data on OUT1.
 - Fit a **1 kΩ to 2.2 kΩ** pull-up between 3.3 V and GP39 data. Check that GP39 idles high with the probe connected.
 
-[Bring-Up Test fixture instructions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test) · [Jumper configurations](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations) · [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix)
+[Bring-Up Test fixture instructions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test) · [Jumper configurations](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html) · [GPIO pin matrix](https://ditronix.github.io/projects/ipem-s3-ai/GPIO-Pin-Matrix.html)
 
 ## RS-485
 
@@ -87,9 +87,9 @@ The main process typically used for publishing data (internally or externally), 
 
 ## Related wiki pages
 
-- [AC mains voltage sense input](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Mains-Voltage-Sense-Input)
-- [AC current and power monitoring](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring)
-- [ATM90E36A registers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers)
-- [Expansion ports and pinouts](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Expansion-Ports-and-Pinouts)
-- [I²C](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/I2C)
+- [AC mains voltage sense input](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html)
+- [AC current and power monitoring](https://ditronix.github.io/projects/ipem-s3-ai/AC-Current-and-Power-Monitoring.html)
+- [ATM90E36A registers](https://ditronix.github.io/projects/ipem-s3-ai/ATM90E36A-Registers.html)
+- [Expansion ports and pinouts](https://ditronix.github.io/projects/ipem-s3-ai/Expansion-Ports-and-Pinouts.html)
+- [I²C](https://ditronix.github.io/projects/ipem-s3-ai/I2C.html)
 - [Power over Ethernet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/PoE-(Power-over-Ethernet))

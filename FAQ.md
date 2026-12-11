@@ -92,7 +92,7 @@ You could use other CT, of different makes and current ranges.
 
 The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suit the CTs in use.
 
-For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
+For register details see the [Wiki Register](https://ditronix.github.io/projects/ipem-s3-ai/ATM90E36-Variables-and-Functions.html) Page
 
 ## Can I have different CT's on the inputs
 
@@ -100,7 +100,7 @@ You could, although the ideal is to use the same brand and type.
 
 The ATM90E36A Registers IgainA, IgainB, IgainC and IgainN, would be adjusted to suit the CTs in use.
 
-For register details see the [Wiki Register](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36-Variables-and-Functions) Page
+For register details see the [Wiki Register](https://ditronix.github.io/projects/ipem-s3-ai/ATM90E36-Variables-and-Functions.html) Page
 
 ## Is the ATM Warning Out connected to a GPIO?
 

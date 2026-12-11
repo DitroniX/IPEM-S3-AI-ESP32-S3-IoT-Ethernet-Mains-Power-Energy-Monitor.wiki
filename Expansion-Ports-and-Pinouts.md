@@ -55,5 +55,5 @@ The user panel USB can also power the board.
 
 #### Display User Panel
 
-Further information can be found [here](https://github.com/DitroniX/Display-User-Panel-Switches-LEDs-MicroSD/wiki/Display-Board-Pin-Mapping )
+Further information can be found [here](https://ditronix.github.io/projects/display-panels/Display-Board-Pin-Mapping.html )
 
