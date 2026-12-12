@@ -20,6 +20,10 @@ Use the [download raw file] to save the XLS file locally.
 
 ### [PDF View](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20ATM90E36%20Registers.pdf) (Formatted for A3 Landscape).
 
+## Firmware example values
+
+See [ATM90E36A firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values) for the bring-up defaults, gain settings, and CT and Rogowski calibration examples.
+
 #  Updates
 - 260930 Updated for IPEM S3-AI and ATM90E36A
 - 250823 Initial Document Uploaded 
