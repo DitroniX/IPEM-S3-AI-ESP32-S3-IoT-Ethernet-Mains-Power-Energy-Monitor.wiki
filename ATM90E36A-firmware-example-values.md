@@ -1,12 +1,12 @@
-Use these S3-AI bring-up settings as a starting point for the sensor and range being tested. The examples cover the 100 A / 50 mA CT reference, analogue gain, a raw Rogowski coil, and the 0–100 A CT1 readout and bench test.
+All IPEM and EPEM boards follow a common electrical build standard for their measurement interfaces. Boards fitted with the **ATM90E36A** use the same ATM90E36A register map, so the gain and calibration examples on this page apply across those models. For boards fitted with a different ATM metering IC, use that chip’s register map. [ATM90E36A Registers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers)
 
 For sensor selection, jumper wiring, and the Atmel reference checks, see [AC Current and Power - CT Clamps](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps) and [AC Current and Power - Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils).
 
 ## 100 A / 50 mA CT calibration defaults
 
-The production **1.2611.104** bring-up project uses the YHDC SCT-013-000 **100 A / 50 mA** current-output clamp as its CT calibration reference. These are the example values in `include/BoardConfig.h`.
+The YHDC SCT-013-000 **100 A / 50 mA current-output clamp** is the **standard calibration reference for all IPEM and EPEM boards**. The table gives the ATM90E36A reference settings as implemented in `include/BoardConfig.h` for the IPEM S3-AI production **1.2611.104** bring-up fixture. Use these values as the starting point for that reference setup and verify the final gain against a known current on each fitted channel.
 
-| Setting | 100 A / 50 mA reference value |
+| Setting | ATM90E36A standard 100 A / 50 mA reference |
 | --- | --- |
 | `LineFreq` → `MMode0` | `389` (`0x0185`), 50 Hz, with the integrator disabled |
 | `PGAGain` → `MMode1` | `0x5555`, 2× analogue PGA for each ADC channel and 2× digital PGA for the current channels |
