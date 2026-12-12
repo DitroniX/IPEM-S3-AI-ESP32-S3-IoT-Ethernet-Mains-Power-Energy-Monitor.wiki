@@ -8,7 +8,7 @@ Rogowski Coils directly produce a voltage proportional to the rate of change of 
 
 #### Atmel reference design check
 
-On the S3-AI schematic **1.2611.104**, the Rogowski jumper path bypasses the CT burden and matches Atmel’s two-stage current-input filter for a raw Rogowski coil. Each ADC input leg has **two stages**, each with a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
+The IPEM S3-AI and other IPEM/EPEM boards with raw Rogowski support use the Atmel reference approach. On the S3-AI, the Rogowski jumper path bypasses the CT burden and matches Atmel’s two-stage current-input filter for a raw Rogowski coil. Each ADC input leg has **two stages**, each with a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
 
 Atmel lists the **Pulse PA3202NL** as its reference coil. The production BOM lists the same values for these components. [Atmel Rogowski schematic, p. 6](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=6) · [Circuit description, p. 7](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=7)
 

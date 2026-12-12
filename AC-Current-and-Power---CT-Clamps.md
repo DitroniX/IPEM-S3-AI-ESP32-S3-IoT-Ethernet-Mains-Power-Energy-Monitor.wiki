@@ -8,7 +8,7 @@ The IPEM, and EPEM, series all have Burden resistors on the boards, (and NOT in 
 
 #### Atmel reference design check
 
-On the S3-AI schematic **1.2611.104**, the standard CT path matches Atmel’s 3P4W current-input circuit. Two **2.4 Ω** resistors form a **4.8 Ω differential burden**. Each ADC input leg has a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
+The IPEM S3-AI and other IPEM/EPEM boards with current-output CT inputs use the Atmel reference approach. On the S3-AI, the standard CT path matches Atmel’s 3P4W current-input circuit. Two **2.4 Ω** resistors form a **4.8 Ω differential burden**. Each ADC input leg has a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
 
 A **100 A / 50 mA** clamp develops about **240 mV RMS** across the burden at rated current. The production BOM lists the same values for these components. [Atmel CT schematic, p. 4](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=4) · [CT bill of materials, p. 5](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=5)
 
