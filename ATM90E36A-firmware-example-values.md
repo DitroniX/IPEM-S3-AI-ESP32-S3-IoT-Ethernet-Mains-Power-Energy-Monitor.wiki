@@ -153,7 +153,9 @@ For comparison, a **50 mA current-output CT** develops **240 mV RMS** at rated p
 
 ### Choose a primary current range
 
-Use the same **YHDC SCT-013-000 (100 A / 50 mA)** on CT1 with one primary pass and the standard CT jumper position. The examples below target **50,000 counts** in `IrmsA` (`0xDD`) at the top of the selected range. This leaves headroom below the **65,535-count** register limit. Each `IgainA` value is a starting estimate based on **33,500 (`0x82DC`)** already being calibrated at the default 2× analogue PGA.
+The first row is the **published Bring Up Test default** from `BoardConfig.h`. The **0–100 A** row is a separate configuration for full-range readout.
+
+Use the same **YHDC SCT-013-000 (100 A / 50 mA)** on CT1 with one primary pass and the standard CT jumper position. The three range-specific examples target **50,000 counts** in `IrmsA` (`0xDD`) at the top of the selected range. This leaves headroom below the **65,535-count** register limit. Each `IgainA` value is a starting estimate based on **33,500 (`0x82DC`)** already being calibrated at the default 2× analogue PGA.
 
 <table width="100%">
   <thead>
@@ -167,6 +169,14 @@ Use the same **YHDC SCT-013-000 (100 A / 50 mA)** on CT1 with one primary pass a
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td><strong>Bring Up Test default</strong><br>Fixture reference</td>
+      <td>50 mA RMS at the clamp rating<br>240 mV RMS across burden</td>
+      <td><code>0x5555</code><br>CT1 PGA 2×</td>
+      <td>33,500<br><code>0x82DC</code></td>
+      <td>1×</td>
+      <td>50.000 A<br>Reportable limit: 65.535 A</td>
+    </tr>
     <tr>
       <td><strong>0–100 A</strong></td>
       <td>50 mA RMS<br>240 mV RMS across burden</td>
