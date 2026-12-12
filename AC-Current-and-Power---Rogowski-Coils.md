@@ -63,10 +63,15 @@ These are raw coil examples for the Rogowski input. The range is the desired dis
 <table width="100%">
 <thead><tr><th width="90">Full&nbsp;scale</th><th>Example coil</th><th>Nominal coil output at full scale, 50 Hz</th><th>Nominal coil output at full scale, 60 Hz</th></tr></thead>
 <tbody>
+<tr><td>100&nbsp;A</td><td>Meatrol MRC-16, flexible</td><td>5 mV RMS</td><td>6 mV RMS</td></tr>
+<tr><td>150&nbsp;A</td><td>Meatrol MRC-24, flexible</td><td>7.5 mV RMS</td><td>9 mV RMS</td></tr>
 <tr><td>200&nbsp;A</td><td>Pulse PA3202NL, through-hole</td><td>83.2 mV RMS</td><td>100 mV RMS</td></tr>
+<tr><td>200&nbsp;A</td><td>Meatrol MRC-24, flexible</td><td>10 mV RMS</td><td>12 mV RMS</td></tr>
+<tr><td>300&nbsp;A</td><td>Meatrol MRC-24, flexible</td><td>15 mV RMS</td><td>18 mV RMS</td></tr>
 <tr><td>400&nbsp;A</td><td>Pulse PA3209NL, through-hole</td><td>185.2 mV RMS</td><td>222.4 mV RMS</td></tr>
 <tr><td>600&nbsp;A</td><td>Pulse PA3209NL, through-hole</td><td>277.8 mV RMS</td><td>333.6 mV RMS</td></tr>
 <tr><td>600&nbsp;A</td><td>MFC140, flexible, 600 A version with raw output</td><td>60 mV RMS</td><td>About 72 mV RMS (calculated)</td></tr>
+<tr><td>600&nbsp;A</td><td>Meatrol MRC-36, flexible</td><td>30 mV RMS</td><td>36 mV RMS</td></tr>
 <tr><td>1,000&nbsp;A</td><td>Pulse PA3209NL, through-hole</td><td>463 mV RMS</td><td>556 mV RMS</td></tr>
 </tbody>
 </table>
@@ -76,6 +81,8 @@ The PA3209NL reaches 333.6 mV RMS at 600 A and 60 Hz, close to the metering IC's
 At 1,000 A, the PA3209NL calls for 1× PGA. Its 556 mV RMS nominal output at 60 Hz leaves 164 mV RMS below the 720 mV RMS differential input limit for a sine wave. Check peak headroom on the board, confirm the busbar is rated for the current, and calibrate with the coil installed. [Pulse PA3209NL datasheet](https://media.digikey.com/pdf/Data%20Sheets/Pulse%20PDFs/PA3209NL_DS.pdf#page=1) · [Microchip analogue input guidance](https://support.microchip.com/s/article/Current-Transformer-CT--Selection-Criteria-for-ATM90E36A-ATM90E32AS)
 
 [Pulse Sidewinder product guide](https://www.tti.com/content/dam/ttiinc/manufacturers/pulse/Resources/G043.pdf#page=6) · [MFC140 Rogowski coil catalogue](https://scienter.gr/web/docs/2023_Rogowski-Catalogue_EN.pdf#page=8)
+
+AMPX lists the Meatrol MRC-16, MRC-24, and MRC-36 with 16, 24, and 36 mm openings and reference currents of 100, 300, and 600 A respectively. Use the opening that fits the conductor. The 150 A and 200 A MRC-24 rows are example calibration ranges. These rows assume the raw 50 mV/kA variant at 50 Hz, equivalent to 60 mV/kA at 60 Hz. Check the exact sensitivity of the coil supplied. [AMPX MRC range](https://ampx.co/product/mrc24-mini-flexible-rogowski-coil/) · [Meatrol MRC datasheet](https://ampx.co/wp-content/uploads/2024/02/MRC-Datasheet.pdf)
 
 ### Worked register values
 
@@ -88,10 +95,15 @@ Set the CT1 analogue PGA in `MMode1` (register `0x34`). The full register words 
 <table width="100%">
 <thead><tr><th width="90">Full&nbsp;scale</th><th>Coil</th><th>CT1 PGA and example <code>MMode1</code></th><th>Example reference current</th><th>Hypothetical <code>IrmsA</code> count with test gain</th><th>Calculated <code>IgainA</code></th><th>Current readout multiplier</th></tr></thead>
 <tbody>
+<tr><td>100&nbsp;A</td><td>MRC-16</td><td>2× · <code>0x5555</code></td><td>10 A</td><td>2,000</td><td>60,000 (<code>0xEA60</code>)</td><td>2×</td></tr>
+<tr><td>150&nbsp;A</td><td>MRC-24</td><td>2× · <code>0x5555</code></td><td>15 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>3×</td></tr>
 <tr><td>200&nbsp;A</td><td>PA3202NL</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>4×</td></tr>
+<tr><td>200&nbsp;A</td><td>MRC-24</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>4,000</td><td>30,000 (<code>0x7530</code>)</td><td>4×</td></tr>
+<tr><td>300&nbsp;A</td><td>MRC-24</td><td>2× · <code>0x5555</code></td><td>30 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>6×</td></tr>
 <tr><td>400&nbsp;A</td><td>PA3209NL</td><td>2× · <code>0x5555</code></td><td>40 A</td><td>9,600</td><td>12,500 (<code>0x30D4</code>)</td><td>8×</td></tr>
 <tr><td>600&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>60 A</td><td>7,500</td><td>16,000 (<code>0x3E80</code>)</td><td>12×</td></tr>
 <tr><td>600&nbsp;A</td><td>MFC140</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>12×</td></tr>
+<tr><td>600&nbsp;A</td><td>MRC-36</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>12,000</td><td>10,000 (<code>0x2710</code>)</td><td>12×</td></tr>
 <tr><td>1,000&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>100 A</td><td>12,500</td><td>9,600 (<code>0x2580</code>)</td><td>20×</td></tr>
 </tbody>
 </table>
