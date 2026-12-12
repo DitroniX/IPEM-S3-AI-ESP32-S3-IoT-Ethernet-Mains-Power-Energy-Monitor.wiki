@@ -86,6 +86,8 @@ AMPX lists the Meatrol MRC-16, MRC-24, and MRC-36 with 16, 24, and 36 mm opening
 
 ### Worked register values
 
+**Bench test current** is the known current applied during calibration. The example uses one-tenth of the selected range. For the MRC-16, apply **10 A** to calibrate a **100 A full-scale** range. The target is 5,000 register counts at 10 A and 50,000 counts at 100 A.
+
 > **Examples only.** These register values and readout settings have not been bench-tested with the listed coils. The register counts below are hypothetical. Measure your own coil on the target board and calculate its calibration gain before using the readings.
 
 Select the Rogowski input position where applicable. For a raw coil, set bit 10 of `MMode0` (register `0x33`) to enable integration while preserving the other bits. For example, `0x0185` becomes `0x0585`. The integrator setting applies to all current channels on that IC.
@@ -93,7 +95,7 @@ Select the Rogowski input position where applicable. For a raw coil, set bit 10 
 Set the CT1 analogue PGA in `MMode1` (register `0x34`). The full register words shown use the reference configuration for the other channels. Preserve those channels' settings if your configuration differs.
 
 <table width="100%">
-<thead><tr><th width="90">Full&nbsp;scale</th><th>Coil</th><th>CT1 PGA and example <code>MMode1</code></th><th>Example reference current</th><th>Hypothetical <code>IrmsA</code> count with test gain</th><th>Calculated <code>IgainA</code></th><th>Current readout multiplier</th></tr></thead>
+<thead><tr><th width="90">Full&nbsp;scale</th><th>Coil</th><th>CT1 PGA and example <code>MMode1</code></th><th>Bench test current</th><th>Hypothetical <code>IrmsA</code> count with test gain</th><th>Calculated <code>IgainA</code></th><th>Current readout multiplier</th></tr></thead>
 <tbody>
 <tr><td>100&nbsp;A</td><td>MRC-16</td><td>2× · <code>0x5555</code></td><td>10 A</td><td>2,000</td><td>60,000 (<code>0xEA60</code>)</td><td>2×</td></tr>
 <tr><td>150&nbsp;A</td><td>MRC-24</td><td>2× · <code>0x5555</code></td><td>15 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>3×</td></tr>
