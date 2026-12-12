@@ -197,11 +197,11 @@ For an ideal change from a 100 A / 1 V clamp to a 60 A / 1 V clamp at the same P
 
 At 1×, 2× and 4× analogue PGA, the ADC differential input ceilings are **720, 360 and 180 mV RMS**, respectively. Digital gain occurs after conversion. It cannot recover analogue headroom. The `Igain` range is the field's numeric capacity. Choose the working value by calibration within the linear range. [ATM90E36A datasheet, configuration and electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=59)
 
-### Investigating a reading that stops tracking near 73 A
+### Checking for saturation and reporting limits
 
-With the **100 A / 50 mA** clamp and the default **`MMode1 = 0x5555`**, a reading that flattens or wraps near **73 A on a reference meter** can come from the current register, the signal-processing path or the clamp itself. The 73 A figure is a point to investigate.
+If the reported current stops tracking the reference during a sweep, check for CT saturation, ADC clipping and the current register limit. A distorted clamp waveform can indicate saturation. A reading that flattens or wraps while the ADC waveform stays clean can indicate a reporting limit.
 
-On the traced **4.8 Ω** CT burden, 73 A produces about **175 mV RMS**, and 100 A produces about **240 mV RMS**. Both are below the **360 mV RMS** differential ADC ceiling at 2× for a sine wave. Confirm the fitted burden on the production board. A 2× digital gain is also enabled in the default register word.
+A **100 A / 50 mA** clamp produces about **240 mV RMS** at rated current across the traced **4.8 Ω** burden. For a sine wave, this is below the **360 mV RMS** differential ADC ceiling at 2× analogue gain. The default `MMode1 = 0x5555` also enables 2× digital gain. Confirm the fitted burden and check the waveform on the production board.
 
 #### Check the meter register first
 
@@ -211,7 +211,7 @@ The bring-up driver reads the unsigned **16-bit `Irms`** word and divides by **1
 
 1. **Scale the current register during calibration.** Calibrate the channel to report **half the reference current** internally. At 100 A the register should then read about **50.000 A** (`50000` counts). Multiply the register-derived current by **2** in the application. For a channel already calibrated to read correctly at a lower current, start with half its existing `CurrentGainCT*` value. For example, **33500 → 16750** is a starting value only if 33500 was correct for that channel and clamp.
 2. **Check for a signal limit separately.** If the readings still depart from the reference before 100 A, compare **`0x5555`** with **`0x1555`**. The latter keeps the analogue PGA at 2× and reduces the shared current digital PGA to 1×. Recalibrate after changing gain. If the ADC waveform itself clips, check the signal at the ADC input and try **`0x1500`** for 1× current analogue and digital gain while retaining the 2× voltage analogue gain.
-3. **Verify the full span.** Use the isolated current-loop method described above and compare readings at several points through **100 A equivalent primary current**. Check the raw register and waveform near 73 A and 100 A. If the clamp signal distorts before the ADC clips, check the CT's burden, accuracy specification and fit around the conductor. Verify power and energy separately if the application uses them, since those registers have their own scaling and range.
+3. **Verify the full span.** Use the isolated current-loop method described above and compare readings at several points through **100 A equivalent primary current**. Check the raw register and waveform throughout the sweep, including at rated current. If the clamp signal distorts before the ADC clips, check the CT's burden, accuracy specification and fit around the conductor. Verify power and energy separately if the application uses them, since those registers have their own scaling and range.
 
 #### Firmware example for 0–100 A on CT1
 
@@ -257,7 +257,6 @@ If the scaled readout differs, use `new CurrentGainCT1 = old CurrentGainCT1 × r
 | Reference primary current | Target `Irms` register | Driver getter | Scaled readout |
 | --- | --- | --- | --- |
 | 20 A | 10,000 counts | 10.000 A | 20.000 A |
-| 73 A | 36,500 counts | 36.500 A | 73.000 A |
 | 100 A | 50,000 counts | 50.000 A | 100.000 A |
 
 At 100 A the expected register value is **50,000**, below the **65,535** count ceiling. This scaling addresses register range. If the clamp or ADC waveform clips first, resolve that signal limit before treating 100 A as usable. [Microchip measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
@@ -281,7 +280,7 @@ At 100 A the expected register value is **50,000**, below the **65,535** count c
    pio device monitor -b 115200
    ```
 
-5. With power off while configuring the input, select the **standard CT jumper position** and connect the **100 A / 50 mA** clamp to CT1. Use an isolated AC current-loop fixture and a reference meter. Compare CT1 at zero, a low calibration point, around 73 A and at 100 A equivalent primary current. For example, ten same-direction conductor passes carrying **10 A RMS** give **100 A equivalent**. Keep the return conductor outside the clamp.
+5. With power off while configuring the input, select the **standard CT jumper position** and connect the **100 A / 50 mA** clamp to CT1. Use an isolated AC current-loop fixture and a reference meter. Compare CT1 at zero, a low calibration point, and several points up to 100 A equivalent primary current. For example, ten same-direction conductor passes carrying **10 A RMS** give **100 A equivalent**. Keep the return conductor outside the clamp.
 6. Record the reference current and the scaled CT1 serial reading at each point. Bring Up Test prints the serial reading during startup, so restart the fixture at each steady test point to capture it. A calibrated **100 A** test should give about **100 A** on the readout and **50,000 counts** in `IrmsA`. If the reading stops tracking or the waveform flattens first, record that limit and use the checks above before accepting the range.
 
 ##### ATM90E36A register cross-reference
