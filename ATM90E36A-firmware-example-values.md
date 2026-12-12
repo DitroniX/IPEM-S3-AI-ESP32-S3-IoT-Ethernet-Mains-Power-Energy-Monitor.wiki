@@ -149,6 +149,42 @@ These are **analogue ADC ceilings**, assuming a sine wave and approximately unit
 
 For comparison, a **50 mA current-output CT** develops **240 mV RMS** at rated primary current across the **4.8 Ω burden** on the traced schematic. That fits within the 2× ADC limit. At 4× the estimated ADC ceiling is **37.5 mA secondary**, or **75% of rated primary current** for any of the 50 mA CTs. This estimate assumes the same burden is fitted and the CT remains linear. [Microchip gain register definition](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=22) · [ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
+## Measuring low currents with the 100 A / 50 mA clamp
+
+### Start with the default settings
+
+The standard **YHDC SCT-013-000** can be used below its 100 A rating. For a lower-current circuit that stays comfortably below **65.535 A**, start with the standard CT jumper position and **1× application display scaling**. Calibrate at a reference current near the range you actually want to measure.
+
+<table width="100%">
+  <thead><tr><th width="310">CT1 setting</th><th width="335">Default bring-up setting</th><th width="355">Optional higher analogue gain for a low-current circuit</th></tr></thead>
+  <tbody>
+    <tr><td><code>MMode1</code> (<code>0x34</code>)</td><td><code>0x5555</code>, CT1 analogue PGA 2×</td><td><code>0x5556</code>, CT1 analogue PGA 4×</td></tr>
+    <tr><td><code>IgainA</code> (<code>0x62</code>)</td><td>33,500 (<code>0x82DC</code>) fixture starting value</td><td>16,750 (<code>0x416E</code>) starting estimate if the default gain was calibrated. Recalibrate at 4×.</td></tr>
+    <tr><td>Application display multiplier</td><td>1×</td><td>1×</td></tr>
+    <tr><td>ADC differential input limit (sine wave)</td><td>360 mV RMS</td><td>180 mV RMS</td></tr>
+  </tbody>
+</table>
+
+The 4× example changes only CT1's analogue gain. The current digital gain stays at **2×**. The smaller `IgainA` compensates for the larger analogue gain so the calibrated reading stays in primary amps. This is a different use of `16750` from the **0–100 A readout** example, where the analogue PGA stays at 2× and the application uses a **2× display multiplier**. [ATM90E36A register map and analogue gain fields](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=59)
+
+### Example for a 0–20 A circuit
+
+With one primary pass and the **4.8 Ω** S3-AI burden, the clamp supplies **0.5 mA secondary per primary amp**, or **2.4 mV RMS per amp** across the burden. The `IrmsA` targets below assume calibration in primary amps and a 1× display multiplier.
+
+<table width="100%">
+  <thead><tr><th width="230">Primary current</th><th width="235">CT secondary</th><th width="260">Voltage across burden</th><th width="275">Target <code>IrmsA</code> (<code>0xDD</code>)</th></tr></thead>
+  <tbody>
+    <tr><td>1 A</td><td>0.5 mA RMS</td><td>2.4 mV RMS</td><td>1,000 counts</td></tr>
+    <tr><td>5 A</td><td>2.5 mA RMS</td><td>12 mV RMS</td><td>5,000 counts</td></tr>
+    <tr><td>10 A</td><td>5 mA RMS</td><td>24 mV RMS</td><td>10,000 counts</td></tr>
+    <tr><td>20 A</td><td>10 mA RMS</td><td>48 mV RMS</td><td>20,000 counts</td></tr>
+  </tbody>
+</table>
+
+You can set **20 A as full scale on a display or chart**. Electrically, 20 A produces about **48 mV RMS**, around **27%** of the 180 mV RMS ADC input limit at the highest analogue PGA setting. Raising the PGA from 2× to 4× uses twice as much of the ADC range at the same current. Changing `Igain` or the display scale alone does not increase the signal at the ADC.
+
+If you need a larger signal at low loads, a **20 A / 50 mA CT** produces five times the signal at the same primary current. With the existing clamp on an **isolated bench loop**, five same-direction passes carrying 4 A produce 20 A equivalent primary current. With multiple passes, account for the effective turns ratio during calibration and leave headroom for peaks. Verify accuracy at the lowest current you need. A register count alone does not establish the smallest current the clamp and board can measure accurately. [ATM90E36A ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+
 ## Adjusting the reported current
 
 After choosing a PGA setting, calibrate the fitted clamp below clipping. Use `new CurrentGain = old CurrentGain × reference current / reported current`. For example, if a 10.0 A reference reads 12.0 A with the default `33500`, try **27917** for that channel and check again at several points.
