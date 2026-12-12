@@ -56,21 +56,27 @@ A **20 A / 1 V** clamp gives five times the signal at the same current. Both cla
 
 ##### Rogowski jumper and firmware settings
 
-The Rogowski jumper position is the candidate for a voltage-output clamp because the documented Rogowski input operates without the onboard CT burden. Confirm on your board revision that the jumper removes that load and provides a suitable high-impedance path to the ADC.
+On the Eagle schematic **1.2609.102.140**, the CT1 jumpers **JP7, JP8, JP10 and JP11** in position **2–3** route both leads around **R83 and R87**. These two 2.4 Ω resistors provide the **4.8 Ω differential burden** in standard CT mode.
 
-Use **CT processing** in the firmware for that channel. A voltage-output CT already produces a signal proportional to current. Rogowski processing integrates a signal proportional to the rate of change of current. [S3-AI sensor configuration](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/FAQ) · [ATM90E36A metering method](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=21)
+The Rogowski path adds a **1 kΩ / 18 nF** filter stage per leg and retains the ADC-side **1 kΩ / 18 nF** stage. This path bypasses the onboard burden so a voltage-output clamp can use its own internal burden. The jumper trace applies to the schematic revision checked. The production **1.2611.104** schematic was unavailable for verification.
 
-##### ADC clipping limits
+Keep the firmware channel in **CT processing mode** for a voltage-output clamp. Its signal is proportional to current. Rogowski processing integrates a signal proportional to the rate of change of current. [ATM90E36A metering method](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=21)
 
-These calculated ceilings assume a sinusoidal current and a unity-gain analogue path from the clamp to the ADC pins. Divide the ADC limit by the clamp sensitivity of 10 mV/A.
+##### Default PGA gain
 
-| Analogue PGA gain | ADC differential limit | Calculated primary current ceiling |
+The published S3-AI bring-up firmware for production revision **1.2611.104** writes **0x5555** to the ATM90E36A's **MMode1 register (0x34)**. This sets all four current channels to **2× analogue PGA** and **2× digital PGA**. The analogue gain determines the ADC input voltage limit. [Bring-up firmware setting](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/25e184abff24db21eecc64bf56d55f4e70b5af52/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/include/BoardConfig.h#L11-L21) · [Microchip gain register definition](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=22)
+
+##### Estimated ADC clipping point
+
+With the default **2× analogue PGA**, a **100 A / 1 V** clamp is expected to reach the ADC input limit at **about 36 A RMS**. The calculation divides the ADC limit of **360 mV RMS differential** by the clamp sensitivity of **10 mV/A**. It assumes a 50/60 Hz sine wave and approximately unity transfer through the traced analogue path at mains frequency.
+
+| Analogue PGA gain | ADC differential limit | Estimated primary current at the ADC limit |
 | --- | --- | --- |
 | 1× | 720 mV RMS | 72 A RMS |
-| 2× | 360 mV RMS | 36 A RMS |
+| **2× (bring-up firmware default)** | **360 mV RMS** | **36 A RMS** |
 | 4× | 180 mV RMS | 18 A RMS |
 
-The table gives theoretical ceilings from the chip datasheet. Verify the actual analogue gain and allow headroom for clamp tolerance, load peaks and waveforms with high crest factors. For a **0–20 A** application, the clamp gives about 200 mV RMS at 20 A, which fits the 1× and 2× ADC ranges under these assumptions. [ATM90E36A electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+A 20 A sine-wave load gives about **200 mV RMS** at the clamp and has headroom at 2× under these assumptions. Allow for clamp tolerance and waveform peaks. The clipping point is an estimate and has yet to be measured on the production board. [ATM90E36A electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
 ##### Measuring up to 100 A
 
