@@ -32,7 +32,7 @@ For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal *
 
 ##### Lower-current clamp examples
 
-The register targets below use a 1× display multiplier. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
+**1× display multiplier means no extra scaling in the application.** The driver divides the raw `Irms` count by 1,000, and the application displays that value in amps. For example, **20,000 counts → 20.000 A**. In the high-current table, a separate multiplier converts the driver reading to primary amps. For example, **25,000 counts → 25.000 A × 8 → 200 A**. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
 
 <table width="100%">
   <thead>
@@ -41,8 +41,8 @@ The register targets below use a 1× display multiplier. See [Using the register
       <th width="105">Nominal primary span</th>
       <th width="125">Rated output and ratio</th>
       <th width="270">Suitability on the S3-AI</th>
-      <th width="120">Starting <code>Igain</code></th>
-      <th width="190">Target <code>Irms</code> at rated current</th>
+      <th width="120">Starting <code>Igain</code><br>Decimal / hex</th>
+      <th width="190">Target <code>Irms</code><br>Counts at rated current</th>
     </tr>
   </thead>
   <tbody>
@@ -51,7 +51,7 @@ The register targets below use a 1× display multiplier. See [Using the register
       <td>0–20 A</td>
       <td>50 mA, 400:1 current ratio</td>
       <td>Suitable in standard CT mode when the board burden and leads meet the CT specification.</td>
-      <td>6,700</td>
+      <td>6,700<br><code>0x1A2C</code></td>
       <td>20,000</td>
     </tr>
     <tr>
@@ -59,7 +59,7 @@ The register targets below use a 1× display multiplier. See [Using the register
       <td>0–20 A</td>
       <td>20 mA, 1,000:1 current ratio</td>
       <td>Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads, then verify calibration and low-current readings.</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>20,000</td>
     </tr>
     <tr>
@@ -67,7 +67,7 @@ The register targets below use a 1× display multiplier. See [Using the register
       <td>0–50 A</td>
       <td>50 mA, 1,000:1 current ratio</td>
       <td>Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads.</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>50,000</td>
     </tr>
     <tr>
@@ -91,7 +91,7 @@ The register targets below use a 1× display multiplier. See [Using the register
       <td>0–60 A</td>
       <td>60 mA calculated at 60 A if it is the current-output version</td>
       <td>Verify the exact variant and burden rating. It reaches the nominal 50 mA board design target at 50 A. Use the full 60 A span only if the board and gain setting are verified for it.</td>
-      <td>16,750 if current-output</td>
+      <td>16,750<br><code>0x416E</code><br>If current-output</td>
       <td>60,000 if the full 60 A span is verified</td>
     </tr>
   </tbody>
@@ -199,9 +199,9 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
       <th width="165">CT rating (primary / secondary)</th>
       <th width="145">Current ratio (primary:secondary)</th>
       <th width="145">Turns ratio (primary:secondary)</th>
-      <th width="110">Starting <code>Igain</code></th>
+      <th width="110">Starting <code>Igain</code><br>Decimal / hex</th>
       <th width="125">Display multiplier</th>
-      <th width="165">Target <code>Irms</code> at rated current</th>
+      <th width="165">Target <code>Irms</code><br>Counts at rated current</th>
     </tr>
   </thead>
   <tbody>
@@ -210,7 +210,7 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
       <td>100 A / 50 mA</td>
       <td>2,000:1</td>
       <td>1:2,000</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>2&#215;</td>
       <td>50,000</td>
     </tr>
@@ -219,7 +219,7 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
       <td>200 A / 50 mA</td>
       <td>4,000:1</td>
       <td>1:4,000</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>4&#215;</td>
       <td>50,000</td>
     </tr>
@@ -228,7 +228,7 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
       <td>300 A / 50 mA</td>
       <td>6,000:1</td>
       <td>1:6,000</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>6&#215;</td>
       <td>50,000</td>
     </tr>
@@ -237,7 +237,7 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
       <td>400 A / 50 mA</td>
       <td>8,000:1</td>
       <td>1:8,000</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>8&#215;</td>
       <td>50,000</td>
     </tr>
@@ -246,7 +246,7 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
       <td>500 A / 50 mA</td>
       <td>10,000:1</td>
       <td>1:10,000</td>
-      <td>16,750</td>
+      <td>16,750<br><code>0x416E</code></td>
       <td>10&#215;</td>
       <td>50,000</td>
     </tr>
@@ -255,7 +255,7 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
 
 ##### Using the register guide values
 
-The tables use the standard **100 A / 50 mA** calibration reference with `Igain = 33500`, the same onboard burden, and the same PGA settings (`MMode1 = 0x5555`). The estimates assume a linear CT and that the reference gain is already calibrated. For a current-output CT on the same input path:
+The tables use the standard **100 A / 50 mA** calibration reference with `Igain = 33500` (`0x82DC`), the same onboard burden, and the same PGA settings (`MMode1 = 0x5555`). The estimates assume a linear CT and that the reference gain is already calibrated. For a current-output CT on the same input path:
 
 `Starting Igain ≈ 33500 × (50 mA / rated secondary mA) × (rated primary A / 100 A) ÷ display multiplier`
 
@@ -263,7 +263,7 @@ Use `IgainA` (`0x62`) for phase A / CT1. The phase B, phase C and neutral gain r
 
 For voltage-output clamps, measure and calibrate with the actual voltage interface and gain in place. At **20 A** on a 60 A / 1 V clamp, for example, the nominal clamp output is **333 mV RMS**. With a 1× display multiplier, the register target is **20,000 counts** if the signal path has enough headroom. Verify headroom at the maximum expected current before calibrating the range. [ATM90E36A Registers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers) · [Firmware calibration examples](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values)
 
-The high-current table targets **50,000 counts** at rated current so the raw `Irms` word has headroom. For example, a 400 A / 50 mA CT starts with `Igain = 16750` and an **8×** display multiplier. At 200 A it delivers 25 mA, targeting **25,000 counts** and a displayed **200 A**.
+The high-current table targets **50,000 counts** at rated current so the raw `Irms` word has headroom. For example, a 400 A / 50 mA CT starts with `Igain = 16750` (`0x416E`) and an **8×** display multiplier. At 200 A it delivers 25 mA, targeting **25,000 counts** and a displayed **200 A**.
 
 ##### Current and turns ratios
 

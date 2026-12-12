@@ -24,7 +24,7 @@ The YHDC SCT-013-000 **100 A / 50 mA current-output clamp** is the **standard ca
     </tr>
     <tr>
       <td><code>CurrentGainCT1</code>, <code>CurrentGainCT2</code>, <code>CurrentGainCT3</code>, <code>CurrentGainCTN</code></td>
-      <td><code>33500</code> each</td>
+      <td>33,500 (<code>0x82DC</code>) each</td>
     </tr>
     <tr>
       <td><code>VoltageGain1</code>, <code>VoltageGain2</code>, <code>VoltageGain3</code></td>
@@ -144,7 +144,7 @@ This example uses a **100 A / 50 mA current-output clamp on CT1** with the jumpe
 Replace the existing `CurrentGainCT1` declaration and add `CurrentScaleCT1` next to it. This example assumes the original `33500` was calibrated for this clamp and channel. If your calibrated value differs, start with half that value.
 
 ```cpp
-constexpr uint16_t CurrentGainCT1 = 16750;  // Starting value: 33500 / 2
+constexpr uint16_t CurrentGainCT1 = 16750;  // Starting value: 33500 / 2 (0x416E)
 constexpr double CurrentScaleCT1 = 2.0;    // Convert the CT1 readout to primary amperes
 ```
 
