@@ -32,6 +32,9 @@ The Pulse PA3202NL is the rigid coil used in the Atmel reference. The conductor 
 
 The PA3202NL is specified at about **416 µV/A at 50 Hz** and **500 µV/A at 60 Hz**. These are nominal raw-coil outputs for sinusoidal current. [Pulse Sidewinder reference specifications](https://www.tti.com/content/dam/ttiinc/manufacturers/pulse/Resources/G043.pdf#page=6)
 
+<details>
+<summary>Show PA3202NL output at 50 and 60 Hz</summary>
+
 <table width="100%">
   <thead><tr><th width="300">Primary current (RMS)</th><th width="350">Coil output at 50 Hz</th><th width="350">Coil output at 60 Hz</th></tr></thead>
   <tbody>
@@ -40,6 +43,8 @@ The PA3202NL is specified at about **416 µV/A at 50 Hz** and **500 µV/A at 60 
     <tr><td>200 A</td><td>83.2 mV RMS</td><td>100 mV RMS</td></tr>
   </tbody>
 </table>
+
+</details>
 
 At **2× analogue PGA**, the ATM90E36A differential input ceiling is **360 mV RMS** for a sine wave. The example signals fit within that ceiling if the input path transfers them at approximately unity gain. The coil's specified range, conductor rating, and waveform still govern the usable installation range. Switch-mode and pulsed loads can produce larger coil peaks than a sine wave at the same RMS current. [ATM90E36A input specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
@@ -75,10 +80,15 @@ Start with enough analogue headroom for the largest expected signal. After selec
 
 ## Bench checks and troubleshooting
 
+<details>
+<summary>Show bench procedure and troubleshooting checks</summary>
+
 1. Use an **isolated low-voltage AC current loop** and a reference meter. Pass the conductor through the coil once or make multiple passes in the same direction, with the return conductor outside the coil. Five passes carrying **10 A RMS** give **50 A equivalent**.
 2. Check the zero-current reading, then compare at a low point, a calibration point, and near your intended maximum. Record the frequency, coil model, jumper position, PGA setting, and reference current.
 3. If readings depart from the reference at the top of the range, check the waveform at the input for clipping. A coil with an air core avoids magnetic-core saturation, but the coil interface or ADC can still clip. Check the RMS register or application scaling if the waveform stays clean.
 4. If current looks right but power direction or power factor is unexpected, check coil polarity, voltage phase, and whether the signal is being integrated in the right place. For unstable low-current readings, check loop closure, connector and cable routing, and interference from nearby conductors.
+
+</details>
 
 For currents above the firmware's unscaled RMS reporting range, use the [register and display scaling guidance](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values#1-vs-2-display-scaling) after calibrating the actual coil.
 
