@@ -43,26 +43,35 @@ Use the standard CT jumper position with the onboard burden for this clamp. The 
 
 ### 100 A / 50 mA reference and full-range readout
 
+Use the same **YHDC SCT-013-000 (100 A / 50 mA)** on CT1 in standard CT mode. The first row is the published Bring Up Test fixture default. Choose one of the range-specific rows for bench testing.
+
 <table width="100%">
   <thead>
     <tr>
-      <th width="230">Reference CT</th>
-      <th width="180">Fixture default <code>Igain</code></th>
-      <th width="210">Recommended starting <code>Igain</code> for 0–100 A</th>
-      <th width="155">Application multiplier</th>
-      <th width="225">Target <code>Irms</code> at 100 A</th>
+      <th width="255">CT1 range or setup</th>
+      <th width="165"><code>PGAGain</code></th>
+      <th width="200"><code>CurrentGainCT1</code></th>
+      <th width="180"><code>CurrentScaleCT1</code></th>
+      <th width="200">Target <code>IrmsA</code> at range top</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>YHDC SCT-013-000<br>100 A / 50 mA</td>
-      <td>33,500<br><code>0x82DC</code></td>
-      <td>16,750<br><code>0x416E</code></td>
-      <td>2×</td>
-      <td>50,000 counts<br>50.000 A from the driver, 100.000 A displayed</td>
+      <td>Bring Up Test default</td><td><code>0x5555</code></td><td>33,500 (<code>0x82DC</code>)</td><td>1.0</td><td>Reportable limit: 65,535 counts (65.535 A)</td>
+    </tr>
+    <tr>
+      <td>0–100 A</td><td><code>0x5555</code></td><td>16,750 (<code>0x416E</code>)</td><td>2.0</td><td>50,000 counts at 100 A</td>
+    </tr>
+    <tr>
+      <td>0–50 A</td><td><code>0x5556</code></td><td>16,750 (<code>0x416E</code>)</td><td>1.0</td><td>50,000 counts at 50 A</td>
+    </tr>
+    <tr>
+      <td>0–20 A</td><td><code>0x5556</code></td><td>41,875 (<code>0xA393</code>)</td><td>0.4</td><td>50,000 counts at 20 A</td>
     </tr>
   </tbody>
 </table>
+
+The range-specific gains are starting values. For the exact edits and bench targets, see [0–100 A on CT1](#firmware-example-for-0100-a-on-ct1) and [50 A and 20 A on CT1](#boardconfigh-and-readout-changes-for-50-a-and-20-a).
 
 ### Why use a 2× display multiplier?
 
