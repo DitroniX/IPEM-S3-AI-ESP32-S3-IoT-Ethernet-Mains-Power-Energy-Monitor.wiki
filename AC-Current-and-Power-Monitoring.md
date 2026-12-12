@@ -18,6 +18,8 @@ The S3-AI can measure AC current with either sensor type. Current-output CT clam
 - [AC Current and Power - CT Clamps](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps) covers current- and voltage-output clamps, low- and high-current ranges, jumper wiring, firmware gain settings and the clipping bench test.
 - [AC Current and Power - Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils) covers rigid and flexible coils, the burden bypass, cabling and ATM90E36A firmware setup.
 
+For bring-up calibration and build examples, see [ATM90E36A firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values).
+
 ### Deriving Power
 
 The S3-AI samples current and voltage for the same phase. The ATM90E36A uses both waveforms to calculate active and apparent power and sends the measurements to the ESP32-S3 over SPI.
