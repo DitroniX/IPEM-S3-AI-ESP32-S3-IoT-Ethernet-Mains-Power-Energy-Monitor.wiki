@@ -72,6 +72,40 @@ Halving the calibrated `Igain` maps 100 A to **50,000 counts**. The application 
 
 Use **16,750** as the starting value if **33,500** was calibrated for the fitted clamp. If your calibrated value differs, start with half of that value and verify the readout against a reference meter. See [the CT1 implementation and bench test](#firmware-example-for-0100-a-on-ct1).
 
+### 1× vs 2× display scaling
+
+Both examples keep **`MMode1 = 0x5555`**, so the **analogue PGA stays at 2×** and the current digital PGA stays at 2×. Only the current RMS calibration value and application multiplier change.
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="155">Display multiplier</th>
+      <th width="245"><code>Igain</code> for the reference clamp</th>
+      <th width="155">Analogue PGA</th>
+      <th width="245">Maximum reportable current</th>
+      <th width="200">Readout resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1×</td>
+      <td>33,500 (<code>0x82DC</code>) fixture default</td>
+      <td>2×</td>
+      <td>65.535 A</td>
+      <td>1 mA/count</td>
+    </tr>
+    <tr>
+      <td>2×</td>
+      <td>16,750 (<code>0x416E</code>) starting value</td>
+      <td>2×</td>
+      <td>131.070 A</td>
+      <td>2 mA/count</td>
+    </tr>
+  </tbody>
+</table>
+
+The maximum reportable current is the largest value the application can display from the **65,535-count upper RMS word**. The **131.070 A** figure is a register limit. The reference clamp is rated for **100 A**, and the bench test verifies that the clamp and ADC remain linear through that range. Readout resolution is the display step per register count. Measurement accuracy depends on the fitted clamp and calibration.
+
 ## Comparing analogue PGA settings
 
 These example `PGAGain` values change the analogue PGA on all four current channels. They keep the voltage-channel analogue gain and current digital gain at 2×. For a CT1-only test, use `0x5554` for 1× or `0x5556` for 4× and leave the other channels at 2×.
