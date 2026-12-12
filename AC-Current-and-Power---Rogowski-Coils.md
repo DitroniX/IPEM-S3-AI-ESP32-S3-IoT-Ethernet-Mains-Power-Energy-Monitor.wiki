@@ -67,10 +67,13 @@ These are raw coil examples for the Rogowski input. The range is the desired dis
 <tr><td>400 A</td><td>Pulse PA3209NL, through-hole</td><td>185.2 mV RMS</td><td>222.4 mV RMS</td></tr>
 <tr><td>600 A</td><td>Pulse PA3209NL, through-hole</td><td>277.8 mV RMS</td><td>333.6 mV RMS</td></tr>
 <tr><td>600 A</td><td>MFC140, flexible, 600 A version with raw output</td><td>60 mV RMS</td><td>About 72 mV RMS (calculated)</td></tr>
+<tr><td>1,000 A</td><td>Pulse PA3209NL, through-hole</td><td>463 mV RMS</td><td>556 mV RMS</td></tr>
 </tbody>
 </table>
 
 The PA3209NL reaches 333.6 mV RMS at 600 A and 60 Hz, close to the metering IC's nominal 360 mV RMS input limit at 2× PGA for a sine wave. The example uses 1× PGA for additional headroom. Check peak waveform headroom at your installation.
+
+At 1,000 A, the PA3209NL calls for 1× PGA. Its 556 mV RMS nominal output at 60 Hz leaves 164 mV RMS below the 720 mV RMS differential input limit for a sine wave. Check peak headroom on the board, confirm the busbar is rated for the current, and calibrate with the coil installed. [Pulse PA3209NL datasheet](https://media.digikey.com/pdf/Data%20Sheets/Pulse%20PDFs/PA3209NL_DS.pdf#page=1) · [Microchip analogue input guidance](https://support.microchip.com/s/article/Current-Transformer-CT--Selection-Criteria-for-ATM90E36A-ATM90E32AS)
 
 [Pulse Sidewinder product guide](https://www.tti.com/content/dam/ttiinc/manufacturers/pulse/Resources/G043.pdf#page=6) · [MFC140 Rogowski coil catalogue](https://scienter.gr/web/docs/2023_Rogowski-Catalogue_EN.pdf#page=8)
 
@@ -88,6 +91,7 @@ Set the CT1 analogue PGA in `MMode1` (register `0x34`). The full register words 
 <tr><td>200 A</td><td>PA3202NL</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>4×</td></tr>
 <tr><td>400 A</td><td>PA3209NL</td><td>2× · <code>0x5555</code></td><td>40 A</td><td>9,600</td><td>12,500 (<code>0x30D4</code>)</td><td>8×</td></tr>
 <tr><td>600 A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>60 A</td><td>7,500</td><td>16,000 (<code>0x3E80</code>)</td><td>12×</td></tr>
+<tr><td>1,000 A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>100 A</td><td>12,500</td><td>9,600 (<code>0x2580</code>)</td><td>20×</td></tr>
 <tr><td>600 A</td><td>MFC140</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>12×</td></tr>
 </tbody>
 </table>
