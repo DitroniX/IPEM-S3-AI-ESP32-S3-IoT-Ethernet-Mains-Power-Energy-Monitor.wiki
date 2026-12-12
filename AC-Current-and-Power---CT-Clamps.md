@@ -207,4 +207,53 @@ The bring-up driver reads the unsigned **16-bit `Irms`** word and divides by **1
 2. **Check for a signal limit separately.** If the readings still depart from the reference before 100 A, compare **`0x5555`** with **`0x1555`**. The latter keeps the analogue PGA at 2× and reduces the shared current digital PGA to 1×. Recalibrate after changing gain. If the ADC waveform itself clips, check the signal at the ADC input and try **`0x1500`** for 1× current analogue and digital gain while retaining the 2× voltage analogue gain.
 3. **Verify the full span.** Use the isolated current-loop method described above and compare readings at several points through **100 A equivalent primary current**. Check the raw register and waveform near 73 A and 100 A. If the clamp signal distorts before the ADC clips, check the CT's burden, accuracy specification and fit around the conductor. Verify power and energy separately if the application uses them, since those registers have their own scaling and range.
 
+#### Firmware example for 0–100 A on CT1
+
+This example uses a **100 A / 50 mA current-output clamp on CT1** with the jumper in the **standard CT position** so the onboard burden is in circuit. It keeps the bring-up project's **`PGAGain = 0x5555`**. The ATM90E36A reports half the primary current internally, and the application converts that reading back to primary amperes.
+
+##### 1. Set the CT1 gain and scale in BoardConfig.h
+
+Replace the existing `CurrentGainCT1` declaration and add `CurrentScaleCT1` next to it. This example assumes the original `33500` was calibrated for this clamp and channel. If your calibrated value differs, start with half that value.
+
+```cpp
+constexpr uint16_t CurrentGainCT1 = 16750;  // Starting value: 33500 / 2
+constexpr double CurrentScaleCT1 = 2.0;    // Convert the CT1 readout to primary amperes
+```
+
+The existing `meter.begin(...)` call already passes `CurrentGainCT1` to the driver. Keep the other channel gains as configured unless you apply and calibrate the same scaling on those channels.
+
+##### 2. Apply the scale in both current readouts in main.cpp
+
+In `testMeter()`, replace the CT1 assignment used for the serial readout.
+
+```cpp
+const double ct1 = meter.GetLineCurrentCT1() * CurrentScaleCT1;
+```
+
+In the display code, replace the `current[]` initializer. CT1 is the first entry.
+
+```cpp
+const double current[] = {
+    meter.GetLineCurrentCT1() * CurrentScaleCT1,
+    meter.GetLineCurrentCT2(),
+    meter.GetLineCurrentCT3(),
+};
+```
+
+Apply the factor once at any additional application readout that needs CT1 primary amperes. The driver getter still exposes the register-derived value for comparison during calibration. Use separate calibration for power and energy measurements.
+
+##### 3. Calibrate and verify the range
+
+With an isolated current-loop fixture and reference meter, apply a known current well inside the linear range. For example, at **20.0 A equivalent primary current**, the getter should read **10.0 A** and the scaled readout should read **20.0 A**.
+
+If the scaled readout differs, use `new CurrentGainCT1 = old CurrentGainCT1 × reference amps / scaled displayed amps`, rounded to the nearest integer. Rebuild and verify the zero reading and several points through **100 A equivalent primary current**.
+
+| Reference primary current | Target `Irms` register | Driver getter | Scaled readout |
+| --- | --- | --- | --- |
+| 20 A | 10,000 counts | 10.000 A | 20.000 A |
+| 73 A | 36,500 counts | 36.500 A | 73.000 A |
+| 100 A | 50,000 counts | 50.000 A | 100.000 A |
+
+At 100 A the expected register value is **50,000**, below the **65,535** count ceiling. This scaling addresses register range. If the clamp or ADC waveform clips first, resolve that signal limit before treating 100 A as usable. [Microchip measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
+
 For raw coils and their firmware configuration, see [AC Current and Power - Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils).
