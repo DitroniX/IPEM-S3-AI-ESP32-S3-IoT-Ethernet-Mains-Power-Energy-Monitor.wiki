@@ -27,7 +27,15 @@ A 20A CT clamp, for example, can measure very low currents, up to 20A.  Measurin
 
 #### Lower-current CT clamps (5–60 A)
 
-For a low-current branch circuit, size the clamp for the highest expected RMS current. A current-output CT rated for **50 mA RMS** at that primary current uses the same nominal input span as the reference 100 A / 50 mA clamp. For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal **1:400 primary-to-secondary turns ratio** with one primary pass. At 5 A it delivers 12.5 mA, compared with 2.5 mA from the 100 A / 50 mA clamp. Choose a CT whose specified accuracy and permitted burden cover the application, then calibrate the channel.
+##### Choosing a current-output clamp
+
+For a low-current branch circuit, size the clamp for the highest expected RMS current.
+
+A current-output CT rated for **50 mA RMS** at that primary current uses the same nominal input span as the reference 100 A / 50 mA clamp.
+
+For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal **1:400 primary-to-secondary turns ratio** with one primary pass. At 5 A it delivers 12.5 mA, compared with 2.5 mA from the 100 A / 50 mA clamp. Choose a CT whose specified accuracy and permitted burden cover the application, then calibrate the channel.
+
+##### Lower-current clamp examples
 
 | Example clamp or rating | Nominal primary span | Rated output and ratio | Suitability on the S3-AI |
 | --- | --- | --- | --- |
@@ -42,9 +50,31 @@ For a low-current branch circuit, size the clamp for the highest expected RMS cu
 
 ##### Using a 100 A / 1 V clamp at lower currents
 
-A **100 A / 1 V** voltage-output clamp, such as the YHDC **SCT-013-000V**, gives nominally **10 mV per amp** with the specified load. Expect about **50 mV at 5 A**, **100 mV at 10 A** and **200 mV at 20 A**. A **20 A / 1 V** version gives five times the signal at the same current, including **250 mV at 5 A**. The voltage rating gives the output sensitivity. The winding ratio must come from the CT datasheet.
+A **100 A / 1 V** clamp, such as the YHDC SCT-013-000V, gives nominally **10 mV per amp** at its specified load. It gives about **50 mV at 5 A**, **100 mV at 10 A** and **200 mV at 20 A**.
 
-Use a verified high-impedance voltage interface so the S3-AI's onboard burden does not load the clamp's internal burden and change its output. Verify gain and headroom for the highest expected current and waveform. The ATM90E36A differential input range tops out at **720, 360 or 180 mV RMS** at PGA gains of **1, 2 or 4**, respectively. These are limits at the IC pins. Even if the normal load is well below the clamp rating, allow for the maximum expected signal. A full 1 V RMS exceeds the IC range at every gain setting. Check low-current accuracy against a reference meter. [ATM90E36A datasheet, electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+A **20 A / 1 V** clamp gives five times the signal at the same current. Both clamp types have an internal burden. Check the CT datasheet for the winding ratio.
+
+##### Rogowski jumper and firmware settings
+
+The Rogowski jumper position is the candidate for a voltage-output clamp because the documented Rogowski input operates without the onboard CT burden. Confirm on your board revision that the jumper removes that load and provides a suitable high-impedance path to the ADC.
+
+Use **CT processing** in the firmware for that channel. A voltage-output CT already produces a signal proportional to current. Rogowski processing integrates a signal proportional to the rate of change of current. [S3-AI sensor configuration](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/FAQ) · [ATM90E36A metering method](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=21)
+
+##### ADC clipping limits
+
+These calculated ceilings assume a sinusoidal current and a unity-gain analogue path from the clamp to the ADC pins. Divide the ADC limit by the clamp sensitivity of 10 mV/A.
+
+| Analogue PGA gain | ADC differential limit | Calculated primary current ceiling |
+| --- | --- | --- |
+| 1× | 720 mV RMS | 72 A RMS |
+| 2× | 360 mV RMS | 36 A RMS |
+| 4× | 180 mV RMS | 18 A RMS |
+
+The table gives theoretical ceilings from the chip datasheet. Verify the actual analogue gain and allow headroom for clamp tolerance, load peaks and waveforms with high crest factors. For a **0–20 A** application, the clamp gives about 200 mV RMS at 20 A, which fits the 1× and 2× ADC ranges under these assumptions. [ATM90E36A electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+
+##### Measuring up to 100 A
+
+At 100 A the clamp delivers 1 V RMS. To measure its full range, use a verified high-impedance attenuator or voltage interface that keeps the signal at the ADC within the selected gain range, with headroom. Calibrate the assembled channel against a reference meter.
 
 #### High-current CT clamps (100–500 A)
 
@@ -58,11 +88,23 @@ For the standard IPEM S3-AI CT input with its onboard burden, choose a **current
 | 0–400 A | 400 A / 50 mA | 8,000:1 | 1:8,000 |
 | 0–500 A | 500 A / 50 mA | 10,000:1 | 1:10,000 |
 
+##### Current and turns ratios
+
 The ratios assume one pass of the primary conductor through the CT. Each row maps its nominal primary span to **0–50 mA RMS** at the S3-AI input. For example, a 400 A / 50 mA CT delivers about 25 mA at 200 A. Use 50 mA as the design target for the maximum expected measurement current.
 
-Choose the lowest primary rating that covers the maximum expected current. Check the CT datasheet for its specified accuracy range, frequency and permitted burden, including the board burden and lead resistance. The spans in the table are nominal. The lowest usable current depends on the CT, meter and calibration, and a higher primary rating produces less signal at low loads. Allow for peaks and verify that the meter input stays within range for the expected waveform.
+##### Accuracy and burden
 
-A **400 A / 5 A** CT requires an interposing metering CT or a suitable 5 A interface. A **5 A / 50 mA** interposing CT gives an overall 400 A / 50 mA rating. Verify the burden seen by both CTs and calibrate the complete assembly. Keep a 5 A secondary connected to its rated burden or shorted via a CT shorting block whenever primary current can flow. [CT secondary and shorting guidance](https://www.se.com/us/en/faqs/FA125574/)
+Choose the lowest primary rating that covers the maximum expected current.
+
+Check the CT datasheet for its specified accuracy range, frequency and permitted burden, including the board burden and lead resistance.
+
+The spans in the table are nominal. The lowest usable current depends on the CT, meter and calibration, and a higher primary rating produces less signal at low loads. Allow for peaks and verify that the meter input stays within range for the expected waveform.
+
+##### Using a 5 A secondary
+
+A **400 A / 5 A** CT requires an interposing metering CT or a suitable 5 A interface. A **5 A / 50 mA** interposing CT gives an overall 400 A / 50 mA rating. Verify the burden seen by both CTs and calibrate the complete assembly.
+
+Keep a 5 A secondary connected to its rated burden or shorted via a CT shorting block whenever primary current can flow. [CT secondary and shorting guidance](https://www.se.com/us/en/faqs/FA125574/)
 
 #### Cables
 
