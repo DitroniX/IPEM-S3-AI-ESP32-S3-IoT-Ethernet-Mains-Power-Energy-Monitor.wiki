@@ -32,7 +32,7 @@ For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal *
 
 ##### Lower-current clamp examples
 
-**1× display multiplier means no extra scaling in the application.** The driver divides the raw `Irms` count by 1,000, and the application displays that value in amps. For example, **20,000 counts → 20.000 A**. In the high-current table, a separate multiplier converts the driver reading to primary amps. For example, **25,000 counts → 25.000 A × 8 → 200 A**. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
+The lower-current rows use **1× display scaling**. The **100 A / 50 mA reference row** uses **2×** for full-range readout. **1× means no extra scaling in the application.** The driver divides the raw `Irms` count by 1,000, and the application displays that value in amps. For example, **20,000 counts → 20.000 A**. In the high-current table, a separate multiplier converts the driver reading to primary amps. For example, **25,000 counts → 25.000 A × 8 → 200 A**. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
 
 <table width="100%">
   <thead>
@@ -94,8 +94,18 @@ For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal *
       <td>16,750<br><code>0x416E</code><br>If current-output</td>
       <td>60,000 if the full 60 A span is verified</td>
     </tr>
+    <tr>
+      <td><strong>YHDC SCT-013-000, 100 A / 50 mA</strong><br>Standard IPEM/EPEM reference</td>
+      <td>0–100 A</td>
+      <td>50 mA, 2,000:1 current ratio</td>
+      <td>Use standard CT mode with the onboard burden. For full-range readout, use the recommended starting gain and a 2× application multiplier.</td>
+      <td><strong>16,750</strong><br><code>0x416E</code></td>
+      <td>50,000 at 100 A with 2× display scaling</td>
+    </tr>
   </tbody>
 </table>
+
+The fixture reference gain is **33,500** (`0x82DC`). If that value is calibrated for the fitted clamp, halve it to **16,750** (`0x416E`) as the recommended starting point for 0–100 A readout. Confirm both the gain and the 2× readout against a reference current.
 
 [YHDC SCT010T specification](https://manuals.plus/m/daef96a17f94194b398eb4f0b6131104c3dc9f19e4ed6ca7939956e19e883c93) · [YHDC SCT-013 series datasheet](https://www.electronicoscaldas.com/datasheet/SCT-013-Series_YHDC.pdf#page=1)
 
