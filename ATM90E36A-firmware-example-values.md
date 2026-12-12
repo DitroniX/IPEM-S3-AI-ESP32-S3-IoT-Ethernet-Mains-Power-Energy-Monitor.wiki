@@ -6,13 +6,36 @@ For sensor selection, jumper wiring, and the Atmel reference checks, see [AC Cur
 
 The YHDC SCT-013-000 **100 A / 50 mA current-output clamp** is the **standard calibration reference for all IPEM and EPEM boards**. The table gives the ATM90E36A reference settings as implemented in `include/BoardConfig.h` for the IPEM S3-AI production **1.2611.104** bring-up fixture. Use these values as the starting point for that reference setup and verify the final gain against a known current on each fitted channel.
 
-| Setting | ATM90E36A standard 100 A / 50 mA reference |
-| --- | --- |
-| `LineFreq` → `MMode0` | `389` (`0x0185`), 50 Hz, with the integrator disabled |
-| `PGAGain` → `MMode1` | `0x5555`, 2× analogue PGA for each ADC channel and 2× digital PGA for the current channels |
-| `CurrentGainCT1`, `CurrentGainCT2`, `CurrentGainCT3`, `CurrentGainCTN` | `33500` each |
-| `VoltageGain1`, `VoltageGain2`, `VoltageGain3` | `20200` each |
-| Fixture options | `ATM_SINGLE_PHASE = true`, `ATM_SPLIT_PHASE = false` |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="430">Setting</th>
+      <th width="570">ATM90E36A standard 100 A / 50 mA reference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>LineFreq</code> → <code>MMode0</code></td>
+      <td><code>389</code> (<code>0x0185</code>), 50 Hz, with the integrator disabled</td>
+    </tr>
+    <tr>
+      <td><code>PGAGain</code> → <code>MMode1</code></td>
+      <td><code>0x5555</code>, 2&#215; analogue PGA for each ADC channel and 2&#215; digital PGA for the current channels</td>
+    </tr>
+    <tr>
+      <td><code>CurrentGainCT1</code>, <code>CurrentGainCT2</code>, <code>CurrentGainCT3</code>, <code>CurrentGainCTN</code></td>
+      <td><code>33500</code> each</td>
+    </tr>
+    <tr>
+      <td><code>VoltageGain1</code>, <code>VoltageGain2</code>, <code>VoltageGain3</code></td>
+      <td><code>20200</code> each</td>
+    </tr>
+    <tr>
+      <td>Fixture options</td>
+      <td><code>ATM_SINGLE_PHASE = true</code>, <code>ATM_SPLIT_PHASE = false</code></td>
+    </tr>
+  </tbody>
+</table>
 
 [Bring-up firmware example](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/25e184abff24db21eecc64bf56d55f4e70b5af52/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/include/BoardConfig.h#L11-L24)
 
@@ -22,11 +45,40 @@ Use the standard CT jumper position with the onboard burden for this clamp. The 
 
 These example `PGAGain` values change the analogue PGA on all four current channels. They keep the voltage-channel analogue gain and current digital gain at 2×. For a CT1-only test, use `0x5554` for 1× or `0x5556` for 4× and leave the other channels at 2×.
 
-| `PGAGain` | Current analogue gain | ADC limit | 100 A / 1 V estimated ceiling | 60 A / 1 V estimated ceiling |
-| --- | --- | --- | --- | --- |
-| `0x5500` | 1× | 720 mV RMS | 72 A RMS | 43.2 A RMS |
-| `0x5555` (as used) | 2× | 360 mV RMS | 36 A RMS | 21.6 A RMS |
-| `0x55AA` | 4× | 180 mV RMS | 18 A RMS | 10.8 A RMS |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="160"><code>PGAGain</code></th>
+      <th width="210">Current analogue gain</th>
+      <th width="150">ADC limit</th>
+      <th width="240">100 A / 1 V estimated ceiling</th>
+      <th width="240">60 A / 1 V estimated ceiling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>0x5500</code></td>
+      <td>1&#215;</td>
+      <td>720 mV RMS</td>
+      <td>72 A RMS</td>
+      <td>43.2 A RMS</td>
+    </tr>
+    <tr>
+      <td><code>0x5555</code> (as used)</td>
+      <td>2&#215;</td>
+      <td>360 mV RMS</td>
+      <td>36 A RMS</td>
+      <td>21.6 A RMS</td>
+    </tr>
+    <tr>
+      <td><code>0x55AA</code></td>
+      <td>4&#215;</td>
+      <td>180 mV RMS</td>
+      <td>18 A RMS</td>
+      <td>10.8 A RMS</td>
+    </tr>
+  </tbody>
+</table>
 
 These are **analogue ADC ceilings**, assuming a sine wave and approximately unity transfer from the clamp terminals. Check the actual limit with the [voltage-output clamp bench test](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps#bench-test-on-production-revision-12611104) and leave headroom. At 4×, a 60 A / 1 V clamp is already close to the estimated ceiling at 10 A. At 2×, it gives about 167 mV RMS at 10 A and has more headroom. Neither 1 V clamp can use its full nameplate range on a unity-transfer path at any of these gains.
 
@@ -40,11 +92,32 @@ For an ideal change from a 100 A / 1 V clamp to a 60 A / 1 V clamp at the same P
 
 ## Gain limits and register values
 
-| Control | Supported values | S3-AI reference setting |
-| --- | --- | --- |
-| Analogue PGA per ADC channel | **1× minimum**, 2×, **4× maximum** (field codes 00, 01, 10) | 2× |
-| Digital PGA for all four current channels | **1× minimum**, 2×, 4×, **8× maximum** (field codes 00, 01, 10, 11) | 2× |
-| Current RMS calibration (`IgainA/B/C/N`) | Firmware fields are unsigned 16-bit, **0–65,535** (`0x0000–0xFFFF`) | 33,500 (`0x82DC`) per channel. IC power-on value is 30,000 (`0x7530`). |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="240">Control</th>
+      <th width="400">Supported values</th>
+      <th width="360">S3-AI reference setting</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Analogue PGA per ADC channel</td>
+      <td><strong>1&#215; minimum</strong>, 2&#215;, <strong>4&#215; maximum</strong> (field codes 00, 01, 10)</td>
+      <td>2&#215;</td>
+    </tr>
+    <tr>
+      <td>Digital PGA for all four current channels</td>
+      <td><strong>1&#215; minimum</strong>, 2&#215;, 4&#215;, <strong>8&#215; maximum</strong> (field codes 00, 01, 10, 11)</td>
+      <td>2&#215;</td>
+    </tr>
+    <tr>
+      <td>Current RMS calibration (<code>IgainA/B/C/N</code>)</td>
+      <td>Firmware fields are unsigned 16-bit, <strong>0–65,535</strong> (<code>0x0000–0xFFFF</code>)</td>
+      <td>33,500 (<code>0x82DC</code>) per channel. IC power-on value is 30,000 (<code>0x7530</code>).</td>
+    </tr>
+  </tbody>
+</table>
 
 At 1×, 2× and 4× analogue PGA, the ADC differential input ceilings are **720, 360 and 180 mV RMS**, respectively. Digital gain occurs after conversion. It cannot recover analogue headroom. The `Igain` range is the field's numeric capacity. Choose the working value by calibration within the linear range. [ATM90E36A datasheet, configuration and electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=59)
 
@@ -103,10 +176,30 @@ With an isolated current-loop fixture and reference meter, apply a known current
 
 If the scaled readout differs, use `new CurrentGainCT1 = old CurrentGainCT1 × reference amps / scaled displayed amps`, rounded to the nearest integer. Rebuild and verify the zero reading and several points through **100 A equivalent primary current**.
 
-| Reference primary current | Target `Irms` register | Driver getter | Scaled readout |
-| --- | --- | --- | --- |
-| 20 A | 10,000 counts | 10.000 A | 20.000 A |
-| 100 A | 50,000 counts | 50.000 A | 100.000 A |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="260">Reference primary current</th>
+      <th width="260">Target <code>Irms</code> register</th>
+      <th width="240">Driver getter</th>
+      <th width="240">Scaled readout</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>20 A</td>
+      <td>10,000 counts</td>
+      <td>10.000 A</td>
+      <td>20.000 A</td>
+    </tr>
+    <tr>
+      <td>100 A</td>
+      <td>50,000 counts</td>
+      <td>50.000 A</td>
+      <td>100.000 A</td>
+    </tr>
+  </tbody>
+</table>
 
 At 100 A the expected register value is **50,000**, below the **65,535** count ceiling. This scaling addresses register range. If the clamp or ADC waveform clips first, resolve that signal limit before treating 100 A as usable. [Microchip measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
 
@@ -134,10 +227,31 @@ At 100 A the expected register value is **50,000**, below the **65,535** count c
 
 ### ATM90E36A register cross-reference
 
-| Register | Address | Role in this example |
-| --- | --- | --- |
-| `MMode1` | `0x34` | Holds `PGAGain = 0x5555`, which selects the default 2× analogue and 2× current digital PGA. |
-| `IgainA` | `0x62` | Receives `CurrentGainCT1` for CT1 on phase A. |
-| `IrmsA` (`IRMSCT1` in the driver) | `0xDD` | The upper RMS word read by `GetLineCurrentCT1()`. The driver divides the word by 1000 before the application applies the 2× scale. |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="220">Register</th>
+      <th width="150">Address</th>
+      <th width="630">Role in this example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>MMode1</code></td>
+      <td><code>0x34</code></td>
+      <td>Holds <code>PGAGain = 0x5555</code>, which selects the default 2&#215; analogue and 2&#215; current digital PGA.</td>
+    </tr>
+    <tr>
+      <td><code>IgainA</code></td>
+      <td><code>0x62</code></td>
+      <td>Receives <code>CurrentGainCT1</code> for CT1 on phase A.</td>
+    </tr>
+    <tr>
+      <td><code>IrmsA</code> (<code>IRMSCT1</code> in the driver)</td>
+      <td><code>0xDD</code></td>
+      <td>The upper RMS word read by <code>GetLineCurrentCT1()</code>. The driver divides the word by 1000 before the application applies the 2&#215; scale.</td>
+    </tr>
+  </tbody>
+</table>
 
 The [ATM90E36A Registers wiki page](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers) links to the full register spreadsheet and PDF.

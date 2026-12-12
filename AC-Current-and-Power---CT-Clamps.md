@@ -34,14 +34,68 @@ For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal *
 
 The register targets below use a 1× display multiplier. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
 
-| Example clamp or rating | Nominal primary span | Rated output and ratio | Suitability on the S3-AI | Starting `Igain` | Target `Irms` at rated current |
-| --- | --- | --- | --- | --- | --- |
-| 20 A / 50 mA current-output CT (target specification) | 0–20 A | 50 mA, 400:1 current ratio | Suitable in standard CT mode when the board burden and leads meet the CT specification. | 6,700 | 20,000 |
-| YHDC SCT010T, 20 A / 20 mA version | 0–20 A | 20 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads, then verify calibration and low-current readings. | 16,750 | 20,000 |
-| YHDC SCT010T, 50 A / 50 mA version | 0–50 A | 50 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads. | 16,750 | 50,000 |
-| YHDC SCT-013-005, -010, -020, -030 or -050 | 0–5, 0–10, 0–20, 0–30 or 0–50 A, respectively | 1 V RMS at the rated current | Requires a compatible high-impedance voltage interface with suitable scaling. | Calibrate with fitted voltage interface | 1,000 counts per primary amp at 1× display scaling, within the verified input range |
-| OPCT10AL, 60 A / 1 V jack version | 0–60 A | 1 V RMS at 60 A | Requires the same voltage-interface checks. Confirm the output marked on the clamp. | Calibrate with fitted voltage interface | 1,000 counts per primary amp at 1× display scaling, within the verified input range |
-| OPCT10AL, 60 A wired version marked 1,000:1 | 0–60 A | 60 mA calculated at 60 A if it is the current-output version | Verify the exact variant and burden rating. It reaches the nominal 50 mA board design target at 50 A. Use the full 60 A span only if the board and gain setting are verified for it. | 16,750 if current-output | 60,000 if the full 60 A span is verified |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="190">Example clamp or rating</th>
+      <th width="105">Nominal primary span</th>
+      <th width="125">Rated output and ratio</th>
+      <th width="270">Suitability on the S3-AI</th>
+      <th width="120">Starting <code>Igain</code></th>
+      <th width="190">Target <code>Irms</code> at rated current</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>20 A / 50 mA current-output CT (target specification)</td>
+      <td>0–20 A</td>
+      <td>50 mA, 400:1 current ratio</td>
+      <td>Suitable in standard CT mode when the board burden and leads meet the CT specification.</td>
+      <td>6,700</td>
+      <td>20,000</td>
+    </tr>
+    <tr>
+      <td>YHDC SCT010T, 20 A / 20 mA version</td>
+      <td>0–20 A</td>
+      <td>20 mA, 1,000:1 current ratio</td>
+      <td>Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads, then verify calibration and low-current readings.</td>
+      <td>16,750</td>
+      <td>20,000</td>
+    </tr>
+    <tr>
+      <td>YHDC SCT010T, 50 A / 50 mA version</td>
+      <td>0–50 A</td>
+      <td>50 mA, 1,000:1 current ratio</td>
+      <td>Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads.</td>
+      <td>16,750</td>
+      <td>50,000</td>
+    </tr>
+    <tr>
+      <td>YHDC SCT-013-005, -010, -020, -030 or -050</td>
+      <td>0–5, 0–10, 0–20, 0–30 or 0–50 A, respectively</td>
+      <td>1 V RMS at the rated current</td>
+      <td>Requires a compatible high-impedance voltage interface with suitable scaling.</td>
+      <td>Calibrate with fitted voltage interface</td>
+      <td>1,000 counts per primary amp at 1&#215; display scaling, within the verified input range</td>
+    </tr>
+    <tr>
+      <td>OPCT10AL, 60 A / 1 V jack version</td>
+      <td>0–60 A</td>
+      <td>1 V RMS at 60 A</td>
+      <td>Requires the same voltage-interface checks. Confirm the output marked on the clamp.</td>
+      <td>Calibrate with fitted voltage interface</td>
+      <td>1,000 counts per primary amp at 1&#215; display scaling, within the verified input range</td>
+    </tr>
+    <tr>
+      <td>OPCT10AL, 60 A wired version marked 1,000:1</td>
+      <td>0–60 A</td>
+      <td>60 mA calculated at 60 A if it is the current-output version</td>
+      <td>Verify the exact variant and burden rating. It reaches the nominal 50 mA board design target at 50 A. Use the full 60 A span only if the board and gain setting are verified for it.</td>
+      <td>16,750 if current-output</td>
+      <td>60,000 if the full 60 A span is verified</td>
+    </tr>
+  </tbody>
+</table>
 
 [YHDC SCT010T specification](https://manuals.plus/m/daef96a17f94194b398eb4f0b6131104c3dc9f19e4ed6ca7939956e19e883c93) · [YHDC SCT-013 series datasheet](https://www.electronicoscaldas.com/datasheet/SCT-013-Series_YHDC.pdf#page=1)
 
@@ -67,11 +121,32 @@ The published S3-AI bring-up firmware for production revision **1.2611.104** wri
 
 With the default **2× analogue PGA**, a **100 A / 1 V** clamp is expected to reach the ADC input limit at **about 36 A RMS**. The calculation divides the ADC limit of **360 mV RMS differential** by the clamp sensitivity of **10 mV/A**. It assumes a 50/60 Hz sine wave and approximately unity transfer through the traced analogue path at mains frequency.
 
-| Analogue PGA gain | ADC differential limit | Estimated primary current at the ADC limit |
-| --- | --- | --- |
-| 1× | 720 mV RMS | 72 A RMS |
-| **2× (bring-up firmware default)** | **360 mV RMS** | **36 A RMS** |
-| 4× | 180 mV RMS | 18 A RMS |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="310">Analogue PGA gain</th>
+      <th width="310">ADC differential limit</th>
+      <th width="380">Estimated primary current at the ADC limit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1&#215;</td>
+      <td>720 mV RMS</td>
+      <td>72 A RMS</td>
+    </tr>
+    <tr>
+      <td><strong>2&#215; (bring-up firmware default)</strong></td>
+      <td><strong>360 mV RMS</strong></td>
+      <td><strong>36 A RMS</strong></td>
+    </tr>
+    <tr>
+      <td>4&#215;</td>
+      <td>180 mV RMS</td>
+      <td>18 A RMS</td>
+    </tr>
+  </tbody>
+</table>
 
 A 20 A sine-wave load gives about **200 mV RMS** at the clamp and has headroom at 2× under these assumptions. Allow for clamp tolerance and waveform peaks. The clipping point is an estimate and has yet to be measured on the production board. [ATM90E36A electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
@@ -82,10 +157,30 @@ A 20 A sine-wave load gives about **200 mV RMS** at the clamp and has headroom a
 3. **Record the limit.** Observe the raw ADC waveform if available. Record the highest terminal voltage with clean peaks and the first voltage where the peaks flatten. If only RMS readings are available, compare the reported current against the measured input voltage and record where it first departs from the low-level linear trend. Treat that result as an estimate, since a reporting limit can also cause flattening. Log the board revision, channel, frequency and gain readback.
 4. **Convert the result to primary current.** Multiply the measured input limit in volts RMS by **100 A/V** for a 100 A / 1 V clamp or **60 A/V** for a 60 A / 1 V clamp. To verify the complete sensor chain, repeat with the clamp connected around a conductor driven by an isolated low-voltage AC current source. With multiple passes in the same direction, multiply the measured loop current by the number of passes to obtain the equivalent single-pass primary current.
 
-| Voltage-output clamp | Nominal sensitivity | Output at 10 A RMS | Estimated limit if clipping starts at 360 mV RMS at the terminals |
-| --- | --- | --- | --- |
-| 100 A / 1 V | 10 mV/A | 100 mV RMS | 36 A RMS |
-| 60 A / 1 V | 16.7 mV/A | 167 mV RMS | 21.6 A RMS |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="240">Voltage-output clamp</th>
+      <th width="210">Nominal sensitivity</th>
+      <th width="200">Output at 10 A RMS</th>
+      <th width="350">Estimated limit if clipping starts at 360 mV RMS at the terminals</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>100 A / 1 V</td>
+      <td>10 mV/A</td>
+      <td>100 mV RMS</td>
+      <td>36 A RMS</td>
+    </tr>
+    <tr>
+      <td>60 A / 1 V</td>
+      <td>16.7 mV/A</td>
+      <td>167 mV RMS</td>
+      <td>21.6 A RMS</td>
+    </tr>
+  </tbody>
+</table>
 
 The **60 A / 1 V** clamp gives about **67% more signal** at the same low current. It reaches the ADC limit at a lower primary current. Use the measured limit to set the range and leave headroom for peaks. [ATM90E36A ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
@@ -97,13 +192,66 @@ At 100 A the clamp delivers 1 V RMS. To measure its full range, use a verified h
 
 For the standard IPEM S3-AI CT input with its onboard burden, choose a **current-output CT rated for 50 mA RMS at its rated primary current**. The YHDC SCT-013-000 (100 A / 50 mA) is the reference example. For higher primary currents, use the same secondary rating and calibrate each channel for the fitted CT. [S3-AI CT input documentation](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor#ct-clamps-and-rogowski-current-transformer)
 
-| Nominal primary span (A RMS) | CT rating (primary / secondary) | Current ratio (primary:secondary) | Turns ratio (primary:secondary) | Starting `Igain` | Display multiplier | Target `Irms` at rated current |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0–100 A | 100 A / 50 mA | 2,000:1 | 1:2,000 | 16,750 | 2× | 50,000 |
-| 0–200 A | 200 A / 50 mA | 4,000:1 | 1:4,000 | 16,750 | 4× | 50,000 |
-| 0–300 A | 300 A / 50 mA | 6,000:1 | 1:6,000 | 16,750 | 6× | 50,000 |
-| 0–400 A | 400 A / 50 mA | 8,000:1 | 1:8,000 | 16,750 | 8× | 50,000 |
-| 0–500 A | 500 A / 50 mA | 10,000:1 | 1:10,000 | 16,750 | 10× | 50,000 |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="145">Nominal primary span (A RMS)</th>
+      <th width="165">CT rating (primary / secondary)</th>
+      <th width="145">Current ratio (primary:secondary)</th>
+      <th width="145">Turns ratio (primary:secondary)</th>
+      <th width="110">Starting <code>Igain</code></th>
+      <th width="125">Display multiplier</th>
+      <th width="165">Target <code>Irms</code> at rated current</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0–100 A</td>
+      <td>100 A / 50 mA</td>
+      <td>2,000:1</td>
+      <td>1:2,000</td>
+      <td>16,750</td>
+      <td>2&#215;</td>
+      <td>50,000</td>
+    </tr>
+    <tr>
+      <td>0–200 A</td>
+      <td>200 A / 50 mA</td>
+      <td>4,000:1</td>
+      <td>1:4,000</td>
+      <td>16,750</td>
+      <td>4&#215;</td>
+      <td>50,000</td>
+    </tr>
+    <tr>
+      <td>0–300 A</td>
+      <td>300 A / 50 mA</td>
+      <td>6,000:1</td>
+      <td>1:6,000</td>
+      <td>16,750</td>
+      <td>6&#215;</td>
+      <td>50,000</td>
+    </tr>
+    <tr>
+      <td>0–400 A</td>
+      <td>400 A / 50 mA</td>
+      <td>8,000:1</td>
+      <td>1:8,000</td>
+      <td>16,750</td>
+      <td>8&#215;</td>
+      <td>50,000</td>
+    </tr>
+    <tr>
+      <td>0–500 A</td>
+      <td>500 A / 50 mA</td>
+      <td>10,000:1</td>
+      <td>1:10,000</td>
+      <td>16,750</td>
+      <td>10&#215;</td>
+      <td>50,000</td>
+    </tr>
+  </tbody>
+</table>
 
 ##### Using the register guide values
 
