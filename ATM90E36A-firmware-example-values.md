@@ -230,6 +230,66 @@ You can set **20 A as full scale on a display or chart**. Electrically, 20 A pro
 
 If you need a larger signal at low loads, a **20 A / 50 mA CT** produces five times the signal at the same primary current. With the existing clamp on an **isolated bench loop**, five same-direction passes carrying 4 A produce 20 A equivalent primary current. With multiple passes, account for the effective turns ratio during calibration and leave headroom for peaks. Verify accuracy at the lowest current you need. A register count alone does not establish the smallest current the clamp and board can measure accurately. [ATM90E36A ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
+### BoardConfig.h and readout changes for 50 A and 20 A
+
+Use the **same 100 A / 50 mA clamp on CT1**, one primary pass for normal use, and the standard CT jumper position. Apply **one** of the following configurations in the PlatformIO **Bring Up Test** project. These starting gains assume the original **33,500 (`0x82DC`)** at `0x5555` was calibrated for the fitted clamp.
+
+#### 0–50 A configuration
+
+In `include/BoardConfig.h`, replace the existing `PGAGain` and `CurrentGainCT1` declarations. Add `CurrentScaleCT1` next to the CT1 gain, or replace its value if you already added it for the 100 A example.
+
+```cpp
+constexpr uint16_t PGAGain = 0x5556;        // CT1 analogue PGA 4×
+constexpr uint16_t CurrentGainCT1 = 0x416E; // 16,750 starting gain
+constexpr double CurrentScaleCT1 = 1.0;
+```
+
+#### 0–20 A configuration
+
+Make the same replacements with the 20 A values.
+
+```cpp
+constexpr uint16_t PGAGain = 0x5556;        // CT1 analogue PGA 4×
+constexpr uint16_t CurrentGainCT1 = 0xA393; // 41,875 starting gain
+constexpr double CurrentScaleCT1 = 0.4;
+```
+
+In both configurations, `0x5556` changes only the CT1 analogue PGA from 2× to 4× relative to `0x5555`. The shared current digital PGA stays at 2×. Keep the other channel gains as configured. The existing `meter.begin(...)` call passes the gain settings to the driver.
+
+#### Apply the selected multiplier to both readouts
+
+In `src/main.cpp`, replace the CT1 assignment in `testMeter()` and the `current[]` initializer in the display code with the following. If you already applied these changes for the 100 A example, only the constants in `BoardConfig.h` need changing.
+
+```cpp
+// In testMeter(), for the serial output:
+const double ct1 = meter.GetLineCurrentCT1() * CurrentScaleCT1;
+
+// In the display code:
+const double current[] = {
+    meter.GetLineCurrentCT1() * CurrentScaleCT1,
+    meter.GetLineCurrentCT2(),
+    meter.GetLineCurrentCT3(),
+};
+```
+
+`GetLineCurrentCT1()` divides the `IrmsA` register count by 1,000. Apply `CurrentScaleCT1` once to that result. On the 20 A configuration, **50,000 counts → 50.000 from the driver → 20.000 A displayed**.
+
+#### Bench test and expected readings
+
+Build and upload each configuration separately using the [PlatformIO build and bench steps](#build-and-bench-test-in-platformio). With an isolated low-voltage AC current loop and a reference meter, check zero, **10 A equivalent**, and the selected range endpoint. With five same-direction passes through the clamp, **2 A RMS** in the loop gives **10 A equivalent**. Use **10 A RMS** for the 50 A endpoint or **4 A RMS** for the 20 A endpoint. Keep the return conductor outside the clamp.
+
+<table width="100%">
+  <thead><tr><th width="190">Configuration</th><th width="230">Reference primary current</th><th width="175">Target IrmsA</th><th width="195">Driver reading</th><th width="210">Displayed current</th></tr></thead>
+  <tbody>
+    <tr><td>0–50 A</td><td>10 A</td><td>10,000 counts</td><td>10.000</td><td>10.000 A</td></tr>
+    <tr><td>0–50 A</td><td>50 A</td><td>50,000 counts</td><td>50.000</td><td>50.000 A</td></tr>
+    <tr><td>0–20 A</td><td>10 A</td><td>25,000 counts</td><td>25.000</td><td>10.000 A</td></tr>
+    <tr><td>0–20 A</td><td>20 A</td><td>50,000 counts</td><td>50.000</td><td>20.000 A</td></tr>
+  </tbody>
+</table>
+
+If a stable reading differs from the reference below clipping, start with `new CurrentGainCT1 = old CurrentGainCT1 × reference amps / displayed amps`, rounded to the nearest integer. Rebuild and recheck the selected endpoint. The table gives expected results after calibration. Confirm linearity on the bench before treating either range as verified.
+
 ## Adjusting the reported current
 
 After choosing a PGA setting, calibrate the fitted clamp below clipping. Use `new CurrentGain = old CurrentGain × reference current / reported current`. For example, if a 10.0 A reference reads 12.0 A with the default `33500`, try **27917** for that channel and check again at several points.
