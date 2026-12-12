@@ -8,7 +8,7 @@ A Rogowski coil is a good option for a large conductor or busbar. A flexible coi
 2. **Set up the input.** For a raw coil, power off the board, select the **Rogowski jumper position** on a supported channel, and connect the coil to that input. In the firmware, enable the ATM90E36A integrator for a raw coil. A coil with an external integrator needs a suitable voltage-input path and the IC integrator disabled.
 3. **Check against a known load.** With the circuit de-energized, fit the coil around **one insulated conductor** and close the loop fully. Follow the polarity marking and use the matching voltage phase for power measurement. Once the circuit is energized, compare the reading with a reference meter and check the import/export direction.
 
-**On this page** · [Choose a coil](#choose-a-rogowski-coil) · [Wiring and input design](#wiring-and-input-design) · [Firmware and calibration](#firmware-settings) · [Bench checks](#bench-checks-and-troubleshooting)
+**On this page** · [Choose a coil](#choose-a-rogowski-coil) · [Wiring and input design](#wiring-and-input-design) · [Firmware and calibration](#firmware-settings) · [Bench checks](#bench-checks-and-troubleshooting) · [Print view](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils---Print)
 
 ## Choose a Rogowski coil
 

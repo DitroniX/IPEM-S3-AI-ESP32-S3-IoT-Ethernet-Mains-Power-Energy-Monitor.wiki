@@ -10,7 +10,7 @@ Use a **YHDC SCT-013-000 (100 A / 50 mA, current output)** or an equivalent clam
 
 The standard settings are enough for a first reading. If you need to report the full **0–100 A** range, use the [full-range firmware example](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values#firmware-example-for-0100-a-on-ct1).
 
-**On this page** · [Choose a CT](#choose-a-ct) · [Voltage-output clamps](#voltage-output-clamps) · [Wiring and input design](#wiring-and-input-design) · [Bench test](#bench-test-on-production-revision-12611104) · [Firmware and troubleshooting](#firmware-settings)
+**On this page** · [Choose a CT](#choose-a-ct) · [Voltage-output clamps](#voltage-output-clamps) · [Wiring and input design](#wiring-and-input-design) · [Bench test](#bench-test-on-production-revision-12611104) · [Firmware and troubleshooting](#firmware-settings) · [Print view](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps---Print)
 
 ## Choose a CT
 
