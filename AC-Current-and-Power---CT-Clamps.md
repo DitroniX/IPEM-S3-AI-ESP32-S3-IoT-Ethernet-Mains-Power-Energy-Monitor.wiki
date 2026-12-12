@@ -256,4 +256,14 @@ If the scaled readout differs, use `new CurrentGainCT1 = old CurrentGainCT1 × r
 
 At 100 A the expected register value is **50,000**, below the **65,535** count ceiling. This scaling addresses register range. If the clamp or ADC waveform clips first, resolve that signal limit before treating 100 A as usable. [Microchip measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
 
+##### ATM90E36A register cross-reference
+
+| Register | Address | Role in this example |
+| --- | --- | --- |
+| `MMode1` | `0x34` | Holds `PGAGain = 0x5555`, which selects the default 2× analogue and 2× current digital PGA. |
+| `IgainA` | `0x62` | Receives `CurrentGainCT1` for CT1 on phase A. |
+| `IrmsA` (`IRMSCT1` in the driver) | `0xDD` | The upper RMS word read by `GetLineCurrentCT1()`. The driver divides the word by 1000 before the application applies the 2× scale. |
+
+The [ATM90E36A Registers wiki page](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers) links to the full register spreadsheet and PDF.
+
 For raw coils and their firmware configuration, see [AC Current and Power - Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils).
