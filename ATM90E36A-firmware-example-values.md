@@ -41,6 +41,37 @@ The YHDC SCT-013-000 **100 A / 50 mA current-output clamp** is the **standard ca
 
 Use the standard CT jumper position with the onboard burden for this clamp. The current calibration values scale the RMS readings. The analogue PGA controls ADC headroom.
 
+### 100 A / 50 mA reference and full-range readout
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="230">Reference CT</th>
+      <th width="180">Fixture default <code>Igain</code></th>
+      <th width="210">Recommended starting <code>Igain</code> for 0–100 A</th>
+      <th width="155">Application multiplier</th>
+      <th width="225">Target <code>Irms</code> at 100 A</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>YHDC SCT-013-000<br>100 A / 50 mA</td>
+      <td>33,500<br><code>0x82DC</code></td>
+      <td>16,750<br><code>0x416E</code></td>
+      <td>2×</td>
+      <td>50,000 counts<br>50.000 A from the driver, 100.000 A displayed</td>
+    </tr>
+  </tbody>
+</table>
+
+### Why use a 2× display multiplier?
+
+With **1× display scaling** and calibration to actual primary amps, 100 A would require **100,000 counts** at the bring-up driver's scale of **1,000 counts per amp**. The unsigned 16-bit RMS word can hold only **65,535 counts**, so the unscaled readout tops out at **65.535 A**.
+
+Halving the calibrated `Igain` maps 100 A to **50,000 counts**. The application doubles the driver's **50.000 A** reading to display **100.000 A**. A 2× multiplier is a convenient choice that leaves **15,535 counts of register headroom** at 100 A. The readout step becomes **2 mA per count** of the upper RMS word. The clamp, burden, and analogue PGA still determine the actual signal range and need bench verification. [ATM90E36A measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
+
+Use **16,750** as the starting value if **33,500** was calibrated for the fitted clamp. If your calibrated value differs, start with half of that value and verify the readout against a reference meter. See [the CT1 implementation and bench test](#firmware-example-for-0100-a-on-ct1).
+
 ## Comparing analogue PGA settings
 
 These example `PGAGain` values change the analogue PGA on all four current channels. They keep the voltage-channel analogue gain and current digital gain at 2×. For a CT1-only test, use `0x5554` for 1× or `0x5556` for 4× and leave the other channels at 2×.
