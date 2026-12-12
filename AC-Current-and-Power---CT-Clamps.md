@@ -37,7 +37,7 @@ For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal *
 The lower-current rows use **1× display scaling**. The **100 A / 50 mA reference row** uses **2×** for full-range readout. **1× means no extra scaling in the application.** The driver divides the raw `Irms` count by 1,000, and the application displays that value in amps. For example, **20,000 counts → 20.000 A**. In the high-current table, a separate multiplier converts the driver reading to primary amps. For example, **25,000 counts → 25.000 A × 8 → 200 A**. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
 
 <details>
-<summary>Show lower-current clamp comparison</summary>
+<summary><strong>Show lower-current clamp comparison</strong></summary>
 
 <table width="100%">
   <thead>
@@ -121,7 +121,7 @@ The fixture reference gain is **33,500** (`0x82DC`). If that value is calibrated
 For the standard IPEM S3-AI CT input with its onboard burden, choose a **current-output CT rated for 50 mA RMS at its rated primary current**. The YHDC SCT-013-000 (100 A / 50 mA) is the reference example. For higher primary currents, use the same secondary rating and calibrate each channel for the fitted CT. [S3-AI CT input documentation](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor#ct-clamps-and-rogowski-current-transformer)
 
 <details>
-<summary>Show high-current clamp comparison</summary>
+<summary><strong>Show high-current clamp comparison</strong></summary>
 
 <table width="100%">
   <thead>
@@ -241,7 +241,7 @@ The published S3-AI bring-up firmware for production revision **1.2611.104** wri
 With the default **2× analogue PGA**, a **100 A / 1 V** clamp is expected to reach the ADC input limit at **about 36 A RMS**. The calculation divides the ADC limit of **360 mV RMS differential** by the clamp sensitivity of **10 mV/A**. It assumes a 50/60 Hz sine wave and approximately unity transfer through the traced analogue path at mains frequency.
 
 <details>
-<summary>Show PGA and clipping limits</summary>
+<summary><strong>Show PGA and clipping limits</strong></summary>
 
 <table width="100%">
   <thead>
@@ -277,7 +277,7 @@ A 20 A sine-wave load gives about **200 mV RMS** at the clamp and has headroom a
 ### Bench test on production revision 1.2611.104
 
 <details>
-<summary>Show bench procedure and expected limits</summary>
+<summary><strong>Show bench procedure and expected limits</strong></summary>
 
 1. **Set up one channel.** With the board powered off, select the Rogowski jumper position. Boot the standard bring-up firmware in CT processing mode and verify that **MMode1 (0x34)** reads **0x5555**. Use an isolated low-voltage bench setup.
 2. **Sweep the input.** Disconnect the clamp from the channel. Apply a floating, zero-offset **50 or 60 Hz sine wave** from an isolated generator across the two CT terminals. Start at **100 mV RMS**, measured across the connected input. Increase in small steps, around **5–10 mV RMS** near **360 mV RMS**. Use an isolated differential probe or floating meter so neither input lead is grounded by the instrument.
