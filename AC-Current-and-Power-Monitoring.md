@@ -25,6 +25,24 @@ It is important to use a correctly rated CT clamp. A 100A clamp can be used to m
 
 A 20A CT clamp, for example, can measure very low currents, up to 20A.  Measuring higher current will cause saturation of the ferrite core and incorrect measurements.  For this reason, 100A CT clamps are ideal for most installations.
 
+#### High-current CT clamps (100–500 A)
+
+For the standard IPEM S3-AI CT input with its onboard burden, choose a **current-output CT rated for 50 mA RMS at its rated primary current**. The YHDC SCT-013-000 (100 A / 50 mA) is the reference example. For higher primary currents, use the same secondary rating and calibrate each channel for the fitted CT. [S3-AI CT input documentation](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor#ct-clamps-and-rogowski-current-transformer)
+
+| Nominal primary span (A RMS) | CT rating (primary / secondary) | Current ratio (primary:secondary) | Turns ratio (primary:secondary) |
+| --- | --- | --- | --- |
+| 0–100 A | 100 A / 50 mA | 2,000:1 | 1:2,000 |
+| 0–200 A | 200 A / 50 mA | 4,000:1 | 1:4,000 |
+| 0–300 A | 300 A / 50 mA | 6,000:1 | 1:6,000 |
+| 0–400 A | 400 A / 50 mA | 8,000:1 | 1:8,000 |
+| 0–500 A | 500 A / 50 mA | 10,000:1 | 1:10,000 |
+
+The ratios assume one pass of the primary conductor through the CT. Each row maps its nominal primary span to **0–50 mA RMS** at the S3-AI input. For example, a 400 A / 50 mA CT delivers about 25 mA at 200 A. Use 50 mA as the design target for the maximum expected measurement current.
+
+Choose the lowest primary rating that covers the maximum expected current. Check the CT datasheet for its specified accuracy range, frequency and permitted burden, including the board burden and lead resistance. The spans in the table are nominal. The lowest usable current depends on the CT, meter and calibration, and a higher primary rating produces less signal at low loads. Allow for peaks and verify that the meter input stays within range for the expected waveform.
+
+A **400 A / 5 A** CT requires an interposing metering CT or a suitable 5 A interface. A **5 A / 50 mA** interposing CT gives an overall 400 A / 50 mA rating. Verify the burden seen by both CTs and calibrate the complete assembly. Keep a 5 A secondary connected to its rated burden or shorted via a CT shorting block whenever primary current can flow. [CT secondary and shorting guidance](https://www.se.com/us/en/faqs/FA125574/)
+
 #### Cables
 
 CT Clamps cable is typically around 1M in length.
