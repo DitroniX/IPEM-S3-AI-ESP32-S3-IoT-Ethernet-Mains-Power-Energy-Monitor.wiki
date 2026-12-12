@@ -32,8 +32,8 @@ The Pulse PA3202NL is the rigid coil used in the Atmel reference. The conductor 
 
 The PA3202NL is specified at about **416 µV/A at 50 Hz** and **500 µV/A at 60 Hz**. These are nominal raw-coil outputs for sinusoidal current. [Pulse Sidewinder reference specifications](https://www.tti.com/content/dam/ttiinc/manufacturers/pulse/Resources/G043.pdf#page=6)
 
-<details>
-<summary><strong>Show PA3202NL output at 50 and 60 Hz</strong></summary>
+<details open>
+<summary><strong>PA3202NL output at 50 and 60 Hz</strong></summary>
 
 <table width="100%">
   <thead><tr><th width="300">Primary current (RMS)</th><th width="350">Coil output at 50 Hz</th><th width="350">Coil output at 60 Hz</th></tr></thead>
@@ -80,8 +80,8 @@ Start with enough analogue headroom for the largest expected signal. After selec
 
 ## Bench checks and troubleshooting
 
-<details>
-<summary><strong>Show bench procedure and troubleshooting checks</strong></summary>
+<details open>
+<summary><strong>Bench procedure and troubleshooting checks</strong></summary>
 
 1. Use an **isolated low-voltage AC current loop** and a reference meter. Pass the conductor through the coil once or make multiple passes in the same direction, with the return conductor outside the coil. Five passes carrying **10 A RMS** give **50 A equivalent**.
 2. Check the zero-current reading, then compare at a low point, a calibration point, and near your intended maximum. Record the frequency, coil model, jumper position, PGA setting, and reference current.
