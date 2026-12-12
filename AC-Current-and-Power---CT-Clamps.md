@@ -32,14 +32,16 @@ For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal *
 
 ##### Lower-current clamp examples
 
-| Example clamp or rating | Nominal primary span | Rated output and ratio | Suitability on the S3-AI |
-| --- | --- | --- | --- |
-| 20 A / 50 mA current-output CT (target specification) | 0–20 A | 50 mA, 400:1 current ratio | Suitable in standard CT mode when the board burden and leads meet the CT specification. |
-| YHDC SCT010T, 20 A / 20 mA version | 0–20 A | 20 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads, then verify calibration and low-current readings. |
-| YHDC SCT010T, 50 A / 50 mA version | 0–50 A | 50 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads. |
-| YHDC SCT-013-005, -010, -020, -030 or -050 | 0–5, 0–10, 0–20, 0–30 or 0–50 A, respectively | 1 V RMS at the rated current | Requires a compatible high-impedance voltage interface with suitable scaling. |
-| OPCT10AL, 60 A / 1 V jack version | 0–60 A | 1 V RMS at 60 A | Requires the same voltage-interface checks. Confirm the output marked on the clamp. |
-| OPCT10AL, 60 A wired version marked 1,000:1 | 0–60 A | 60 mA calculated at 60 A if it is the current-output version | Verify the exact variant and burden rating. It reaches the nominal 50 mA board design target at 50 A. Use the full 60 A span only if the board and gain setting are verified for it. |
+The register targets below use a 1× display multiplier. See [Using the register guide values](#using-the-register-guide-values) for the calibration assumptions.
+
+| Example clamp or rating | Nominal primary span | Rated output and ratio | Suitability on the S3-AI | Starting `Igain` | Target `Irms` at rated current |
+| --- | --- | --- | --- | --- | --- |
+| 20 A / 50 mA current-output CT (target specification) | 0–20 A | 50 mA, 400:1 current ratio | Suitable in standard CT mode when the board burden and leads meet the CT specification. | 6,700 | 20,000 |
+| YHDC SCT010T, 20 A / 20 mA version | 0–20 A | 20 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads, then verify calibration and low-current readings. | 16,750 | 20,000 |
+| YHDC SCT010T, 50 A / 50 mA version | 0–50 A | 50 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads. | 16,750 | 50,000 |
+| YHDC SCT-013-005, -010, -020, -030 or -050 | 0–5, 0–10, 0–20, 0–30 or 0–50 A, respectively | 1 V RMS at the rated current | Requires a compatible high-impedance voltage interface with suitable scaling. | Calibrate with fitted voltage interface | 1,000 counts per primary amp at 1× display scaling, within the verified input range |
+| OPCT10AL, 60 A / 1 V jack version | 0–60 A | 1 V RMS at 60 A | Requires the same voltage-interface checks. Confirm the output marked on the clamp. | Calibrate with fitted voltage interface | 1,000 counts per primary amp at 1× display scaling, within the verified input range |
+| OPCT10AL, 60 A wired version marked 1,000:1 | 0–60 A | 60 mA calculated at 60 A if it is the current-output version | Verify the exact variant and burden rating. It reaches the nominal 50 mA board design target at 50 A. Use the full 60 A span only if the board and gain setting are verified for it. | 16,750 if current-output | 60,000 if the full 60 A span is verified |
 
 [YHDC SCT010T specification](https://manuals.plus/m/daef96a17f94194b398eb4f0b6131104c3dc9f19e4ed6ca7939956e19e883c93) · [YHDC SCT-013 series datasheet](https://www.electronicoscaldas.com/datasheet/SCT-013-Series_YHDC.pdf#page=1)
 
@@ -95,13 +97,25 @@ At 100 A the clamp delivers 1 V RMS. To measure its full range, use a verified h
 
 For the standard IPEM S3-AI CT input with its onboard burden, choose a **current-output CT rated for 50 mA RMS at its rated primary current**. The YHDC SCT-013-000 (100 A / 50 mA) is the reference example. For higher primary currents, use the same secondary rating and calibrate each channel for the fitted CT. [S3-AI CT input documentation](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor#ct-clamps-and-rogowski-current-transformer)
 
-| Nominal primary span (A RMS) | CT rating (primary / secondary) | Current ratio (primary:secondary) | Turns ratio (primary:secondary) |
-| --- | --- | --- | --- |
-| 0–100 A | 100 A / 50 mA | 2,000:1 | 1:2,000 |
-| 0–200 A | 200 A / 50 mA | 4,000:1 | 1:4,000 |
-| 0–300 A | 300 A / 50 mA | 6,000:1 | 1:6,000 |
-| 0–400 A | 400 A / 50 mA | 8,000:1 | 1:8,000 |
-| 0–500 A | 500 A / 50 mA | 10,000:1 | 1:10,000 |
+| Nominal primary span (A RMS) | CT rating (primary / secondary) | Current ratio (primary:secondary) | Turns ratio (primary:secondary) | Starting `Igain` | Display multiplier | Target `Irms` at rated current |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0–100 A | 100 A / 50 mA | 2,000:1 | 1:2,000 | 16,750 | 2× | 50,000 |
+| 0–200 A | 200 A / 50 mA | 4,000:1 | 1:4,000 | 16,750 | 4× | 50,000 |
+| 0–300 A | 300 A / 50 mA | 6,000:1 | 1:6,000 | 16,750 | 6× | 50,000 |
+| 0–400 A | 400 A / 50 mA | 8,000:1 | 1:8,000 | 16,750 | 8× | 50,000 |
+| 0–500 A | 500 A / 50 mA | 10,000:1 | 1:10,000 | 16,750 | 10× | 50,000 |
+
+##### Using the register guide values
+
+The tables use the standard **100 A / 50 mA** calibration reference with `Igain = 33500`, the same onboard burden, and the same PGA settings (`MMode1 = 0x5555`). The estimates assume a linear CT and that the reference gain is already calibrated. For a current-output CT on the same input path:
+
+`Starting Igain ≈ 33500 × (50 mA / rated secondary mA) × (rated primary A / 100 A) ÷ display multiplier`
+
+Use `IgainA` (`0x62`) for phase A / CT1. The phase B, phase C and neutral gain registers are `IgainB` (`0x66`), `IgainC` (`0x6A`) and `IgainN` (`0x6D`). The bring-up firmware reads the unsigned upper RMS word, `IrmsA` (`0xDD`) for CT1. Its target is **primary amps × 1000 ÷ display multiplier**, with a maximum of **65,535 counts**. Multiply the driver's reading in amps by the display multiplier once.
+
+For voltage-output clamps, measure and calibrate with the actual voltage interface and gain in place. At **20 A** on a 60 A / 1 V clamp, for example, the nominal clamp output is **333 mV RMS**. With a 1× display multiplier, the register target is **20,000 counts** if the signal path has enough headroom. Verify headroom at the maximum expected current before calibrating the range. [ATM90E36A Registers](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers) · [Firmware calibration examples](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values)
+
+The high-current table targets **50,000 counts** at rated current so the raw `Irms` word has headroom. For example, a 400 A / 50 mA CT starts with `Igain = 16750` and an **8×** display multiplier. At 200 A it delivers 25 mA, targeting **25,000 counts** and a displayed **200 A**.
 
 ##### Current and turns ratios
 
