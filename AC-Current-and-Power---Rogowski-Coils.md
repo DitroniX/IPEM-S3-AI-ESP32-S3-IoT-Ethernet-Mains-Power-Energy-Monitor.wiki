@@ -56,6 +56,46 @@ Rogowski Current Transformers are non-invasive current sensing and are suitable 
 
 ![Rogowski](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Rogowski%20Current%20Transofrmer%20Coil.jpg)
 
+## Rogowski coil range examples
+
+These are raw coil examples for the Rogowski input. The range is the desired display full scale. Check the manufacturer's conductor dimensions and the coil's output at your mains frequency before choosing a model.
+
+<table width="100%">
+<thead><tr><th>Full scale</th><th>Example coil</th><th>Nominal coil output at full scale, 50 Hz</th><th>Nominal coil output at full scale, 60 Hz</th></tr></thead>
+<tbody>
+<tr><td>200 A</td><td>Pulse PA3202NL, through-hole</td><td>83.2 mV RMS</td><td>100 mV RMS</td></tr>
+<tr><td>400 A</td><td>Pulse PA3209NL, through-hole</td><td>185.2 mV RMS</td><td>222.4 mV RMS</td></tr>
+<tr><td>600 A</td><td>Pulse PA3209NL, through-hole</td><td>277.8 mV RMS</td><td>333.6 mV RMS</td></tr>
+<tr><td>600 A</td><td>MFC140, flexible, 600 A version with raw output</td><td>60 mV RMS</td><td>About 72 mV RMS (calculated)</td></tr>
+</tbody>
+</table>
+
+The PA3209NL reaches 333.6 mV RMS at 600 A and 60 Hz, close to the metering IC's nominal 360 mV RMS input limit at 2× PGA for a sine wave. The example uses 1× PGA for additional headroom. Check peak waveform headroom at your installation.
+
+[Pulse Sidewinder product guide](https://www.tti.com/content/dam/ttiinc/manufacturers/pulse/Resources/G043.pdf#page=6) · [MFC140 Rogowski coil catalogue](https://scienter.gr/web/docs/2023_Rogowski-Catalogue_EN.pdf#page=8)
+
+### Worked register values
+
+> **Examples only.** These register values and readout settings have not been bench-tested with the listed coils. The register counts below are hypothetical. Measure your own coil on the target board and calculate its calibration gain before using the readings.
+
+Select the Rogowski input position where applicable. For a raw coil, set bit 10 of `MMode0` (register `0x33`) to enable integration while preserving the other bits. For example, `0x0185` becomes `0x0585`. The integrator setting applies to all current channels on that IC.
+
+Set the CT1 analogue PGA in `MMode1` (register `0x34`). The full register words shown use the reference configuration for the other channels. Preserve those channels' settings if your configuration differs.
+
+<table width="100%">
+<thead><tr><th>Full scale</th><th>Coil</th><th>CT1 PGA and example <code>MMode1</code></th><th>Example reference current</th><th>Hypothetical <code>IrmsA</code> count with test gain</th><th>Calculated <code>IgainA</code></th><th>Current readout multiplier</th></tr></thead>
+<tbody>
+<tr><td>200 A</td><td>PA3202NL</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>4×</td></tr>
+<tr><td>400 A</td><td>PA3209NL</td><td>2× · <code>0x5555</code></td><td>40 A</td><td>9,600</td><td>12,500 (<code>0x30D4</code>)</td><td>8×</td></tr>
+<tr><td>600 A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>60 A</td><td>7,500</td><td>16,000 (<code>0x3E80</code>)</td><td>12×</td></tr>
+<tr><td>600 A</td><td>MFC140</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>12×</td></tr>
+</tbody>
+</table>
+
+These examples start with `IgainA = 24000 (0x5DC0)` and target 5,000 counts at one-tenth of full scale. Calculate `IgainA = round(24000 × 5000 / measured IrmsA counts)` using your own bench reading and the PGA selected for the range. After writing the gain, verify the reading at multiple currents and check for clipping near the target full scale. The expected full-scale count is 50,000.
+
+For firmware that divides the raw RMS current word by 1,000, multiply the result by the listed current readout multiplier. For example, 50,000 counts gives 50.000 A before multiplication and 200.0 A with the 4× multiplier. This multiplier affects current readout only. Calibrate power and energy separately.
+
 ## Wiring and input design
 
 ### Atmel reference design check
