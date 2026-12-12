@@ -61,13 +61,13 @@ Rogowski Current Transformers are non-invasive current sensing and are suitable 
 These are raw coil examples for the Rogowski input. The range is the desired display full scale. Check the manufacturer's conductor dimensions and the coil's output at your mains frequency before choosing a model.
 
 <table width="100%">
-<thead><tr><th>Full scale</th><th>Example coil</th><th>Nominal coil output at full scale, 50 Hz</th><th>Nominal coil output at full scale, 60 Hz</th></tr></thead>
+<thead><tr><th width="90">Full&nbsp;scale</th><th>Example coil</th><th>Nominal coil output at full scale, 50 Hz</th><th>Nominal coil output at full scale, 60 Hz</th></tr></thead>
 <tbody>
-<tr><td>200 A</td><td>Pulse PA3202NL, through-hole</td><td>83.2 mV RMS</td><td>100 mV RMS</td></tr>
-<tr><td>400 A</td><td>Pulse PA3209NL, through-hole</td><td>185.2 mV RMS</td><td>222.4 mV RMS</td></tr>
-<tr><td>600 A</td><td>Pulse PA3209NL, through-hole</td><td>277.8 mV RMS</td><td>333.6 mV RMS</td></tr>
-<tr><td>600 A</td><td>MFC140, flexible, 600 A version with raw output</td><td>60 mV RMS</td><td>About 72 mV RMS (calculated)</td></tr>
-<tr><td>1,000 A</td><td>Pulse PA3209NL, through-hole</td><td>463 mV RMS</td><td>556 mV RMS</td></tr>
+<tr><td>200&nbsp;A</td><td>Pulse PA3202NL, through-hole</td><td>83.2 mV RMS</td><td>100 mV RMS</td></tr>
+<tr><td>400&nbsp;A</td><td>Pulse PA3209NL, through-hole</td><td>185.2 mV RMS</td><td>222.4 mV RMS</td></tr>
+<tr><td>600&nbsp;A</td><td>Pulse PA3209NL, through-hole</td><td>277.8 mV RMS</td><td>333.6 mV RMS</td></tr>
+<tr><td>600&nbsp;A</td><td>MFC140, flexible, 600 A version with raw output</td><td>60 mV RMS</td><td>About 72 mV RMS (calculated)</td></tr>
+<tr><td>1,000&nbsp;A</td><td>Pulse PA3209NL, through-hole</td><td>463 mV RMS</td><td>556 mV RMS</td></tr>
 </tbody>
 </table>
 
@@ -86,13 +86,13 @@ Select the Rogowski input position where applicable. For a raw coil, set bit 10 
 Set the CT1 analogue PGA in `MMode1` (register `0x34`). The full register words shown use the reference configuration for the other channels. Preserve those channels' settings if your configuration differs.
 
 <table width="100%">
-<thead><tr><th>Full scale</th><th>Coil</th><th>CT1 PGA and example <code>MMode1</code></th><th>Example reference current</th><th>Hypothetical <code>IrmsA</code> count with test gain</th><th>Calculated <code>IgainA</code></th><th>Current readout multiplier</th></tr></thead>
+<thead><tr><th width="90">Full&nbsp;scale</th><th>Coil</th><th>CT1 PGA and example <code>MMode1</code></th><th>Example reference current</th><th>Hypothetical <code>IrmsA</code> count with test gain</th><th>Calculated <code>IgainA</code></th><th>Current readout multiplier</th></tr></thead>
 <tbody>
-<tr><td>200 A</td><td>PA3202NL</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>4×</td></tr>
-<tr><td>400 A</td><td>PA3209NL</td><td>2× · <code>0x5555</code></td><td>40 A</td><td>9,600</td><td>12,500 (<code>0x30D4</code>)</td><td>8×</td></tr>
-<tr><td>600 A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>60 A</td><td>7,500</td><td>16,000 (<code>0x3E80</code>)</td><td>12×</td></tr>
-<tr><td>1,000 A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>100 A</td><td>12,500</td><td>9,600 (<code>0x2580</code>)</td><td>20×</td></tr>
-<tr><td>600 A</td><td>MFC140</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>12×</td></tr>
+<tr><td>200&nbsp;A</td><td>PA3202NL</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>4×</td></tr>
+<tr><td>400&nbsp;A</td><td>PA3209NL</td><td>2× · <code>0x5555</code></td><td>40 A</td><td>9,600</td><td>12,500 (<code>0x30D4</code>)</td><td>8×</td></tr>
+<tr><td>600&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>60 A</td><td>7,500</td><td>16,000 (<code>0x3E80</code>)</td><td>12×</td></tr>
+<tr><td>1,000&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>100 A</td><td>12,500</td><td>9,600 (<code>0x2580</code>)</td><td>20×</td></tr>
+<tr><td>600&nbsp;A</td><td>MFC140</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>12×</td></tr>
 </tbody>
 </table>
 
