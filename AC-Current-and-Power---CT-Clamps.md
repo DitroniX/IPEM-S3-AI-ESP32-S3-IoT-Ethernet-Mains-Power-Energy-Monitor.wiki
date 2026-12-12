@@ -8,9 +8,9 @@ The IPEM, and EPEM, series all have Burden resistors on the boards, (and NOT in 
 
 #### Atmel reference design check
 
-On S3-AI Eagle schematic **1.2609.102.140**, the standard CT path matches Atmel’s 3P4W current-input circuit. Two **2.4 Ω** resistors form a **4.8 Ω differential burden**. Each ADC input leg has a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
+On S3-AI Eagle schematic **1.2611.104**, the standard CT path matches Atmel’s 3P4W current-input circuit. Two **2.4 Ω** resistors form a **4.8 Ω differential burden**. Each ADC input leg has a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
 
-A **100 A / 50 mA** clamp develops about **240 mV RMS** across the burden at rated current. This check applies to the reviewed schematic revision. The fitted values on production revision **1.2611.104** were unavailable for verification. [Atmel CT schematic, p. 4](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=4) · [CT bill of materials, p. 5](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=5)
+A **100 A / 50 mA** clamp develops about **240 mV RMS** across the burden at rated current. The production BOM lists the same values for these components. [Atmel CT schematic, p. 4](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=4) · [CT bill of materials, p. 5](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=5)
 
 #### Ratings
 
@@ -51,9 +51,9 @@ A **20 A / 1 V** clamp gives five times the signal at the same current. Both cla
 
 ##### Rogowski jumper and firmware settings
 
-On the Eagle schematic **1.2609.102.140**, the CT1 jumpers **JP7, JP8, JP10 and JP11** in position **2–3** route both leads around **R83 and R87**. These two 2.4 Ω resistors provide the **4.8 Ω differential burden** in standard CT mode.
+On the Eagle schematic **1.2611.104**, the CT1 jumpers **JP7, JP8, JP10 and JP11** in position **2–3** route both leads around **R88 and R92**. These two 2.4 Ω resistors provide the **4.8 Ω differential burden** in standard CT mode.
 
-The Rogowski path adds a **1 kΩ / 18 nF** filter stage per leg and retains the ADC-side **1 kΩ / 18 nF** stage. This path bypasses the onboard burden so a voltage-output clamp can use its own internal burden. The jumper trace applies to the schematic revision checked. The production **1.2611.104** schematic was unavailable for verification.
+The Rogowski path adds a **1 kΩ / 18 nF** filter stage per leg and retains the ADC-side **1 kΩ / 18 nF** stage. This path bypasses the onboard burden so a voltage-output clamp can use its own internal burden.
 
 Keep the IC integrator disabled for a voltage-output clamp. The ATM90E36A integrator enable is shared across channels. Its signal is proportional to current. Rogowski processing integrates a signal proportional to the rate of change of current. [ATM90E36A metering method](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=21)
 

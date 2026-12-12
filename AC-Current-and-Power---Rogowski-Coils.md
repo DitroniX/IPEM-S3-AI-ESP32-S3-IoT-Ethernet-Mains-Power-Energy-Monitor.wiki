@@ -8,9 +8,9 @@ Rogowski Coils directly produce a voltage proportional to the rate of change of 
 
 #### Atmel reference design check
 
-On S3-AI Eagle schematic **1.2609.102.140**, the Rogowski jumper path bypasses the CT burden and matches Atmel’s two-stage current-input filter for a raw Rogowski coil. Each ADC input leg has **two stages**, each with a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
+On S3-AI Eagle schematic **1.2611.104**, the Rogowski jumper path bypasses the CT burden and matches Atmel’s two-stage current-input filter for a raw Rogowski coil. Each ADC input leg has **two stages**, each with a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
 
-Atmel lists the **Pulse PA3202NL** as its reference coil. This check applies to the reviewed schematic revision. The fitted values on production revision **1.2611.104** were unavailable for verification. [Atmel Rogowski schematic, p. 6](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=6) · [Circuit description, p. 7](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=7)
+Atmel lists the **Pulse PA3202NL** as its reference coil. The production BOM lists the same values for these components. [Atmel Rogowski schematic, p. 6](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=6) · [Circuit description, p. 7](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=7)
 
 #### Ratings
 
