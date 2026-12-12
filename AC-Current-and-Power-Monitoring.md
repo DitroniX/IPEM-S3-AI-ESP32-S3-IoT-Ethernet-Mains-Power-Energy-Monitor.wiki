@@ -78,6 +78,38 @@ With the default **2× analogue PGA**, a **100 A / 1 V** clamp is expected to re
 
 A 20 A sine-wave load gives about **200 mV RMS** at the clamp and has headroom at 2× under these assumptions. Allow for clamp tolerance and waveform peaks. The clipping point is an estimate and has yet to be measured on the production board. [ATM90E36A electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
+##### Current settings in the bring-up project
+
+The production **1.2611.104** bring-up project's `include/BoardConfig.h` uses these values. The driver writes `PGAGain` to `MMode1` and the four `CurrentGainCT*` values to the corresponding current calibration registers.
+
+| Setting | Value in the project | What changes when you adjust it |
+| --- | --- | --- |
+| `PGAGain` | `0x5555` | Sets the current and voltage analogue PGAs to 2× and the current digital PGA to 2×. The current analogue PGA sets ADC headroom. |
+| `CurrentGainCT1`, `CurrentGainCT2`, `CurrentGainCT3`, `CurrentGainCTN` | `33500` each | Scales the reported current for each channel. The ADC clipping voltage stays the same. |
+| `LineFreq` | `389` (`0x0185`, 50 Hz configuration) | Sets the metering configuration. Use the configuration for the test frequency. |
+
+[Bring-up project settings](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/25e184abff24db21eecc64bf56d55f4e70b5af52/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/include/BoardConfig.h#L11-L24)
+
+##### Comparing analogue PGA settings
+
+These example `PGAGain` values change the analogue PGA on all four current channels. They keep the voltage-channel analogue gain and current digital gain at 2×. For a CT1-only test, use `0x5554` for 1× or `0x5556` for 4× and leave the other channels at 2×.
+
+| `PGAGain` | Current analogue gain | ADC limit | 100 A / 1 V estimated ceiling | 60 A / 1 V estimated ceiling |
+| --- | --- | --- | --- | --- |
+| `0x5500` | 1× | 720 mV RMS | 72 A RMS | 43.2 A RMS |
+| `0x5555` (as used) | 2× | 360 mV RMS | 36 A RMS | 21.6 A RMS |
+| `0x55AA` | 4× | 180 mV RMS | 18 A RMS | 10.8 A RMS |
+
+These are **analogue ADC ceilings**, assuming a sine wave and approximately unity transfer from the clamp terminals. Check the actual limit with the bench test and leave headroom. At 4×, a 60 A / 1 V clamp is already close to the estimated ceiling at 10 A. At 2×, it gives about 167 mV RMS at 10 A and has more headroom. Neither 1 V clamp can use its full nameplate range on a unity-transfer path at any of these gains.
+
+For comparison, a **50 mA current-output CT** develops **240 mV RMS** at rated primary current across the **4.8 Ω burden** on the traced schematic. That fits within the 2× ADC limit. At 4× the estimated ADC ceiling is **37.5 mA secondary**, or **75% of rated primary current** for any of the 50 mA CTs. This estimate assumes the same burden is fitted and the CT remains linear. [Microchip gain register definition](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=22) · [ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+
+##### Adjusting the reported current
+
+After choosing a PGA setting, calibrate the fitted clamp below clipping. Use `new CurrentGain = old CurrentGain × reference current / reported current`. For example, if a 10.0 A reference reads 12.0 A with the default `33500`, try **27917** for that channel and check again at several points.
+
+For an ideal change from a 100 A / 1 V clamp to a 60 A / 1 V clamp at the same PGA, the signal increases by **100/60**. If `33500` was already calibrated for the 100 A clamp, **20100** is a starting estimate for the 60 A clamp. Use the measured reference to set the final value. [Microchip RMS gain calibration](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=24)
+
 ##### Bench test on production revision 1.2611.104
 
 1. **Set up one channel.** With the board powered off, select the Rogowski jumper position. Boot the standard bring-up firmware in CT processing mode and verify that **MMode1 (0x34)** reads **0x5555**. Use an isolated low-voltage bench setup.
