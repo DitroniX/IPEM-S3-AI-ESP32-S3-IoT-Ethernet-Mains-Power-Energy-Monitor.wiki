@@ -151,25 +151,60 @@ For comparison, a **50 mA current-output CT** develops **240 mV RMS** at rated p
 
 ## Measuring low currents with the 100 A / 50 mA clamp
 
-### Start with the default settings
+### Choose a primary current range
 
-The standard **YHDC SCT-013-000** can be used below its 100 A rating. For a lower-current circuit that stays comfortably below **65.535 A**, start with the standard CT jumper position and **1× application display scaling**. Calibrate at a reference current near the range you actually want to measure.
+Use the same **YHDC SCT-013-000 (100 A / 50 mA)** on CT1 with one primary pass and the standard CT jumper position. The examples below target **50,000 counts** in `IrmsA` (`0xDD`) at the top of the selected range. This leaves headroom below the **65,535-count** register limit. Each `IgainA` value is a starting estimate based on **33,500 (`0x82DC`)** already being calibrated at the default 2× analogue PGA.
 
 <table width="100%">
-  <thead><tr><th width="310">CT1 setting</th><th width="335">Default bring-up setting</th><th width="355">Optional higher analogue gain for a low-current circuit</th></tr></thead>
+  <thead>
+    <tr>
+      <th width="135">Primary range</th>
+      <th width="180">CT output at range top</th>
+      <th width="190"><code>MMode1</code> (<code>0x34</code>)</th>
+      <th width="175">Starting <code>IgainA</code> (<code>0x62</code>)</th>
+      <th width="140">Display multiplier</th>
+      <th width="180">Display at 50,000 counts</th>
+    </tr>
+  </thead>
   <tbody>
-    <tr><td><code>MMode1</code> (<code>0x34</code>)</td><td><code>0x5555</code>, CT1 analogue PGA 2×</td><td><code>0x5556</code>, CT1 analogue PGA 4×</td></tr>
-    <tr><td><code>IgainA</code> (<code>0x62</code>)</td><td>33,500 (<code>0x82DC</code>) fixture starting value</td><td>16,750 (<code>0x416E</code>) starting estimate if the default gain was calibrated. Recalibrate at 4×.</td></tr>
-    <tr><td>Application display multiplier</td><td>1×</td><td>1×</td></tr>
-    <tr><td>ADC differential input limit (sine wave)</td><td>360 mV RMS</td><td>180 mV RMS</td></tr>
+    <tr>
+      <td><strong>0–100 A</strong></td>
+      <td>50 mA RMS<br>240 mV RMS across burden</td>
+      <td><code>0x5555</code><br>CT1 PGA 2×</td>
+      <td>16,750<br><code>0x416E</code></td>
+      <td>2×</td>
+      <td>100.000 A</td>
+    </tr>
+    <tr>
+      <td><strong>0–50 A</strong></td>
+      <td>25 mA RMS<br>120 mV RMS across burden</td>
+      <td><code>0x5556</code><br>CT1 PGA 4×</td>
+      <td>16,750<br><code>0x416E</code></td>
+      <td>1×</td>
+      <td>50.000 A</td>
+    </tr>
+    <tr>
+      <td><strong>0–20 A</strong></td>
+      <td>10 mA RMS<br>48 mV RMS across burden</td>
+      <td><code>0x5556</code><br>CT1 PGA 4×</td>
+      <td>41,875<br><code>0xA393</code></td>
+      <td>0.4×</td>
+      <td>20.000 A</td>
+    </tr>
   </tbody>
 </table>
 
-The 4× example changes only CT1's analogue gain. The current digital gain stays at **2×**. The smaller `IgainA` compensates for the larger analogue gain so the calibrated reading stays in primary amps. This is a different use of `16750` from the **0–100 A readout** example, where the analogue PGA stays at 2× and the application uses a **2× display multiplier**. [ATM90E36A register map and analogue gain fields](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=59)
+### What full scale means here
+
+The driver divides the register count by 1,000. The application then multiplies that reading by the selected factor. For the **0–20 A** setting, **50,000 counts → 50.000 A from the driver × 0.4 → 20.000 A displayed**. The same upper register word reaches its reporting limit at **26.214 A displayed**. Choose this setting only if it covers the expected loads with headroom.
+
+**Register span and ADC span are different.** The **0–100 A** example uses **240 of 360 mV RMS** at 2× analogue gain. The **0–50 A** example uses **120 of 180 mV RMS** at 4×. Both use about **67%** of the ADC input span. The **0–20 A** example uses **48 of 180 mV RMS**, about **27%**, even though the register still reaches 50,000 counts. Changing `IgainA` or the display multiplier cannot increase the clamp signal or improve its low-current accuracy by itself.
+
+For a simpler **0–20 A or 0–50 A** setup, keep **`MMode1 = 0x5555`**, start with **33,500 (`0x82DC`)**, and use **1× display scaling**. Choose the range-specific examples when you want to use more of the register span, then verify zero, low-current accuracy and headroom at the largest expected load. The 4× examples change only CT1's analogue PGA. The shared digital PGA stays at **2×**. [ATM90E36A gain fields](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=59) · [ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
 ### Example for a 0–20 A circuit
 
-With one primary pass and the **4.8 Ω** S3-AI burden, the clamp supplies **0.5 mA secondary per primary amp**, or **2.4 mV RMS per amp** across the burden. The `IrmsA` targets below assume calibration in primary amps and a 1× display multiplier.
+With one primary pass and the **4.8 Ω** S3-AI burden, the clamp supplies **0.5 mA secondary per primary amp**, or **2.4 mV RMS per amp** across the burden. The `IrmsA` targets below are for the simpler default setup with 1× display scaling. They show the expected counts at each current after calibration in primary amps.
 
 <table width="100%">
   <thead><tr><th width="230">Primary current</th><th width="235">CT secondary</th><th width="260">Voltage across burden</th><th width="275">Target <code>IrmsA</code> (<code>0xDD</code>)</th></tr></thead>
