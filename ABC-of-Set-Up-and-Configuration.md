@@ -34,7 +34,7 @@ The **IPEM S3-AI** board interfaces the ATM90E36A, at the correct electrical lev
 
 # AC Inputs
 
-The **IPEM Plus** board has the following inputs:
+The **IPEM S3-AI** board has the following inputs:
 
  - Three Mains AC Voltage sensing Inputs V1, V2 and V3. 
  - Four Current AC sensing Inputs Ch1, Ch2, Ch3 and ChN.
@@ -81,13 +81,17 @@ Separate AC inputs are used for each phase, so you need to use [V1, V2 and V3](h
 
 ## Mains Current Monitoring
 
-[Mains AC Current](https://ditronix.github.io/projects/ipem-plus/AC-Current-and-Power-Monitoring.html) is typically monitored via a Current CT Clamp but could equally be a Rogowski Current Transformer (although these are normally used for high current monitoring such as over 150A).
+The **IPEM S3-AI** has four current inputs, Ch1, Ch2, Ch3 and ChN. Select the sensor path for each channel using the board jumpers. Match the current input to its voltage phase for power measurements.
 
-Four Current inputs are provided and each are configured via [PCB Jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html), to configure the type of current sensor.
+- [CT Clamps](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps) covers the 100 A / 50 mA quick start, clamp selection, and input and clipping checks.
+- [Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils) covers raw and integrated coils, jumper settings, calibration, and bench checks.
+- [ATM90E36A firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values) gives the standard calibration values, gain and register settings, and 20 A, 50 A and 100 A bench examples.
+
+[Current and power monitoring overview](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring) · [Jumper configuration](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations)
 
 ### Current Clamp or Rogowski Cables
 
-Most current sensors come with a short cable but in the real world, we need longer cables to go from the **IPEM Plus** and the meter tails, or consumer unit, for example.
+Most current sensors come with a short cable but in the real world, we need longer cables to go between the **IPEM S3-AI** and the meter tails, or consumer unit, for example.
 
 You may extend the two wires from the current sensors but ideally using twisted pair or screened cable.   This is to prevent electrical noise being picked up and interfering with the sensors low voltage output.
 
