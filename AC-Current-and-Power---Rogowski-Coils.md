@@ -91,8 +91,8 @@ Set the CT1 analogue PGA in `MMode1` (register `0x34`). The full register words 
 <tr><td>200&nbsp;A</td><td>PA3202NL</td><td>2× · <code>0x5555</code></td><td>20 A</td><td>6,000</td><td>20,000 (<code>0x4E20</code>)</td><td>4×</td></tr>
 <tr><td>400&nbsp;A</td><td>PA3209NL</td><td>2× · <code>0x5555</code></td><td>40 A</td><td>9,600</td><td>12,500 (<code>0x30D4</code>)</td><td>8×</td></tr>
 <tr><td>600&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>60 A</td><td>7,500</td><td>16,000 (<code>0x3E80</code>)</td><td>12×</td></tr>
-<tr><td>1,000&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>100 A</td><td>12,500</td><td>9,600 (<code>0x2580</code>)</td><td>20×</td></tr>
 <tr><td>600&nbsp;A</td><td>MFC140</td><td>2× · <code>0x5555</code></td><td>60 A</td><td>3,000</td><td>40,000 (<code>0x9C40</code>)</td><td>12×</td></tr>
+<tr><td>1,000&nbsp;A</td><td>PA3209NL</td><td>1× · <code>0x5554</code></td><td>100 A</td><td>12,500</td><td>9,600 (<code>0x2580</code>)</td><td>20×</td></tr>
 </tbody>
 </table>
 
