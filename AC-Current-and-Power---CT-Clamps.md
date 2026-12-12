@@ -6,6 +6,12 @@ ADC's measure only voltage, so the electrical current, that is produced by the C
 
 The IPEM, and EPEM, series all have Burden resistors on the boards, (and NOT in the CT Clamp), which means that the cable from the CT Clamp, or Current Transformer, carries only low level current.
 
+#### Atmel reference design check
+
+On S3-AI Eagle schematic **1.2609.102.140**, the standard CT path matches Atmel’s 3P4W current-input circuit. Two **2.4 Ω** resistors form a **4.8 Ω differential burden**. Each ADC input leg has a **1 kΩ** series resistor and an **18 nF** capacitor to ground.
+
+A **100 A / 50 mA** clamp develops about **240 mV RMS** across the burden at rated current. This check applies to the reviewed schematic revision. The fitted values on production revision **1.2611.104** were unavailable for verification. [Atmel CT schematic, p. 4](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=4) · [CT bill of materials, p. 5](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=5)
+
 #### Ratings
 
 Due to the design nature of CT Clamps, they contain a ferrite core inside.  This ferrite core provides high accuracy for energy measurements from 0 to around 100A (although higher currents clamps are available).
