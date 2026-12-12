@@ -78,6 +78,20 @@ With the default **2× analogue PGA**, a **100 A / 1 V** clamp is expected to re
 
 A 20 A sine-wave load gives about **200 mV RMS** at the clamp and has headroom at 2× under these assumptions. Allow for clamp tolerance and waveform peaks. The clipping point is an estimate and has yet to be measured on the production board. [ATM90E36A electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
+##### Bench test on production revision 1.2611.104
+
+1. **Set up one channel.** With the board powered off, select the Rogowski jumper position. Boot the standard bring-up firmware in CT processing mode and verify that **MMode1 (0x34)** reads **0x5555**. Use an isolated low-voltage bench setup.
+2. **Sweep the input.** Disconnect the clamp from the channel. Apply a floating, zero-offset **50 or 60 Hz sine wave** from an isolated generator across the two CT terminals. Start at **100 mV RMS**, measured across the connected input. Increase in small steps, around **5–10 mV RMS** near **360 mV RMS**. Use an isolated differential probe or floating meter so neither input lead is grounded by the instrument.
+3. **Record the limit.** Observe the raw ADC waveform if available. Record the highest terminal voltage with clean peaks and the first voltage where the peaks flatten. If only RMS readings are available, compare the reported current against the measured input voltage and record where it first departs from the low-level linear trend. Treat that result as an estimate, since a reporting limit can also cause flattening. Log the board revision, channel, frequency and gain readback.
+4. **Convert the result to primary current.** Multiply the measured input limit in volts RMS by **100 A/V** for a 100 A / 1 V clamp or **60 A/V** for a 60 A / 1 V clamp. To verify the complete sensor chain, repeat with the clamp connected around a conductor driven by an isolated low-voltage AC current source. With multiple passes in the same direction, multiply the measured loop current by the number of passes to obtain the equivalent single-pass primary current.
+
+| Voltage-output clamp | Nominal sensitivity | Output at 10 A RMS | Estimated limit if clipping starts at 360 mV RMS at the terminals |
+| --- | --- | --- | --- |
+| 100 A / 1 V | 10 mV/A | 100 mV RMS | 36 A RMS |
+| 60 A / 1 V | 16.7 mV/A | 167 mV RMS | 21.6 A RMS |
+
+The **60 A / 1 V** clamp gives about **67% more signal** at the same low current. It reaches the ADC limit at a lower primary current. Use the measured limit to set the range and leave headroom for peaks. [ATM90E36A ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+
 ##### Measuring up to 100 A
 
 At 100 A the clamp delivers 1 V RMS. To measure its full range, use a verified high-impedance attenuator or voltage interface that keeps the signal at the ADC within the selected gain range, with headroom. Calibrate the assembled channel against a reference meter.
