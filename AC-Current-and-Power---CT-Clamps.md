@@ -256,6 +256,28 @@ If the scaled readout differs, use `new CurrentGainCT1 = old CurrentGainCT1 × r
 
 At 100 A the expected register value is **50,000**, below the **65,535** count ceiling. This scaling addresses register range. If the clamp or ADC waveform clips first, resolve that signal limit before treating 100 A as usable. [Microchip measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
 
+##### Build and bench-test in PlatformIO
+
+1. Open **Code/PlatformIO/IPEM S3-AI ESP32-S3 Bring Up Test** in PlatformIO. Use the folder containing `platformio.ini`.
+2. Apply the `include/BoardConfig.h` and `src/main.cpp` edits above. Start with **16750** on CT1 if using half of the **33500** fixture setting, then calibrate against the reference meter.
+3. From the project directory in a PlatformIO terminal, build the **esp32s3** environment.
+
+   ```sh
+   pio run -e esp32s3
+   ```
+
+   PlatformIO writes the application image to `.pio/build/esp32s3/firmware.bin`.
+
+4. Connect the intended S3-AI bench board over USB. When ready to flash it, run the upload target, then open the serial monitor at **115200 baud**.
+
+   ```sh
+   pio run -e esp32s3 -t upload
+   pio device monitor -b 115200
+   ```
+
+5. With power off while configuring the input, select the **standard CT jumper position** and connect the **100 A / 50 mA** clamp to CT1. Use an isolated AC current-loop fixture and a reference meter. Compare CT1 at zero, a low calibration point, around 73 A and at 100 A equivalent primary current. For example, ten same-direction conductor passes carrying **10 A RMS** give **100 A equivalent**. Keep the return conductor outside the clamp.
+6. Record the reference current and the scaled CT1 serial reading at each point. Bring Up Test prints the serial reading during startup, so restart the fixture at each steady test point to capture it. A calibrated **100 A** test should give about **100 A** on the readout and **50,000 counts** in `IrmsA`. If the reading stops tracking or the waveform flattens first, record that limit and use the checks above before accepting the range.
+
 ##### ATM90E36A register cross-reference
 
 | Register | Address | Role in this example |
