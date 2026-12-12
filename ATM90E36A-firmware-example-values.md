@@ -158,6 +158,27 @@ These are **analogue ADC ceilings**, assuming a sine wave and approximately unit
 
 For comparison, a **50 mA current-output CT** develops **240 mV RMS** at rated primary current across the **4.8 Ω burden** on the traced schematic. That fits within the 2× ADC limit. At 4× the estimated ADC ceiling is **37.5 mA secondary**, or **75% of rated primary current** for any of the 50 mA CTs. This estimate assumes the same burden is fitted and the CT remains linear. [Microchip gain register definition](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/Atmel-46104-SE-M90E36A-ApplicationNote.pdf#page=22) · [ADC input limits](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
 
+## High-current CT clamps (100–500 A)
+
+Use a **50 mA current-output CT** rated for the expected primary current. Each row below uses a different CT primary rating with the same 50 mA secondary rating. In standard CT mode, **50 mA RMS** produces about **240 mV RMS** across the **4.8 Ω burden** on the reviewed input circuit.
+
+Use **2× analogue PGA** and calibrate first with the standard reference CT. The estimates below assume **33,500 (0x82DC)** was calibrated with the **100 A / 50 mA** reference on the same channel, with the same burden and gain settings. The ATM90E36A example uses `MMode1 = 0x5555` for 2× analogue gain and 2× current digital gain.
+
+<table width="100%">
+  <thead><tr><th width="130">Primary range</th><th width="155">CT rating</th><th width="160">Current ratio</th><th width="195">Starting <code>IgainA</code></th><th width="160">Display multiplier</th><th width="200">Target <code>IrmsA</code> at rated current</th></tr></thead>
+  <tbody>
+    <tr><td>0–100 A</td><td>100 A / 50 mA</td><td>2,000:1</td><td>16,750 (<code>0x416E</code>)</td><td>2×</td><td>50,000</td></tr>
+    <tr><td>0–200 A</td><td>200 A / 50 mA</td><td>4,000:1</td><td>16,750 (<code>0x416E</code>)</td><td>4×</td><td>50,000</td></tr>
+    <tr><td>0–300 A</td><td>300 A / 50 mA</td><td>6,000:1</td><td>16,750 (<code>0x416E</code>)</td><td>6×</td><td>50,000</td></tr>
+    <tr><td>0–400 A</td><td>400 A / 50 mA</td><td>8,000:1</td><td>16,750 (<code>0x416E</code>)</td><td>8×</td><td>50,000</td></tr>
+    <tr><td>0–500 A</td><td>500 A / 50 mA</td><td>10,000:1</td><td>16,750 (<code>0x416E</code>)</td><td>10×</td><td>50,000</td></tr>
+  </tbody>
+</table>
+
+The table targets **50,000 counts** (50.000 A in the register-derived driver reading) at the top of each range. Apply the multiplier once in the current readout. For example, a **400 A / 50 mA** CT at **200 A** supplies **25 mA**, targets **25,000 counts**, and displays **200 A** after multiplying **25.000 by 8**.
+
+If your calibrated 100 A / 50 mA reference coefficient differs, start with **half that coefficient** for these 50 mA examples. Verify several points against a reference meter. The display scaling provides register headroom. Verify CT and ADC linearity separately, and calibrate power and energy for the sensor and range in use. [High-current clamp selection](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps#high-current-ct-clamps-100500-a)
+
 ## Measuring low currents with the 100 A / 50 mA clamp
 
 ### Choose a primary current range
