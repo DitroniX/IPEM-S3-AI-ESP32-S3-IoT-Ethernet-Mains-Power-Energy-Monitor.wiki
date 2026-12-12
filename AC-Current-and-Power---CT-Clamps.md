@@ -191,4 +191,20 @@ For an ideal change from a 100 A / 1 V clamp to a 60 A / 1 V clamp at the same P
 
 At 1×, 2× and 4× analogue PGA, the ADC differential input ceilings are **720, 360 and 180 mV RMS**, respectively. Digital gain occurs after conversion. It cannot recover analogue headroom. The `Igain` range is the field's numeric capacity. Choose the working value by calibration within the linear range. [ATM90E36A datasheet, configuration and electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=59)
 
+### Investigating a reading that stops tracking near 73 A
+
+With the **100 A / 50 mA** clamp and the default **`MMode1 = 0x5555`**, a reading that flattens or wraps near **73 A on a reference meter** can come from the current register, the signal-processing path or the clamp itself. The 73 A figure is a point to investigate.
+
+On the traced **4.8 Ω** CT burden, 73 A produces about **175 mV RMS**, and 100 A produces about **240 mV RMS**. Both are below the **360 mV RMS** differential ADC ceiling at 2× for a sine wave. Confirm the fitted burden on the production board. A 2× digital gain is also enabled in the default register word.
+
+#### Check the meter register first
+
+The bring-up driver reads the unsigned **16-bit `Irms`** word and divides by **1000**. The resulting unscaled reading can represent only **0–65.535 A**. During a current sweep, log the reference current and raw `Irms` word. A word that reaches **`0xFFFF`** or rolls over while the ADC waveform remains clean indicates a reporting-range issue. The physical current at that point depends on calibration and may differ from 65.535 A. [Bring-up current readout](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/25e184abff24db21eecc64bf56d55f4e70b5af52/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/src/ATM90E36A.cpp#L247-L269) · [ATM90E36A measurement range and scaling guidance](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=76)
+
+#### Configure and verify a 0–100 A reporting range
+
+1. **Scale the current register during calibration.** Calibrate the channel to report **half the reference current** internally. At 100 A the register should then read about **50.000 A** (`50000` counts). Multiply the register-derived current by **2** in the application. For a channel already calibrated to read correctly at a lower current, start with half its existing `CurrentGainCT*` value. For example, **33500 → 16750** is a starting value only if 33500 was correct for that channel and clamp.
+2. **Check for a signal limit separately.** If the readings still depart from the reference before 100 A, compare **`0x5555`** with **`0x1555`**. The latter keeps the analogue PGA at 2× and reduces the shared current digital PGA to 1×. Recalibrate after changing gain. If the ADC waveform itself clips, check the signal at the ADC input and try **`0x1500`** for 1× current analogue and digital gain while retaining the 2× voltage analogue gain.
+3. **Verify the full span.** Use the isolated current-loop method described above and compare readings at several points through **100 A equivalent primary current**. Check the raw register and waveform near 73 A and 100 A. If the clamp signal distorts before the ADC clips, check the CT's burden, accuracy specification and fit around the conductor. Verify power and energy separately if the application uses them, since those registers have their own scaling and range.
+
 For raw coils and their firmware configuration, see [AC Current and Power - Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils).
