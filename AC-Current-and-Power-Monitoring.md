@@ -25,6 +25,27 @@ It is important to use a correctly rated CT clamp. A 100A clamp can be used to m
 
 A 20A CT clamp, for example, can measure very low currents, up to 20A.  Measuring higher current will cause saturation of the ferrite core and incorrect measurements.  For this reason, 100A CT clamps are ideal for most installations.
 
+#### Lower-current CT clamps (5–60 A)
+
+For a low-current branch circuit, size the clamp for the highest expected RMS current. A current-output CT rated for **50 mA RMS** at that primary current uses the same nominal input span as the reference 100 A / 50 mA clamp. For example, a **20 A / 50 mA** CT has a **400:1 current ratio** and a nominal **1:400 primary-to-secondary turns ratio** with one primary pass. At 5 A it delivers 12.5 mA, compared with 2.5 mA from the 100 A / 50 mA clamp. Choose a CT whose specified accuracy and permitted burden cover the application, then calibrate the channel.
+
+| Example clamp or rating | Nominal primary span | Rated output and ratio | Suitability on the S3-AI |
+| --- | --- | --- | --- |
+| 20 A / 50 mA current-output CT (target specification) | 0–20 A | 50 mA, 400:1 current ratio | Suitable in standard CT mode when the board burden and leads meet the CT specification. |
+| YHDC SCT010T, 20 A / 20 mA version | 0–20 A | 20 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads, then verify calibration and low-current readings. |
+| YHDC SCT010T, 50 A / 50 mA version | 0–50 A | 50 mA, 1,000:1 current ratio | Candidate for standard CT mode. Check the specified 10 Ω sampling resistance against the board burden and leads. |
+| YHDC SCT-013-005, -010, -020, -030 or -050 | 0–5, 0–10, 0–20, 0–30 or 0–50 A, respectively | 1 V RMS at the rated current | Requires a compatible high-impedance voltage interface with suitable scaling. |
+| OPCT10AL, 60 A / 1 V jack version | 0–60 A | 1 V RMS at 60 A | Requires the same voltage-interface checks. Confirm the output marked on the clamp. |
+| OPCT10AL, 60 A wired version marked 1,000:1 | 0–60 A | 60 mA calculated at 60 A if it is the current-output version | Verify the exact variant and burden rating. It reaches the nominal 50 mA board design target at 50 A. Use the full 60 A span only if the board and gain setting are verified for it. |
+
+[YHDC SCT010T specification](https://manuals.plus/m/daef96a17f94194b398eb4f0b6131104c3dc9f19e4ed6ca7939956e19e883c93) · [YHDC SCT-013 series datasheet](https://www.electronicoscaldas.com/datasheet/SCT-013-Series_YHDC.pdf#page=1)
+
+##### Using a 100 A / 1 V clamp at lower currents
+
+A **100 A / 1 V** voltage-output clamp, such as the YHDC **SCT-013-000V**, gives nominally **10 mV per amp** with the specified load. Expect about **50 mV at 5 A**, **100 mV at 10 A** and **200 mV at 20 A**. A **20 A / 1 V** version gives five times the signal at the same current, including **250 mV at 5 A**. The voltage rating gives the output sensitivity. The winding ratio must come from the CT datasheet.
+
+Use a verified high-impedance voltage interface so the S3-AI's onboard burden does not load the clamp's internal burden and change its output. Verify gain and headroom for the highest expected current and waveform. The ATM90E36A differential input range tops out at **720, 360 or 180 mV RMS** at PGA gains of **1, 2 or 4**, respectively. These are limits at the IC pins. Even if the normal load is well below the clamp rating, allow for the maximum expected signal. A full 1 V RMS exceeds the IC range at every gain setting. Check low-current accuracy against a reference meter. [ATM90E36A datasheet, electrical specifications](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf#page=73)
+
 #### High-current CT clamps (100–500 A)
 
 For the standard IPEM S3-AI CT input with its onboard burden, choose a **current-output CT rated for 50 mA RMS at its rated primary current**. The YHDC SCT-013-000 (100 A / 50 mA) is the reference example. For higher primary currents, use the same secondary rating and calibrate each channel for the fitted CT. [S3-AI CT input documentation](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor#ct-clamps-and-rogowski-current-transformer)
