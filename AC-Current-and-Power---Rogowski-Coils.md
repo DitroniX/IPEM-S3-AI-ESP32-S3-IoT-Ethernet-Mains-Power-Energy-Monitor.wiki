@@ -54,7 +54,7 @@ These flexible current transformers are generally used for high current measurin
 
 Rogowski Current Transformers are non-invasive current sensing and are suitable for whole-building, industrial, multi-circuit, or solar monitoring.
 
-![Meatrol MRC-36, MRC-24 and MRC-16 flexible Rogowski coils, left to right](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Rogowski%20Current%20Transofrmer%20Coil.jpg)
+![Meatrol MRC-36, MRC-24 and MRC-16 flexible Rogowski coils, left to right](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/Meatrol-MRC-coils-cropped.svg)
 
 *Meatrol flexible Rogowski coils, left to right: MRC-36, MRC-24, and MRC-16.*
 
