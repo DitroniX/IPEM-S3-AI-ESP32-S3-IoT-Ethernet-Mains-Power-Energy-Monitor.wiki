@@ -56,13 +56,11 @@ The AC input voltage needs to be roughly 8V to 12V, with a maximum of around 20V
 
 ### **Transformers**
 
-The diagrams below show example transformer configurations for different monitoring setups.
-
-These transformers can be used for voltage sensing. A transformer with a suitable VA rating can also power the board.
+The tables below show example transformers for different monitoring setups. Some can be used for voltage sensing only. Others can also power the board if their VA rating is suitable.
 
 #### Transformer examples
 
-A dash indicates a value that was unavailable in the source table.
+A dash indicates a value that was unavailable in the source table. Values marked † are calculated by multiplying the listed secondary voltage by the listed secondary current in amperes.
 
 | Manufacturer | Part | Primary (V AC) | Secondary (V AC) | VA | Current | Off-load (V AC) | Notes |
 | --- | --- | ---: | ---: | ---: | --- | ---: | --- |
@@ -73,10 +71,10 @@ A dash indicates a value that was unavailable in the source table.
 | Block | <span style="white-space: nowrap">VB035112</span> | 230 | 12 | 0.35 | — | — | PCB |
 | Carel | <span style="white-space: nowrap">TRA12UN100</span> | 240 | 12 | 3 | 300 mA | 13.8 | Chassis |
 | Carel | <span style="white-space: nowrap">TRA12UN111</span> | 110 | 12 | 3 | 300 mA | 13.8 | Chassis |
-| CBE | <span style="white-space: nowrap">BL-12V1000</span> | 230 | 12 | — | 1 A | 14.8 | UK wall adapter |
+| CBE | <span style="white-space: nowrap">BL-12V1000</span> | 230 | 12 | 12 † | 1 A | 14.8 | UK wall adapter |
 | China | — | 220 | 12 | 0.72 | 60 mA | — | Blue PCB, EI28 or EI30 style |
-| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 8 | — | 1 A | — | DIN |
-| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 12 | — | 0.67 A | — | DIN |
+| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 8 | 8 † | 1 A | — | DIN |
+| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 12 | 8.04 † | 0.67 A | — | DIN |
 | Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 8 | — | — | — | Mounted |
 | Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | — | — | 19 | Mounted. Used for board calibration. |
 | Hammond | <span style="white-space: nowrap">166E12</span> | 115 | 12 | 1.8 | 150 mA | — | Leaded Chassis |
