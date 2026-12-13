@@ -62,7 +62,7 @@ The tables below show example transformers for different monitoring setups. Some
 
 A dash indicates a value that was unavailable in the source table. Values marked † are calculated by multiplying the listed secondary voltage by the listed secondary current in amperes. These values are not manufacturer-published values.
 
-| <strong class="transformer-table-heading" style="white-space: nowrap">Manufacturer</strong> | Part | Primary<br><strong style="white-space: nowrap">(V AC)</strong> | Secondary<br><strong style="white-space: nowrap">(V AC)</strong> | VA | Current | Off-load<br><strong style="white-space: nowrap">(V AC)</strong> | Notes |
+| <strong class="transformer-table-heading" style="white-space: nowrap">Manufacturer</strong> | Part | <strong style="white-space: nowrap">Primary</strong><br><strong style="white-space: nowrap">(V AC)</strong> | <strong style="white-space: nowrap">Secondary</strong><br><strong style="white-space: nowrap">(V AC)</strong> | VA | Current | Off-load<br><strong style="white-space: nowrap">(V AC)</strong> | Notes |
 | --- | --- | ---: | ---: | ---: | --- | ---: | --- |
 | ASN | <span style="white-space: nowrap">AF2006-E-0035-090-S</span> | 230 | 9 | <span style="white-space: nowrap">0.35</span> | 39 mA | 14.5 | PCB |
 | ASN | <span style="white-space: nowrap">AF2006-E-0035-120-S</span> | 230 | 12 | <span style="white-space: nowrap">0.35</span> | 39 mA | 19.5 | PCB |
