@@ -64,33 +64,33 @@ A dash indicates a value that was unavailable in the source table. Values marked
 
 | Manufacturer | Part | Primary (V AC) | Secondary (V AC) | VA | Current | Off-load (V AC) | Notes |
 | --- | --- | ---: | ---: | ---: | --- | ---: | --- |
-| ASN | <span style="white-space: nowrap">AF2006-E-0035-090-S</span> | 230 | 9 | 0.35 | 39 mA | 14.5 | PCB |
-| ASN | <span style="white-space: nowrap">AF2006-E-0035-120-S</span> | 230 | 12 | 0.35 | 39 mA | 19.5 | PCB |
-| ASN | <span style="white-space: nowrap">AF2006-U-0035-090-S</span> | 115 | 9 | 0.35 | 39 mA | 14.5 | PCB |
-| ASN | <span style="white-space: nowrap">AF2006-U-0035-120-S</span> | 115 | 12 | 0.35 | 39 mA | 19.5 | PCB |
-| Block | <span style="white-space: nowrap">VB035112</span> | 230 | 12 | 0.35 | — | — | PCB |
-| Carel | <span style="white-space: nowrap">TRA12UN100</span> | 240 | 12 | 3 | 300 mA | 13.8 | Chassis |
-| Carel | <span style="white-space: nowrap">TRA12UN111</span> | 110 | 12 | 3 | 300 mA | 13.8 | Chassis |
-| CBE | <span style="white-space: nowrap">BL-12V1000</span> | 230 | 12 | 12 † | 1 A | 14.8 | UK wall adapter |
-| China | — | 220 | 12 | 0.72 | 60 mA | — | Blue PCB, EI28 or EI30 style |
-| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 8 | 8 † | 1 A | — | DIN |
-| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 12 | 8.04 † | 0.67 A | — | DIN |
-| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 8 | 8 † | 1 A | — | Mounted |
-| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | 12 † | 1 A | 19 | Mounted. Used for board calibration. |
-| Hammond | <span style="white-space: nowrap">166E12</span> | 115 | 12 | 1.8 | 150 mA | — | Leaded Chassis |
-| Myrra | <span style="white-space: nowrap">44087</span> | 230 | 12 | 1.5 | — | 18.5 | PCB |
-| Vigortronix | <span style="white-space: nowrap">VTX-121-3832-209</span> | 230 | 9 + 9 | 3.2 | 177 mA | — | PCB |
-| Vigortronix | <span style="white-space: nowrap">VTX-121-3832-212</span> | 230 | 12 + 12 | 3.2 | 133 mA | — | PCB |
-| Vigortronix | <span style="white-space: nowrap">VTX-121-3840-209</span> | 230 | 9 + 9 | 4 | 220 mA | — | PCB |
-| Vigortronix | <span style="white-space: nowrap">VTX-121-3840-212</span> | 230 | 12 + 12 | 4 | 167 mA | — | PCB |
-| Vigortronix | <span style="white-space: nowrap">VTX-126-006-412</span> | 2 × 115 | 12 + 12 | 6 | — | — | Chassis |
-| Wenzhou WLE | — | 220 | 12 | 2 | — | — | PCB |
-| Wenzhou WLE | <span style="white-space: nowrap">EI28×14</span> | 220 | 12 | 1 | — | — | PCB |
-| Zettler | <span style="white-space: nowrap">BV301S09012</span> | 110 | 9 | 1.2 | 133 mA | 12.5 | Brown PCB |
-| Zettler | <span style="white-space: nowrap">BV301S12012</span> | 230 | 9 | 1.2 | 133 mA | 16.6 | Brown PCB |
-| Zettler | <span style="white-space: nowrap">BV302S09012</span> | 230 | 9 | 1.2 | 133 mA | 12.5 | Brown PCB |
-| Zettler | <span style="white-space: nowrap">BV302S12012</span> | 230 | 9 | 1.2 | 133 mA | 16.6 | Brown PCB |
-| Zettler | <span style="white-space: nowrap">BV33287</span> | 230 | 14 + 14 | 3 | 2 × 64 mA | — | Blue PCB |
+| ASN | <span style="white-space: nowrap">AF2006-E-0035-090-S</span> | 230 | 9 | <span style="white-space: nowrap">0.35</span> | 39 mA | 14.5 | PCB |
+| ASN | <span style="white-space: nowrap">AF2006-E-0035-120-S</span> | 230 | 12 | <span style="white-space: nowrap">0.35</span> | 39 mA | 19.5 | PCB |
+| ASN | <span style="white-space: nowrap">AF2006-U-0035-090-S</span> | 115 | 9 | <span style="white-space: nowrap">0.35</span> | 39 mA | 14.5 | PCB |
+| ASN | <span style="white-space: nowrap">AF2006-U-0035-120-S</span> | 115 | 12 | <span style="white-space: nowrap">0.35</span> | 39 mA | 19.5 | PCB |
+| Block | <span style="white-space: nowrap">VB035112</span> | 230 | 12 | <span style="white-space: nowrap">0.35</span> | — | — | PCB |
+| Carel | <span style="white-space: nowrap">TRA12UN100</span> | 240 | 12 | <span style="white-space: nowrap">3</span> | 300 mA | 13.8 | Chassis |
+| Carel | <span style="white-space: nowrap">TRA12UN111</span> | 110 | 12 | <span style="white-space: nowrap">3</span> | 300 mA | 13.8 | Chassis |
+| CBE | <span style="white-space: nowrap">BL-12V1000</span> | 230 | 12 | <span style="white-space: nowrap">12 †</span> | 1 A | 14.8 | UK wall adapter |
+| China | — | 220 | 12 | <span style="white-space: nowrap">0.72</span> | 60 mA | — | Blue PCB, EI28 or EI30 style |
+| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 8 | <span style="white-space: nowrap">8 †</span> | 1 A | — | DIN |
+| Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 12 | <span style="white-space: nowrap">8.04 †</span> | 0.67 A | — | DIN |
+| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 8 | <span style="white-space: nowrap">8 †</span> | 1 A | — | Mounted |
+| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | <span style="white-space: nowrap">12 †</span> | 1 A | 19 | Mounted. Used for board calibration. |
+| Hammond | <span style="white-space: nowrap">166E12</span> | 115 | 12 | <span style="white-space: nowrap">1.8</span> | 150 mA | — | Leaded Chassis |
+| Myrra | <span style="white-space: nowrap">44087</span> | 230 | 12 | <span style="white-space: nowrap">1.5</span> | — | 18.5 | PCB |
+| Vigortronix | <span style="white-space: nowrap">VTX-121-3832-209</span> | 230 | 9 + 9 | <span style="white-space: nowrap">3.2</span> | 177 mA | — | PCB |
+| Vigortronix | <span style="white-space: nowrap">VTX-121-3832-212</span> | 230 | 12 + 12 | <span style="white-space: nowrap">3.2</span> | 133 mA | — | PCB |
+| Vigortronix | <span style="white-space: nowrap">VTX-121-3840-209</span> | 230 | 9 + 9 | <span style="white-space: nowrap">4</span> | 220 mA | — | PCB |
+| Vigortronix | <span style="white-space: nowrap">VTX-121-3840-212</span> | 230 | 12 + 12 | <span style="white-space: nowrap">4</span> | 167 mA | — | PCB |
+| Vigortronix | <span style="white-space: nowrap">VTX-126-006-412</span> | 2 × 115 | 12 + 12 | <span style="white-space: nowrap">6</span> | — | — | Chassis |
+| Wenzhou WLE | — | 220 | 12 | <span style="white-space: nowrap">2</span> | — | — | PCB |
+| Wenzhou WLE | <span style="white-space: nowrap">EI28×14</span> | 220 | 12 | <span style="white-space: nowrap">1</span> | — | — | PCB |
+| Zettler | <span style="white-space: nowrap">BV301S09012</span> | 110 | 9 | <span style="white-space: nowrap">1.2</span> | 133 mA | 12.5 | Brown PCB |
+| Zettler | <span style="white-space: nowrap">BV301S12012</span> | 230 | 9 | <span style="white-space: nowrap">1.2</span> | 133 mA | 16.6 | Brown PCB |
+| Zettler | <span style="white-space: nowrap">BV302S09012</span> | 230 | 9 | <span style="white-space: nowrap">1.2</span> | 133 mA | 12.5 | Brown PCB |
+| Zettler | <span style="white-space: nowrap">BV302S12012</span> | 230 | 9 | <span style="white-space: nowrap">1.2</span> | 133 mA | 16.6 | Brown PCB |
+| Zettler | <span style="white-space: nowrap">BV33287</span> | 230 | 14 + 14 | <span style="white-space: nowrap">3</span> | 2 × 64 mA | — | Blue PCB |
 
 #### Vigortronix 12 V and 9 V transformer examples for Japan and the UK/EU
 
