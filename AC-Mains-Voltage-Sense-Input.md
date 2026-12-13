@@ -76,7 +76,7 @@ A dash indicates a value that was unavailable in the source table. Values marked
 | Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 8 | <span style="white-space: nowrap">8 †</span> | 1 A | — | DIN |
 | Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 12 | <span style="white-space: nowrap">8.04 †</span> | 0.67 A | — | DIN |
 | Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 8 | <span style="white-space: nowrap">8 †</span> | 1 A | — | Mounted |
-| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | <span style="white-space: nowrap">12 †</span> | 1 A | 19 | Mounted. Used for board calibration. |
+| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | <span style="white-space: nowrap">12 †</span> | 1 A | 19 | Mounted. Used for IPEM/EPEM board calibration. |
 | Hammond | <span style="white-space: nowrap">166E12</span> | 115 | 12 | <span style="white-space: nowrap">1.8</span> | 150 mA | — | Leaded Chassis |
 | Myrra | <span style="white-space: nowrap">44087</span> | 230 | 12 | <span style="white-space: nowrap">1.5</span> | — | 18.5 | PCB |
 | Vigortronix | <span style="white-space: nowrap">VTX-121-3832-209</span> | 230 | 9 + 9 | <span style="white-space: nowrap">3.2</span> | 177 mA | — | PCB |
