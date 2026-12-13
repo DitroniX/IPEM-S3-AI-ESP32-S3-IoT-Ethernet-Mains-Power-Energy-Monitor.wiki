@@ -60,7 +60,7 @@ The tables below show example transformers for different monitoring setups. Some
 
 #### Transformer examples
 
-A dash indicates a value that was unavailable in the source table. Values marked † are calculated by multiplying the listed secondary voltage by the listed secondary current in amperes.
+A dash indicates a value that was unavailable in the source table. Values marked † are calculated by multiplying the listed secondary voltage by the listed secondary current in amperes. These values are not manufacturer-published values.
 
 | <strong class="transformer-table-heading" style="white-space: nowrap">Manufacturer</strong> | Part | Primary<br><strong style="white-space: nowrap">(V AC)</strong> | Secondary<br><strong style="white-space: nowrap">(V AC)</strong> | VA | Current | Off-load<br><strong style="white-space: nowrap">(V AC)</strong> | Notes |
 | --- | --- | ---: | ---: | ---: | --- | ---: | --- |
