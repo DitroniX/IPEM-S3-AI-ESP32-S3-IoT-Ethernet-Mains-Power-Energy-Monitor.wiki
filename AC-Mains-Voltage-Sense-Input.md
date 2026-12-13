@@ -56,9 +56,56 @@ The AC input voltage needs to be roughly 8V to 12V, with a maximum of around 20V
 
 ### **Transformers**
 
-The below diagram annotates the various transformer configurations available, depending on what you wish to monitor.
+The diagrams below show example transformer configurations for different monitoring setups.
 
-_Details to Follow_
+These transformers can be used for voltage sensing. A transformer with a suitable VA rating can also power the board.
+
+#### Transformer examples
+
+A dash indicates a value that was unavailable in the source table.
+
+| Manufacturer | Part | Primary (V AC) | Secondary (V AC) | VA | Current | Off-load (V AC) | Notes |
+| --- | --- | ---: | ---: | ---: | --- | ---: | --- |
+| ASN | AF2006-E-0035-090-S | 230 | 9 | 0.35 | 39 mA | 14.5 | PCB |
+| ASN | AF2006-E-0035-120-S | 230 | 12 | 0.35 | 39 mA | 19.5 | PCB |
+| ASN | AF2006-U-0035-090-S | 115 | 9 | 0.35 | 39 mA | 14.5 | PCB |
+| ASN | AF2006-U-0035-120-S | 115 | 12 | 0.35 | 39 mA | 19.5 | PCB |
+| Block | VB035112 | 230 | 12 | 0.35 | — | — | PCB |
+| Carel | TRA12UN100 | 240 | 12 | 3 | 300 mA | 13.8 | Chassis |
+| Carel | TRA12UN111 | 110 | 12 | 3 | 300 mA | 13.8 | Chassis |
+| CBE | BL-12V1000 | 230 | 12 | — | 1 A | 14.8 | UK wall adapter |
+| China | — | 220 | 12 | 0.72 | 60 mA | — | Blue PCB, EI28 or EI30 style |
+| Fusebox | ABTR | 220 | 8 | — | 1 A | — | DIN |
+| Fusebox | ABTR | 220 | 12 | — | 0.67 A | — | DIN |
+| Greenbrook | DAT01A | 220 | 8 | — | — | — | Mounted |
+| Greenbrook | DAT01A | 220 | 12 | — | — | 19 | Mounted. Used for board calibration. |
+| Hammond | 166E12 | 115 | 12 | 1.8 | 150 mA | — | Leaded Chassis |
+| Myrra | 44087 | 230 | 12 | 1.5 | — | 18.5 | PCB |
+| Vigortronix | VTX-121-3832-209 | 230 | 9 + 9 | 3.2 | 177 mA | — | PCB |
+| Vigortronix | VTX-121-3832-212 | 230 | 12 + 12 | 3.2 | 133 mA | — | PCB |
+| Vigortronix | VTX-121-3840-209 | 230 | 9 + 9 | 4 | 220 mA | — | PCB |
+| Vigortronix | VTX-121-3840-212 | 230 | 12 + 12 | 4 | 167 mA | — | PCB |
+| Vigortronix | VTX-126-006-412 | 2 × 115 | 12 + 12 | 6 | — | — | Chassis |
+| Wenzhou WLE | — | 220 | 12 | 2 | — | — | PCB |
+| Wenzhou WLE | EI28×14 | 220 | 12 | 1 | — | — | PCB |
+| Zettler | BV301S09012 | 110 | 9 | 1.2 | 133 mA | 12.5 | Brown PCB |
+| Zettler | BV301S12012 | 230 | 9 | 1.2 | 133 mA | 16.6 | Brown PCB |
+| Zettler | BV302S09012 | 230 | 9 | 1.2 | 133 mA | 12.5 | Brown PCB |
+| Zettler | BV302S12012 | 230 | 9 | 1.2 | 133 mA | 16.6 | Brown PCB |
+| Zettler | BV33287 | 230 | 14 + 14 | 3 | 2 × 64 mA | — | Blue PCB |
+
+#### Vigortronix 12 V and 9 V transformer examples for Japan and the UK/EU
+
+These measurements are for the primary test conditions shown. OCV means open-circuit voltage.
+
+| Example | Measurement | 90 V, 60 Hz | 250 V, 50 Hz |
+| --- | --- | ---: | ---: |
+| 12 V | Magnetising current | 2.2 mA | 16.4 mA |
+| 12 V | OCV, output 1 | 5.71 V | 15.77 V |
+| 12 V | OCV, output 2 | 5.71 V | 15.77 V |
+| 9 V | Magnetising current | 2.4 mA | 16.5 mA |
+| 9 V | OCV, output 1 | 4.46 V | 12.33 V |
+| 9 V | OCV, output 2 | 4.46 V | 12.33 V |
 
 ##  Single Phase
 
