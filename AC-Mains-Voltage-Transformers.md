@@ -53,4 +53,10 @@ At the 90 V, 60 Hz test point for Japan, the secondary voltage is low for voltag
 | 9 V | OCV, output 1 | 4.46 V | 12.33 V |
 | 9 V | OCV, output 2 | 4.46 V | 12.33 V |
 
+## Transformer connection diagram
+
+![IPEM S3-AI transformer connection diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20AC%20Input.png)
+
+[Transformer Connections PDF](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20AC%20Input.pdf)
+
 [Back to AC Mains Voltage Sense Input](AC-Mains-Voltage-Sense-Input)
