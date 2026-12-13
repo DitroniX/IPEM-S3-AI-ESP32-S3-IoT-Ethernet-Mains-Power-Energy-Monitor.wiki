@@ -10,7 +10,7 @@ Rev 1.2611.104 supports a powered DS18B20 on GPIO39 (OPTO_PWM). OneWire and the 
 - Set **JP3 to 1+2** for 3.3 V on OUT2 and **JP2 to 1+2** for GPIO39 data on OUT1.
 - Fit a **1 kΩ to 2.2 kΩ** pull-up between 3.3 V and GP39 data. Check that GP39 idles high with the probe connected.
 
-[Bring-Up Test fixture instructions](https://ditronix.github.io/code/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/) · [Jumper configurations](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html) · [GPIO pin matrix](https://ditronix.github.io/projects/ipem-s3-ai/GPIO-Pin-Matrix.html)
+[Bring-Up Test fixture instructions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test) · [Jumper configurations](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html) · [GPIO pin matrix](https://ditronix.github.io/projects/ipem-s3-ai/GPIO-Pin-Matrix.html)
 
 ## RS-485
 
