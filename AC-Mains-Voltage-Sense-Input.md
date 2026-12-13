@@ -75,8 +75,8 @@ A dash indicates a value that was unavailable in the source table. Values marked
 | China | — | 220 | 12 | 0.72 | 60 mA | — | Blue PCB, EI28 or EI30 style |
 | Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 8 | 8 † | 1 A | — | DIN |
 | Fusebox | <span style="white-space: nowrap">ABTR</span> | 220 | 12 | 8.04 † | 0.67 A | — | DIN |
-| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 8 | — | — | — | Mounted |
-| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | — | — | 19 | Mounted. Used for board calibration. |
+| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 8 | 8 † | 1 A | — | Mounted |
+| Greenbrook | <span style="white-space: nowrap">DAT01A</span> | 220 | 12 | 12 † | 1 A | 19 | Mounted. Used for board calibration. |
 | Hammond | <span style="white-space: nowrap">166E12</span> | 115 | 12 | 1.8 | 150 mA | — | Leaded Chassis |
 | Myrra | <span style="white-space: nowrap">44087</span> | 230 | 12 | 1.5 | — | 18.5 | PCB |
 | Vigortronix | <span style="white-space: nowrap">VTX-121-3832-209</span> | 230 | 9 + 9 | 3.2 | 177 mA | — | PCB |
