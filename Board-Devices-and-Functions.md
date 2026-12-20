@@ -8,20 +8,42 @@ The hardware inventory below was extracted from all three sheets of the latest a
 
 ## Main onboard devices
 
-| Device | Reference / sheet | Purpose on the board | Interface and further detail |
-| --- | --- | --- | --- |
-| ESP32-S3-WROOM-1U-N16R8 | U2 / 1 | Runs the application, reads sensors, and provides Wi-Fi and Bluetooth LE. Uses an external antenna connection. | [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
-| ATM90E36A-AU | U13 / 3 | Metering analogue front end for phase voltage, phase and neutral current, power, energy, and related measurements. | SPI; [interfaces and measurements](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Interfaces-and-Measurements), [register reference](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers), [firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values) |
-| ADS1115 | U4 / 1 | Four-channel, 16-bit ADC for the supply-voltage monitor and auxiliary analogue inputs. Input scaling depends on the connected divider and jumper configuration. | I2C **0x49**; [I2C bus](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/I2C), [jumper configurations](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations) |
-| TMP102 | U8 / 1 | Measures temperature at the PCB sensor location and provides an alert output. Its reading is not automatically ambient air temperature. | I2C **0x4A**; [TMP102 temperature sensor](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/TMP102-Temperature-Sensor) |
-| DS3231SN | U3 / 1 | Real-time clock with a separate backup-battery connection for timekeeping. | I2C **0x68**; [DS3231SN RTC](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/DS3231SN-RTC) |
-| P24C64C | U12 / 3 | 64-Kbit EEPROM (8,192 bytes) for persistent parameters or application data. Firmware refers to the compatible 24LC64-style interface. | I2C **0x50**; [24C64 EEPROM](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/24C64-EEPROM) |
-| W5500 | U9 / 2 | Ethernet controller connected through the RJ45 magnetics; provides wired networking independently of Wi-Fi. | SPI; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix), [PoE](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/PoE-(Power-over-Ethernet)) |
-| CSL48520AD | U1 / 1 | RS-485 line transceiver for serial applications such as Modbus or DMX. The transceiver alone does not implement either protocol. | UART and direction-enable GPIO; [interfaces and measurements](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Interfaces-and-Measurements) |
-| CH343P | U7 / 1 | USB-to-UART bridge for programming and serial monitoring; the host computer may require its USB driver. | USB and UART; [Arduino IDE](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Arduino-IDE) |
-| PC817C | U5 / 1 | Optocoupled output driven from the shared OPTO/PWM GPIO. Jumper settings determine how the external terminals are used. | GPIO/PWM; [expansion ports](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Expansion-Ports-and-Pinouts), [OneWire alternative](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/OneWire) |
-| WS2812B | D29 / 3 | Addressable RGB status indicator controlled by firmware. | LED data GPIO; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
-| MicroSD socket | SD1 / 2 | Removable storage for application logging or files when a card is fitted. Shares the ATM SPI signals with a separate chip-select. | SPI; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
+| Device | Purpose on the board | Communication and further detail |
+| --- | --- | --- |
+| ESP32-S3-WROOM-1U-N16R8 | Runs the application, reads sensors, and provides Wi-Fi and Bluetooth LE. Uses an external antenna connection. | [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
+| ATM90E36A-AU | Metering analogue front end for phase voltage, phase and neutral current, power, energy, and related measurements. | SPI; [interfaces and measurements](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Interfaces-and-Measurements), [register reference](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-Registers), [firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values) |
+| ADS1115 | Four-channel, 16-bit ADC for the supply-voltage monitor and auxiliary analogue inputs. Input scaling depends on the connected divider and jumper configuration. | I2C **0x49**; [I2C bus](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/I2C), [jumper configurations](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations) |
+| TMP102 | Measures temperature at the PCB sensor location and provides an alert output. Its reading is not automatically ambient air temperature. | I2C **0x4A**; [TMP102 temperature sensor](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/TMP102-Temperature-Sensor) |
+| DS3231SN | Real-time clock with a separate backup-battery connection for timekeeping. | I2C **0x68**; [DS3231SN RTC](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/DS3231SN-RTC) |
+| P24C64C | 64-Kbit EEPROM (8,192 bytes) for persistent parameters or application data. Firmware refers to the compatible 24LC64-style interface. | I2C **0x50**; [24C64 EEPROM](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/24C64-EEPROM) |
+| W5500 | Ethernet controller connected through the RJ45 magnetics; provides wired networking independently of Wi-Fi. | SPI; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix), [PoE](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/PoE-(Power-over-Ethernet)) |
+| CSL48520AD | RS-485 line transceiver for serial applications such as Modbus or DMX. The transceiver alone does not implement either protocol. | UART and direction-enable GPIO; [interfaces and measurements](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Interfaces-and-Measurements) |
+| CH343P | USB-to-UART bridge for programming and serial monitoring; the host computer may require its USB driver. | USB and UART; [Arduino IDE](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Arduino-IDE) |
+| PC817C | Optocoupled output driven from the shared OPTO/PWM GPIO. Jumper settings determine how the external terminals are used. | GPIO/PWM; [expansion ports](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Expansion-Ports-and-Pinouts), [OneWire alternative](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/OneWire) |
+| WS2812B | Addressable RGB status indicator controlled by firmware. | LED data GPIO; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
+| MicroSD socket | Removable storage for application logging or files when a card is fitted. Shares the ATM SPI signals with a separate chip-select. | SPI; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
+
+<details>
+<summary>Schematic component references</summary>
+
+These optional references apply to schematic revision 1.2611.104.
+
+| Device | Reference / sheet |
+| --- | --- |
+| ESP32-S3-WROOM-1U-N16R8 | U2 / 1 |
+| ATM90E36A-AU | U13 / 3 |
+| ADS1115 | U4 / 1 |
+| TMP102 | U8 / 1 |
+| DS3231SN | U3 / 1 |
+| P24C64C | U12 / 3 |
+| W5500 | U9 / 2 |
+| CSL48520AD | U1 / 1 |
+| CH343P | U7 / 1 |
+| PC817C | U5 / 1 |
+| WS2812B | D29 / 3 |
+| MicroSD socket | SD1 / 2 |
+
+</details>
 
 ## Supporting circuitry
 
