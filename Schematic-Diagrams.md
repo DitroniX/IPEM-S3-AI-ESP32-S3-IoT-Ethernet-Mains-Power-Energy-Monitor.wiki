@@ -1,14 +1,17 @@
 # Schematic diagrams
 
+<!-- board-diagram:start -->
 ## Graphical board overview
 
-[Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) shows the devices, buses, GPIO connections, and S3 PoE power path in a graphical layout.
+[Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) · [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions)
 
-<a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.pdf" target="_blank" rel="noopener noreferrer">Open printable board-diagram PDF — A3 landscape</a>
+<a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.pdf" target="_blank" rel="noopener noreferrer">Printable PDF — IPEM S3-AI — A3 landscape</a>
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.png" alt="IPEM S3-AI graphical electrical diagram with its devices, interfaces, and PoE power path; click to open full-size in a new tab" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" alt="IPEM S3-AI board devices and interfaces diagram, including the isolated PoE power path" /></a>
 
-Click the diagram to open the full-size image in a new tab. See [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) for device purposes, communication details, and firmware references.
+Click a diagram to open the full-size image in a new tab. The diagram page also provides vector artwork and the schematic-to-diagram coverage detail.
+<!-- board-diagram:end -->
+
 
 ## Latest revision: 1.2611.104
 

@@ -1,14 +1,19 @@
 # Board devices and functions
 
+<!-- board-diagram:start -->
+## Graphical board overview
+
+[Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) · [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions)
+
+<a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.pdf" target="_blank" rel="noopener noreferrer">Printable PDF — IPEM S3-AI — A3 landscape</a>
+
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" alt="IPEM S3-AI board devices and interfaces diagram, including the isolated PoE power path" /></a>
+
+Click a diagram to open the full-size image in a new tab. The diagram page also provides vector artwork and the schematic-to-diagram coverage detail.
+<!-- board-diagram:end -->
+
 This reference explains what the IPEM S3-AI devices do, why they are on the board, and where to find their interface and firmware documentation.
 
-## Board diagram
-
-[Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) · <a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.pdf" target="_blank" rel="noopener noreferrer">Printable PDF — A3 landscape</a>
-
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.png" alt="IPEM S3-AI graphical board overview, including its PoE power path; click to open full-size in a new tab" /></a>
-
-Click the diagram to open the full-size image in a new tab. The diagram page provides the vector and printable versions.
 
 ## Hardware source and revision
 
@@ -25,7 +30,7 @@ The hardware inventory below was extracted from all three sheets of the latest a
 | DS3231SN | Real-time clock with a separate backup-battery connection for timekeeping. | I2C **0x68**; [DS3231SN RTC](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/DS3231SN-RTC) |
 | P24C64C | 64-Kbit EEPROM (8,192 bytes) for persistent parameters or application data. Firmware refers to the compatible 24LC64-style interface. | I2C **0x50**; [24C64 EEPROM](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/24C64-EEPROM) |
 | W5500 | Ethernet controller connected through the RJ45 magnetics; provides wired networking independently of Wi-Fi. | SPI; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix), [PoE](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/PoE-(Power-over-Ethernet)) |
-| CSL48520AD | RS-485 line transceiver for serial applications such as Modbus or DMX. The transceiver alone does not implement either protocol. | UART and direction-enable GPIO; [interfaces and measurements](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Interfaces-and-Measurements) |
+| CS48520AD | RS-485 line transceiver for serial applications such as Modbus or DMX. The transceiver alone does not implement either protocol. | UART and direction-enable GPIO; [interfaces and measurements](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Interfaces-and-Measurements) |
 | CH343P | USB-to-UART bridge for programming and serial monitoring; the host computer may require its USB driver. | USB and UART; [Arduino IDE](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Arduino-IDE) |
 | PC817C | Optocoupled output driven from the shared OPTO/PWM GPIO. Jumper settings determine how the external terminals are used. | GPIO/PWM; [expansion ports](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Expansion-Ports-and-Pinouts), [OneWire alternative](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/OneWire) |
 | WS2812B | Addressable RGB status indicator controlled by firmware. | LED data GPIO; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
@@ -45,7 +50,7 @@ These optional references apply to schematic revision 1.2611.104.
 | DS3231SN | U3 / 1 |
 | P24C64C | U12 / 3 |
 | W5500 | U9 / 2 |
-| CSL48520AD | U1 / 1 |
+| CS48520AD | U1 / 1 |
 | CH343P | U7 / 1 |
 | PC817C | U5 / 1 |
 | WS2812B | D29 / 3 |
