@@ -60,3 +60,7 @@ Avoid cable using 26 AWG or higher, and also cheap CCA (Copper Clad Aluminium), 
 For outdoor runs, select a UV-resistant and waterproof cable, or direct-burial jackets, with solid copper wiring.
 
 
+
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

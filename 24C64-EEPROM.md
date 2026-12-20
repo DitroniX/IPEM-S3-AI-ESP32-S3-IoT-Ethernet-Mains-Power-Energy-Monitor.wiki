@@ -31,3 +31,7 @@ Control of the 24C64 is via I2C using standard EEPROM libraries.  The address is
 
 
 
+
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

@@ -20,3 +20,6 @@ Scanning I2C Bus for Devices for Auto Configuration ...
  * Hex 0x68 (104)        DS3231SN Accurate RTC
 
  I2C Bus Scan Complete](https://ditronix.github.io/projects/ipem-s3-ai/GPIO-Pin-Matrix.html)
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

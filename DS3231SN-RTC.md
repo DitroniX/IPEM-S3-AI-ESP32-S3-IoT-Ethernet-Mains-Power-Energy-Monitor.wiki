@@ -38,3 +38,7 @@ The battery connector is a JST-BM02B-SRSS-TB(LF)(SN).  This is the same type (JS
 
 
 
+
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

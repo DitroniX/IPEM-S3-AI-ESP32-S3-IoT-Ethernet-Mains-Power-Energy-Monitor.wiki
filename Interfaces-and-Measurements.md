@@ -156,3 +156,7 @@ Production board revision 1.2611.104.
 - [Power over Ethernet](https://ditronix.github.io/projects/ipem-s3-ai/PoE-(Power-over-Ethernet).html)
 
 [DitroniX Home Assistant and ESPHome documentation](https://ditronix.github.io/projects/home-assistant/)
+
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

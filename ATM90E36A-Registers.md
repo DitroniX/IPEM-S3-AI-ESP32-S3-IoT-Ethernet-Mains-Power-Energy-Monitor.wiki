@@ -29,3 +29,6 @@ See [ATM90E36A firmware example values](https://github.com/DitroniX/IPEM-S3-AI-E
 - 250823 Initial Document Uploaded 
 
 Dave Williams, DitroniX
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

@@ -110,3 +110,6 @@ The actual real-time values from the registers (test library functions in bracke
 	* (CalibrationError)
 
 E&OE
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

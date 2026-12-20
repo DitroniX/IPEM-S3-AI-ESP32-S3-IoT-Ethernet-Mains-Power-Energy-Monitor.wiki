@@ -115,3 +115,7 @@ Removed in production version.  Only on Pre-Prod version.
 | **46** | **ATM_WO** | **GP46** |
 | 47 | ADC_ALRT | ADC_ALRT |
 | 48 | LED_RGB | LED_RGB |
+
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

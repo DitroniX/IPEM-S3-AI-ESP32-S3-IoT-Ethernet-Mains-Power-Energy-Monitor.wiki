@@ -50,3 +50,7 @@ void loop() {
 The bring-up firmware validates the DS18B20 ROM and scratchpad CRC before reporting the temperature.
 
 For a complete Arduino example, see the [OneWire example in the Arduino code folder](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/Arduino).
+
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.

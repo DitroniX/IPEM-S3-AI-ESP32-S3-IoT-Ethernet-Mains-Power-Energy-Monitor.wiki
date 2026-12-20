@@ -20,3 +20,6 @@ Control of the TMP102 is via I2C.  The address is 0x4A.
  * Hex 0x50 (80)	 EEPROM
  * Hex 0x58 (88)	 EEPROM (Reserved Address)
  * Hex 0x68 (104)	 DS3231 RTC
+## Related board reference
+
+[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.
