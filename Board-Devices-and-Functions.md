@@ -2,6 +2,14 @@
 
 This reference explains what the IPEM S3-AI devices do, why they are on the board, and where to find their interface and firmware documentation.
 
+## Board diagram
+
+[Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) · <a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.pdf" target="_blank" rel="noopener noreferrer">Printable PDF — A3 landscape</a>
+
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/IPEM-S3-AI-Board-Devices-and-Interfaces-1.2611.104.png" alt="IPEM S3-AI graphical board overview, including its PoE power path; click to open full-size in a new tab" /></a>
+
+Click the diagram to open the full-size image in a new tab. The diagram page provides the vector and printable versions.
+
 ## Hardware source and revision
 
 The hardware inventory below was extracted from all three sheets of the latest available schematic, **revision 1.2611.104**, dated 16 December 2026. See [Schematic diagrams and PDF downloads](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Schematic-Diagrams). Check the revision of your board before using pin assignments or jumper settings. Optional external devices are listed separately.

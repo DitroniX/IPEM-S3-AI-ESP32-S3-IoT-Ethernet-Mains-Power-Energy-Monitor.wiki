@@ -61,6 +61,10 @@ For outdoor runs, select a UV-resistant and waterproof cable, or direct-burial j
 
 
 
+## Power path diagram
+
+The [Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) shows the S3 PoE input, Si3402-B and isolated converter, 12 V output, and the main 3.3 V regulator. A printable A3 PDF is provided on that page.
+
 ## Related board reference
 
 [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.
