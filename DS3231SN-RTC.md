@@ -1,3 +1,10 @@
+## Battery connector J1 (BAT)
+
+Viewed in the same orientation as the board graphic: **left = pin 2, battery + / VBAT**; **right = pin 1, battery - / GND**. Do not use the connector's metal mounting pads as electrical battery contacts.
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DS3231SN-RTC-and-Battery.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DS3231SN-RTC-and-Battery.png" alt="RTC battery connector polarity" width="2000" /></a>
+
+The board does not charge the RTC battery. Verify the battery lead's polarity before connecting it.
 The **IPEM S3-AI** includes an Analog Devices / Maxim DS3231SN RTC.
 
 * Extremely Accurate Real Time Clock
@@ -25,7 +32,7 @@ Control of the DS3231 is via I2C.  The address is 0x68.
 
 ### GPIO
 
-The /INT-SQW output, from the DS3231 Pin 3, is connected to GPIO1.  This is pulled HIGH by default.
+The /INT-SQW output, from the DS3231 Pin 3, is connected to GPIO41.  This is pulled HIGH by default.
 
 This outputs primary function is an Active LOW Interrupt output which the timekeeping registers can activate if the alarm is enabled.
 

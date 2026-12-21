@@ -78,3 +78,14 @@ The configuration also declares **LiteLED ^3.2.0**. A declared dependency is not
 This section can be extended with expandable device details as the power investigation progresses. For each device, record the supported operating modes, how the board wiring permits those modes to be selected, and the firmware actions needed to enter and leave them.
 
 Current figures must identify their supply voltage, mode, and source. Datasheet typical or maximum device current is different from measured whole-board consumption. No unverified current figures or board-wide sleep claims are made here. In particular, putting the ESP32 to sleep does not by itself remove power from the other devices or the PoE circuitry.
+
+
+## Configuration graphics
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Main-Device-Topology.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Main-Device-Topology.png" alt="IPEM S3-AI Main Device Topology" width="2000" /></a>
+
+
+
+## Related illustrated guides
+
+- [DS3231SN RTC and Battery](https://docs.ditronix.net/projects/ipem-s3-ai/DS3231SN-RTC)

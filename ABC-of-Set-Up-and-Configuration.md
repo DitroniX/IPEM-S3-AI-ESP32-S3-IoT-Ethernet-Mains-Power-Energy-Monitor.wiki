@@ -1,136 +1,66 @@
-**It is important to understand the ABC basics** of **IPEM S3-AI** and how the board safely measures a range of information from your Mains Electricity installation.
+# ABC of Set Up and Configuration
 
+IPEM S3-AI uses one ATM90E36A metering IC and an ESP32-S3 controller. It has three low-voltage AC reference inputs and four current inputs: CT1, CT2, CT3 and CT N. Select the installation type, then match its wiring, jumpers and firmware configuration.
 
-# Connections
+## A - Identify the connections and power inputs
 
-_To Follow_
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Terminal-Block-Overview.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Terminal-Block-Overview.png" alt="Terminal block connections" width="2000" /></a>
 
-# Jumpers
+- AC1, AC2 and AC3 accept isolated low-voltage AC reference signals, with GND as their common reference. Never connect mains directly to these terminals.
+- CT1, CT2, CT3 and CT N are paired sensor inputs. Follow the marked + and - terminals and the sensor's direction convention.
+- The ADC input measures a DC signal; it is separate from the board power input.
+- The OPTO/OneWire terminals change function with JP2, JP3 and JP35. Set the mode before connecting an accessory.
 
-A range of jumper configurations are made available.  
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Board-Ports-and-Expansion.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Board-Ports-and-Expansion.png" alt="Board ports and expansion headers" width="2000" /></a>
 
-_To Follow_
+USB-C supports power, firmware upload and serial logging. RJ45 provides Ethernet and compatible PoE power. The 12-pin expansion connector carries power, I2C, GPIO, USB data and control signals; the 6-pin connector shares the metering SPI bus. Check the S3 pinout before attaching an accessory.
 
-# Measurement Options
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DC-and-AC-Board-Power.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DC-and-AC-Board-Power.png" alt="Board power options" width="2000" /></a>
 
-The **IPEM S3-AI** is capable of measuring a range of Mains electrical  installation configurations.
+Board power can come from external DC, isolated low-voltage AC, USB or PoE. These inputs may coexist through the diode-protected supply paths; their voltages are not added together. Fit JP34 when AC1 should also feed board power; leave it open when AC1 is used only for sensing. Select supplies with adequate capacity for the board and connected accessories.
 
--   Single phases (Up to 3 individual current inputs on the same installation, such as ring, kitchen and garage)
--   Two phase, Dual phase and Split phase (Typically for USA i.e. 2 x 110V)
--   Three-phase three-wire (3P3W, Y or Δ), systems (3 x Live)
--   Three-phase four-wire (3P4W, Y0, Three Phase Live with Neutral)
+## B - Select the measurement configuration and jumpers
 
-These measurement options are through a combination of 
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Jumper-Groups-Overview.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Jumper-Groups-Overview.png" alt="Jumper groups overview" width="2000" /></a>
 
-## Accurate Monitoring
+Disconnect all power sources before changing jumpers. Use the detailed [Jumper Configurations](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations) guide for each physical position.
 
-In order to accurately monitor both the AC Voltage and Current, the **IPEM S3-AI** incorporates a dedicated [ATM90E36A](https://ditronix.github.io/projects/ipem-s3-ai/ATM90E36-Variables-and-Functions.html) high-performance, poly-phase energy metering IC designed for precise AC mains power monitoring.
+| Installation | AC references | Current inputs | Voltage-sharing links |
+|---|---|---|---|
+| Single phase | AC1, shared where required | Required channels for the same phase | JP32/JP33 fitted for the illustrated shared-reference baseline |
+| Split phase | AC1 and AC3 | CT1 and CT3 | JP32/JP33 removed; fit all six designated split-phase links |
+| Three phase | Independent AC1, AC2 and AC3 | CT1, CT2 and CT3 | JP32/JP33 removed |
+| Three phase with neutral-current measurement | Independent AC1, AC2 and AC3 | CT1, CT2, CT3 and CT N | JP32/JP33 removed |
 
-The **IPEM S3-AI** board interfaces the ATM90E36A, at the correct electrical levels, in order that it performs with the accuracy of your property electric meter.  Data is then collected via the ESP32-S3 and sent out, via Wi-Fi, Ethernet or RS485 to your Home Automation, or other IoT system in use.
+The detailed single-, split- and three-phase graphics are linked from the jumper guide rather than repeated here. Neutral-current measurement is the fourth current input; it is not a fourth voltage reference.
 
-![ATM90E36](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/ATM90E36A%20Background.png)
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-AC-Voltage-Inputs.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-AC-Voltage-Inputs.png" alt="AC voltage reference choices" width="2000" /></a>
 
-[ATM90E36 Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Atmel%20M90E36A%20Datasheet%20(Annotated).pdf)
+For current-output CTs, set all four selectors in each used channel to pins 1-2. For the illustrated raw Rogowski option, set all four to pins 2-3 and configure the metering integrator appropriately. Four jumpers configure one channel, not the entire board. Check the actual sensor output type before applying this selection.
 
-# AC Inputs
+The S3 has one PM0/PM1 pair. For normal measurements, PM0 (JP14) and PM1 (JP17) both select High, pins 1-2. JP9 is a separate interface-mode selector: normal SPI uses pins 2-3, Low. DMA requires capture firmware and its own setup; it is not a normal-metering default.
 
-The **IPEM S3-AI** board has the following inputs:
+## C - Load, configure and verify the firmware
 
- - Three Mains AC Voltage sensing Inputs V1, V2 and V3. 
- - Four Current AC sensing Inputs Ch1, Ch2, Ch3 and ChN.
+1. Choose the Arduino or PlatformIO project intended for IPEM S3-AI and follow its own README and dependency instructions.
+2. Start with the matching board pin assignments and the intended single-, split- or three-phase configuration.
+3. Confirm communication with the ATM90E36A before relying on measurements. Invalid or all-ones reads can have several causes, including power, reset, SPI chip select and jumper configuration.
+4. Match each current input to its correct AC reference, sensor ratio and direction. Check voltage, current and power direction against a known reference, then calibrate for the actual sensors and voltage transformers.
+5. Enable optional RTC, OneWire, ADC, RS485 or DMA functions only with their corresponding wiring and jumper settings.
 
-## Mains Voltage
+## Reference documents
 
-The [Mains AC Voltage sensing Inputs](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html) are used to sense:
- - Mains Voltage (i.e. 110V, 240V)
- - Mains Frequency (i.e. 50Hz or 60Hz).
- - Direction of Power Flow (Such as Import or Export).
+- [Board devices and functions](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Devices-and-Functions)
+- [Schematic diagrams](https://docs.ditronix.net/projects/ipem-s3-ai/Schematic-Diagrams)
+- [Jumper configurations](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations)
+- [GPIO pin matrix](https://docs.ditronix.net/projects/ipem-s3-ai/GPIO-Pin-Matrix)
+- [Firmware example values](https://docs.ditronix.net/projects/ipem-s3-ai/ATM90E36A-firmware-example-values)
+- [Code documentation](https://docs.ditronix.net/code/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/)
 
-This is safely achieved via a Mains Transformer to provide a low ~12V AC voltage (such as from a Bell Transformer).  
 
-The transformer also provides the important Galvanic Isolation, Electrical Safety, between the Mains electricity and the low voltage board.  
+## Related illustrated guides
 
-Most users use a Bell Transformer, such as a GreenBrook DAT01A. or TLC TC TR7.  
-
-**Important: You could use a 'wall wart' type AC power supply but this MUST be an AC _transformer _type and NOT a switched mode.**
-
-
-### Single Phase
-
-When sensing Single phase installation, only V1 is used.  
-
-A [single mains transformer](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html#transformers) is used across all three AC inputs V1, V2, and V3.
-
- In this instance, set of '[PCB jumpers](https://ditronix.github.io/projects/ipem-plus/Jumper-Configurations.html)' are used to 'electrically short' V1, V2 and V3 together.  
-
-*NB. You could do the same simply by externally electrically linking V1, V2 and V3.*
-
-### Split Phase
-
-When sensing Split phase installation, only V1 and V3 are used.   In this instance, set of '[PCB jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html)' are used to correctly configure the unused inputs.
-
-Separate AC inputs are used for each phase, so you need to use [V1 and V3](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html#transformers).  
-
-### Three Phases
-
-When sensing voltages in a Three phase installation, all three AC Voltage inputs are used, V1, V2 and V3.   
-
-In this instance, no '[PCB jumpers](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html)' are used.  
-
-Separate AC inputs are used for each phase, so you need to use [V1, V2 and V3](https://ditronix.github.io/projects/ipem-s3-ai/AC-Mains-Voltage-Sense-Input.html#transformers). 
-
-## Mains Current Monitoring
-
-The **IPEM S3-AI** has four current inputs, Ch1, Ch2, Ch3 and ChN. Select the sensor path for each channel using the board jumpers. Match the current input to its voltage phase for power measurements.
-
-- [CT Clamps](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps) covers the 100 A / 50 mA quick start, clamp selection, and input and clipping checks.
-- [Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils) covers raw and integrated coils, jumper settings, calibration, and bench checks.
-- [ATM90E36A firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values) gives the standard calibration values, gain and register settings, and 20 A, 50 A and 100 A bench examples.
-
-[Current and power monitoring overview](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power-Monitoring) · [Jumper configuration](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Jumper-Configurations)
-
-### Current Clamp or Rogowski Cables
-
-Most current sensors come with a short cable but in the real world, we need longer cables to go between the **IPEM S3-AI** and the meter tails, or consumer unit, for example.
-
-You may extend the two wires from the current sensors but ideally using twisted pair or screened cable.   This is to prevent electrical noise being picked up and interfering with the sensors low voltage output.
-
-The ideal cable is CAT5 Ethernet cable, as this has four twisted pairs and is also sometimes screened.
-
-If using CAT5, you only need to use ONE pair and this cable can be up to around 100M long!  This obviously depends on your installation but long runs work fine and is a cheap way to extend the cable length.
-
-It is also possible to connect a current sensor to each pair, so up to four pairs, one a single cable.
-
-# Configurations
-
-## [Single Phases](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#single-phase)
-
-Up to 3 individual current inputs on the same installation, such as ring, kitchen and garage.
-
-Only the AC Voltage V1 is used.  You need to set the PCB Jumpers
-
-AC Voltage sense input is from a transformer.
-
-THREE Current inputs may be used, to CT1, CT2 and CT3
-
-
-## [Two Phase, Dual Phase and Split Phase](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#split-phase)
-
-Typically for USA i.e. 2 x 110V
-
-AC Voltage sense inputs from transformer, are to V1 and V3.
-
-TWO Current inputs are to CT1 and CT3
-
-## [Three-Phase](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#three-phase) Three-Wire (3P3W, Y or Δ), Systems (3 x Live)
-
-AC Voltage sense inputs from transformer, are to V1, V2 and V3.
-
-THREE Current inputs are to CT1, CT2 and CT3
-
-
-## [Three-Phase](https://ditronix.github.io/projects/ipem-s3-ai/Jumper-Configurations.html#three-phase) Four-Wire (3P4W, Y0, Three Phase Live with Neutral)
-
-AC Voltage sense inputs from transformer, are to V1, V2 and V3.
-
-FOUR Current inputs are to CT1, CT2, CT3 and CTN
+- [Single Phase Baseline](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations)
+- [Split Phase Baseline](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations)
+- [Three Phase Baseline](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations)
+- [Three Phase Plus Neutral](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations)

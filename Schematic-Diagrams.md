@@ -19,3 +19,9 @@ The three-sheet IPEM S3-AI schematic identifies the board devices, interfaces, p
 
 - [Standard schematic (PDF)](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Schematics/IPEM%20S3-AI%20ESP32-S3%20ATM90E36A%201.2611.104%20Schematic.pdf)
 - [Black schematic version (PDF)](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Schematics/IPEM%20S3-AI%20ESP32-S3%20ATM90E36A%201.2611.104%20Schematic%20BK.pdf)
+
+
+## Related illustrated guides
+
+- [Jumper Groups Overview](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations)
+- [Main Device Topology](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Devices-and-Functions)

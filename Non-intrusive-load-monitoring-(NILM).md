@@ -16,3 +16,8 @@ This study was completed using my sister IPEM board, but the concept is exactly 
 
 Many thanks to Professor Eric Busvelle, and his team, at the Universite de Toulon, France.
 
+
+
+## Configuration graphics
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-ATM90E36A-DMA-Mode.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-ATM90E36A-DMA-Mode.png" alt="IPEM S3-AI ATM90E36A DMA Mode" width="2000" /></a>

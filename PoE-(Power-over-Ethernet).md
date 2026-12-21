@@ -68,3 +68,14 @@ The [Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-A
 ## Related board reference
 
 [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.
+
+
+## Configuration graphics
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-and-Status.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-and-Status.png" alt="IPEM S3-AI PoE Preload and Status" width="2000" /></a>
+
+
+
+## Related illustrated guides
+
+- [DC and AC Board Power](https://docs.ditronix.net/projects/ipem-s3-ai/AC-or-DC-Powering)

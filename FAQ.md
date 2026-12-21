@@ -1,4 +1,3 @@
-
 # Welcome to the **IPEM S3~Ai** FAQ
 
 ![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-A3%20PreProduction%20Top.jpg)  
@@ -141,3 +140,8 @@ No, this is optional.  It enables the RTC to maintain time and date, upon power 
 Yes the DS3231SN /INT, pin 3, is connected to the ESP32-S3 GPIO 41
 
 [DitroniX Home Assistant and ESPHome documentation](https://ditronix.github.io/projects/home-assistant/)
+
+
+## Related illustrated guides
+
+- [Power Mode Troubleshooting](https://docs.ditronix.net/projects/ipem-s3-ai/Power-Mode-Error---Not-Correct-Data-from-ATM90E36A)

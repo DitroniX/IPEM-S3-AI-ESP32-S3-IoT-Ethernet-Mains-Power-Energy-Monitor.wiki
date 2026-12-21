@@ -372,3 +372,8 @@ Example Installation using YHDC SCT-013 100A-50mA.
 Other CT Clamps are available.  It is important to get the right range Current v Voltage output.
 
 For raw coils and their firmware configuration, see [AC Current and Power - Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils).
+
+
+## Configuration graphics
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-CT-and-Rogowski-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-CT-and-Rogowski-Selection.png" alt="IPEM S3-AI CT and Rogowski Selection" width="2000" /></a>

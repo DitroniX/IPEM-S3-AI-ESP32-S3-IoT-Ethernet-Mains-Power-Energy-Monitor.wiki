@@ -17,7 +17,7 @@ Fit **JP2 and JP3 at pins 1-2**, and leave **JP35 (OPTO_GND) not fitted**, as ma
 
 ### Connection and jumper graphics
 
-[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Jumper-Overview.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Jumper-Overview.png)
+[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Baseline.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Baseline.png)
 
 ### Single-probe wiring
 
@@ -66,3 +66,8 @@ For a complete Arduino example, see the [OneWire example in the Arduino code fol
 ## Related board reference
 
 [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.
+
+
+## Related illustrated guides
+
+- [OPTO and PWM Options](https://docs.ditronix.net/projects/ipem-s3-ai/OPTO-and-PWM-Output)

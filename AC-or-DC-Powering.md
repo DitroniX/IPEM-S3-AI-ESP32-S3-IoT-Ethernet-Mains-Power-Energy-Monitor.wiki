@@ -23,3 +23,10 @@ AC V1, DC or USB.
 **NOTE**: If two, split or three phase AC inputs are used.  Then leave the V1-V2 and V2-V3 jumpers OFF!  AC power will be taken from V1 only.
 
 Further information and discussion can also be found in the [AC Powering of IPEM Boards](https://github.com/DitroniX/DitroniX/discussions/8) 
+
+
+## Configuration graphics
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DC-and-AC-Board-Power.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DC-and-AC-Board-Power.png" alt="IPEM S3-AI DC and AC Board Power" width="2000" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-and-Status.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-and-Status.png" alt="IPEM S3-AI PoE Preload and Status" width="2000" /></a>

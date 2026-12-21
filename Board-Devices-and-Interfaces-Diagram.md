@@ -23,3 +23,8 @@ Graphical device, interface, and power overviews for the board revisions below. 
 - [Schematic diagrams](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Schematic-Diagrams)
 - [GPIO Pin Matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix)
 - [I2C](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/I2C)
+
+
+## Related illustrated guides
+
+- [Main Device Topology](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Devices-and-Functions)
