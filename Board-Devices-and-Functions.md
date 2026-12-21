@@ -9,7 +9,7 @@
 
 <a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" alt="IPEM S3-AI board devices and interfaces diagram, including the isolated PoE power path" /></a>
 
-Click a diagram to open the full-size image in a new tab. The diagram page also provides vector artwork and the schematic-to-diagram coverage detail.
+Open a diagram in a new tab. The browser fits it to the window; click the image there to zoom to 100%. The diagram page also provides vector artwork and the device and interface overview.
 <!-- board-diagram:end -->
 
 This reference explains what the IPEM S3-AI devices do, why they are on the board, and where to find their interface and firmware documentation.
@@ -36,40 +36,18 @@ The hardware inventory below was extracted from all three sheets of the latest a
 | WS2812B | Addressable RGB status indicator controlled by firmware. | LED data GPIO; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
 | MicroSD socket | Removable storage for application logging or files when a card is fitted. Shares the ATM SPI signals with a separate chip-select. | SPI; [GPIO pin matrix](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/GPIO-Pin-Matrix) |
 
-<details>
-<summary>Schematic component references</summary>
-
-These optional references apply to schematic revision 1.2611.104.
-
-| Device | Reference / sheet |
-| --- | --- |
-| ESP32-S3-WROOM-1U-N16R8 | U2 / 1 |
-| ATM90E36A-AU | U13 / 3 |
-| ADS1115 | U4 / 1 |
-| TMP102 | U8 / 1 |
-| DS3231SN | U3 / 1 |
-| P24C64C | U12 / 3 |
-| W5500 | U9 / 2 |
-| CS48520AD | U1 / 1 |
-| CH343P | U7 / 1 |
-| PC817C | U5 / 1 |
-| WS2812B | D29 / 3 |
-| MicroSD socket | SD1 / 2 |
-
-</details>
-
 ## Supporting circuitry
 
 These parts are important to board operation but do not each require an Arduino library.
 
-| Device or circuit | Reference / sheet | Function |
-| --- | --- | --- |
-| Si3402-B PoE controller | U10 / 2 | Powered-device interface and isolated converter control for the Ethernet power input. |
-| VO618A optocoupler and TLV431 reference | U11 and ZR1 / 2 | Feedback across the isolated PoE converter boundary. |
-| AP63203 regulator | U14 / 3 | Generates the main 3.3 V supply from the board power input. |
-| LM2775DSGR charge-pump converter | U15 / 3 | Generates the 5 V rail used by the RGB and external expansion circuitry. |
-| UMH3N transistor pair | U6 / 1 | Supports automatic reset and boot-mode selection through the USB-UART interface. |
-| HR873168AE RJ45 assembly, magnetics, protection, and status LEDs | J6 / 2, with supporting parts | Ethernet connection, coupling, and link/activity indication. |
+| Device or circuit | Function |
+| --- | --- |
+| Si3402-B PoE controller | Powered-device interface and isolated converter control for the Ethernet power input. |
+| VO618A optocoupler and TLV431 reference | Feedback across the isolated PoE converter boundary. |
+| AP63203 regulator | Generates the main 3.3 V supply from the board power input. |
+| LM2775DSGR charge-pump converter | Generates the 5 V rail used by the RGB and external expansion circuitry. |
+| UMH3N transistor pair | Supports automatic reset and boot-mode selection through the USB-UART interface. |
+| HR873168AE RJ45 assembly, magnetics, protection, and status LEDs | Ethernet connection, coupling, and link/activity indication. |
 
 ## Optional external devices
 
