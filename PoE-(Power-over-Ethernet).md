@@ -2,6 +2,12 @@ The **IPEM S3-AI** has an on-board Power-Over-Ethernet (PoE), Switch mode power 
 
 _PoE not enabled on the Pre-Production Version of the board._
 
+## PoE board overview
+
+Locate the Ethernet/PoE input and optional JP6 preload on the board. The detailed preload and status guides follow below.
+
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Board-Overview.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Board-Overview.png" alt="IPEM S3-AI PoE board overview and preload location" width="2000" /></a>
+
 ## Power Source
 
 This on-board power supply allows the board to be completely powered from an external PoE 48V DC source.   The power source could be derived from:
