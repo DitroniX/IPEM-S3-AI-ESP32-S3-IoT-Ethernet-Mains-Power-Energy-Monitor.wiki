@@ -5,9 +5,9 @@
 
 [Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) · [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions)
 
-<a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.pdf" target="_blank" rel="noopener noreferrer">Printable PDF — IPEM S3-AI — A3 landscape</a>
+<a href="https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.pdf?v=7509672d83cf9f45" target="_blank" rel="noopener noreferrer">Printable PDF — IPEM S3-AI — A3 landscape</a>
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png" alt="IPEM S3-AI board devices and interfaces diagram, including the isolated PoE power path" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png?v=009c7e5d94ac2cf7" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Datasheets%20and%20Information/Diagrams/ipem-s3-ai-Board-Devices-and-Interfaces-1.2611.104-r2.png?v=009c7e5d94ac2cf7" alt="IPEM S3-AI board devices and interfaces diagram, including the isolated PoE power path" /></a>
 
 Open a diagram in a new tab. The browser fits it to the window; click the image there to zoom to 100%. The diagram page also provides vector artwork and the device and interface overview.
 <!-- board-diagram:end -->
