@@ -11,17 +11,29 @@ On board revision 1.2611.104, the OneWire data signal is routed through the opto
 - The three terminal connections are **+3V3 supply**, **OPTO_PWM / OneWire data**, and **GND / OPTO_GND**.
 - The board provides **3V3 on the terminal block when the appropriate link is fitted**. Make this link before connecting the probe supply.
 - Connect the DS18B20 with three wires: **VDD → +3V3**, **DQ → OPTO_PWM / GPIO39**, and **GND → GND**.
-- Fit a pull-up resistor from **DQ/data to +3V3**. Use **1 kΩ**, or three **2.2 kΩ** resistors in parallel (approximately 733 Ω), as shown in the photographs.
+- Fit one common pull-up resistor from **DQ/data to +3V3**. The wiring examples show **2K2 (2.2 kΩ)**; the required value depends on the device and cable length.
 
-The terminal-block pin order and jumper positions must match the board connection graphic. Remove the OPTO_GND link when using the isolated OneWire arrangement; do not exceed the optocoupler output limits.
+Fit **JP2 and JP3 at pins 1-2**, and leave **JP35 (OPTO_GND) not fitted**, as marked in the jumper overview. Connect probe ground to board ground. This powered OneWire arrangement is not a galvanically isolated sensor bus. Disconnect all board power before changing links or wiring.
 
 ### Connection and jumper graphics
 
-![OneWire jumper baseline](IPEM-S3AI-OneWire-Jumper-Baseline.jpg)
+[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](IPEM-S3AI-OneWire-Jumper-Overview.png)](IPEM-S3AI-OneWire-Jumper-Overview.png)
+
+### Single-probe wiring
+
+[![DS18B20 three-wire connection with one 2K2 pull-up](IPEM-S3AI-OneWire-Probe-Wiring.png)](IPEM-S3AI-OneWire-Probe-Wiring.png)
+
+### Three probes on one bus
+
+[![Three DS18B20 probes sharing power, ground and GPIO39 data with one common pull-up](IPEM-S3AI-OneWire-Three-Probes.png)](IPEM-S3AI-OneWire-Three-Probes.png)
+
+All three probes connect in parallel to the same data signal, 3V3 and ground. Each probe has a unique ROM address, which firmware can use to identify it. The diagram shows **one shared pull-up**, not one per probe. Wire crossings without junction dots are not connected. These are signal diagrams; check the probe datasheet for its package pin order and cable identification.
+
+### Connection photographs
 
 ![OneWire terminal connections](IPEM-S3AI-OneWire-Terminal-Connections.jpg)
 
-The close-up below shows the three probe wires and the pull-up resistor connected between data and 3V3:
+The close-up below shows the three probe wires and a pull-up resistor connected between data and 3V3. The photographs illustrate an earlier resistor choice; use the wiring diagrams above for the current 2K2 example and device/cable-length note:
 
 ![OneWire jumper and pull-up close-up](IPEM-S3AI-OneWire-Jumpers-Closeup.jpg)
 
