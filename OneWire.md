@@ -17,15 +17,15 @@ Fit **JP2 and JP3 at pins 1-2**, and leave **JP35 (OPTO_GND) not fitted**, as ma
 
 ### Connection and jumper graphics
 
-[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](IPEM-S3AI-OneWire-Jumper-Overview.png)](IPEM-S3AI-OneWire-Jumper-Overview.png)
+[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Jumper-Overview.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Jumper-Overview.png)
 
 ### Single-probe wiring
 
-[![DS18B20 three-wire connection with one 2K2 pull-up](IPEM-S3AI-OneWire-Probe-Wiring.png)](IPEM-S3AI-OneWire-Probe-Wiring.png)
+[![DS18B20 three-wire connection with one 2K2 pull-up](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Probe-Wiring.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Probe-Wiring.png)
 
 ### Three probes on one bus
 
-[![Three DS18B20 probes sharing power, ground and GPIO39 data with one common pull-up](IPEM-S3AI-OneWire-Three-Probes.png)](IPEM-S3AI-OneWire-Three-Probes.png)
+[![Three DS18B20 probes sharing power, ground and GPIO39 data with one common pull-up](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Three-Probes.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Three-Probes.png)
 
 All three probes connect in parallel to the same data signal, 3V3 and ground. Each probe has a unique ROM address, which firmware can use to identify it. The diagram shows **one shared pull-up**, not one per probe. Wire crossings without junction dots are not connected. These are signal diagrams; check the probe datasheet for its package pin order and cable identification.
 
