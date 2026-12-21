@@ -2,7 +2,7 @@
 
 If the metering IC is in a reduced-power mode, normal measurements may be unavailable. Check the two power-mode jumpers as part of troubleshooting; an invalid register value alone does not establish the cause.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Power-Mode-Troubleshooting.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Power-Mode-Troubleshooting.png" alt="S3 power-mode jumper checks" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-Power-Mode-Troubleshooting.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-Power-Mode-Troubleshooting.png" alt="S3 power-mode jumper checks" width="2000" /></a>
 
 ## Normal measurement setting
 

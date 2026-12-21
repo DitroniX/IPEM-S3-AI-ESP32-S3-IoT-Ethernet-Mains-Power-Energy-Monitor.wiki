@@ -55,13 +55,13 @@ At the 90 V, 60 Hz test point for Japan, the secondary voltage is low for voltag
 
 ## Transformer connection diagram
 
-![IPEM S3-AI transformer connection diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20AC%20Input.png)
+![IPEM S3-AI transformer connection diagram](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Diagrams/IPEM%20S3-AI%20AC%20Input.png)
 
-[Transformer Connections PDF](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20AC%20Input.pdf)
+[Transformer Connections PDF](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Diagrams/IPEM%20S3-AI%20AC%20Input.pdf)
 
 [Back to AC Mains Voltage Sense Input](AC-Mains-Voltage-Sense-Input)
 
 
 ## Configuration graphics
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-AC-Voltage-Inputs.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-AC-Voltage-Inputs.png" alt="IPEM S3-AI AC Voltage Inputs" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-AC-Voltage-Inputs.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-AC-Voltage-Inputs.png" alt="IPEM S3-AI AC Voltage Inputs" width="2000" /></a>

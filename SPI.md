@@ -23,7 +23,7 @@ Use the pin assignments above when configuring the chosen framework or driver. S
 
 ## J5 expansion pinout
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" alt="6-way metering SPI expansion header" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" alt="6-way metering SPI expansion header" width="2000" /></a>
 
 | Pin | Signal | ESP32-S3 GPIO |
 |---:|---|---:|

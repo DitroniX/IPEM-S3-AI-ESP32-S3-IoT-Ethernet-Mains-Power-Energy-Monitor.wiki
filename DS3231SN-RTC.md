@@ -2,7 +2,7 @@
 
 Viewed in the same orientation as the board graphic: **left = pin 2, battery + / VBAT**; **right = pin 1, battery - / GND**. Do not use the connector's metal mounting pads as electrical battery contacts.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DS3231SN-RTC-and-Battery.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DS3231SN-RTC-and-Battery.png" alt="RTC battery connector polarity" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-DS3231SN-RTC-and-Battery.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-DS3231SN-RTC-and-Battery.png" alt="RTC battery connector polarity" width="2000" /></a>
 
 The board does not charge the RTC battery. Verify the battery lead's polarity before connecting it.
 The **IPEM S3-AI** includes an Analog Devices / Maxim DS3231SN RTC.
@@ -24,7 +24,7 @@ Alarms can be used for periodic tasks, or one-time alerts.
 
 ### Datasheet
 
-[DS3231 Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/DS3231SN%20Accurate%20RTC%20Datasheet.pdf)
+[DS3231 Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Datasheets/DS3231SN%20Accurate%20RTC%20Datasheet.pdf)
 
 ### I2C
 

@@ -2,7 +2,7 @@
 
 JP2, JP3 and JP35 configure the shared OUT1/OUT2 connector. Choose the intended mode before connecting a sensor or load. GPIO39 requires compatible firmware; a jumper does not generate PWM by itself.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OPTO-and-PWM-Options.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OPTO-and-PWM-Options.png" alt="OPTO and PWM jumper options" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-OPTO-and-PWM-Options.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-OPTO-and-PWM-Options.png" alt="OPTO and PWM jumper options" width="2000" /></a>
 
 | Jumper | Selection | Function |
 |---|---|---|

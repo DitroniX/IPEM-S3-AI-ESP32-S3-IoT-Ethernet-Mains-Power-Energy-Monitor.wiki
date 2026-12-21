@@ -2,7 +2,7 @@
 
 S3 uses the CS48520AD line transceiver for the A/B/GND terminal block. It supplies the RS485 electrical interface; the selected firmware implements Modbus, DMX or another protocol. The S3 RS485 port is not galvanically isolated.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-RS485-End-of-Line.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-RS485-End-of-Line.png" alt="RS485 terminal connections and JP1 termination" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-RS485-End-of-Line.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-RS485-End-of-Line.png" alt="RS485 terminal connections and JP1 termination" width="2000" /></a>
 
 ## Terminal connections
 

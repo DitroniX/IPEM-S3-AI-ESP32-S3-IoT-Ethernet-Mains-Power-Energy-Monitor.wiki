@@ -2,7 +2,7 @@
 
 IPEM S3-AI can use its RS485 transceiver for DMX512 lighting control or reception with suitable firmware. The transceiver provides the electrical interface; it does not implement the DMX protocol by itself. Unlike the isolated interface described on the IPEM Plus page, the S3 RS485 port is **not galvanically isolated**.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DMX-Lighting-Control.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-DMX-Lighting-Control.png" alt="IPEM S3-AI DMX512 lighting interface and termination" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-DMX-Lighting-Control.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-DMX-Lighting-Control.png" alt="IPEM S3-AI DMX512 lighting interface and termination" width="2000" /></a>
 
 ## What is DMX?
 

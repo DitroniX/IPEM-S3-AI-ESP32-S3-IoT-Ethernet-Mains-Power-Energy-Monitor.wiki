@@ -2,7 +2,7 @@
 
 DMA means **Direct Memory Access**. On the ATM90E36A, DMA mode provides a raw ADC waveform stream over SPI. The metering IC becomes the SPI master and sends samples to a receiving host microcontroller. This differs from an ESP32 peripheral's own DMA transfer mechanism; selecting the board jumper alone does not configure an ESP32 capture application.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-ATM90E36A-DMA-Mode.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-ATM90E36A-DMA-Mode.png" alt="Normal SPI and DMA waveform-streaming modes" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-ATM90E36A-DMA-Mode.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-ATM90E36A-DMA-Mode.png" alt="Normal SPI and DMA waveform-streaming modes" width="2000" /></a>
 
 ## Normal SPI versus DMA
 

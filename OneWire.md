@@ -17,25 +17,25 @@ Fit **JP2 and JP3 at pins 1-2**, and leave **JP35 (OPTO_GND) not fitted**, as ma
 
 ### Connection and jumper graphics
 
-[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Baseline.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Baseline.png)
+[![OneWire jumper positions, JP35 not fitted, and terminal wiring keys](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-OneWire-Baseline.png)](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-OneWire-Baseline.png)
 
 ### Single-probe wiring
 
-[![DS18B20 three-wire connection with one 2K2 pull-up](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Probe-Wiring.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Probe-Wiring.png)
+[![DS18B20 three-wire connection with one 2K2 pull-up](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-OneWire-Probe-Wiring.png)](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-OneWire-Probe-Wiring.png)
 
 ### Three probes on one bus
 
-[![Three DS18B20 probes sharing power, ground and GPIO39 data with one common pull-up](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Three-Probes.png)](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-OneWire-Three-Probes.png)
+[![Three DS18B20 probes sharing power, ground and GPIO39 data with one common pull-up](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-OneWire-Three-Probes.png)](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-OneWire-Three-Probes.png)
 
 All three probes connect in parallel to the same data signal, 3V3 and ground. Each probe has a unique ROM address, which firmware can use to identify it. The diagram shows **one shared pull-up**, not one per probe. Wire crossings without junction dots are not connected. These are signal diagrams; check the probe datasheet for its package pin order and cable identification.
 
 ### Connection photographs
 
-![OneWire terminal connections](IPEM-S3AI-OneWire-Terminal-Connections.jpg)
+![OneWire terminal connections](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-OneWire-Terminal-Connections.jpg)
 
 The close-up below shows the three probe wires and a pull-up resistor connected between data and 3V3. The photographs illustrate an earlier resistor choice; use the wiring diagrams above for the current 2K2 example and device/cable-length note:
 
-![OneWire jumper and pull-up close-up](IPEM-S3AI-OneWire-Jumpers-Closeup.jpg)
+![OneWire jumper and pull-up close-up](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-OneWire-Jumpers-Closeup.jpg)
 
 ## Firmware example
 

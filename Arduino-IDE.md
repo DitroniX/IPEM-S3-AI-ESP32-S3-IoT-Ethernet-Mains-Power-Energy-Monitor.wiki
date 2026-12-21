@@ -24,7 +24,7 @@ You may also power the board from the external DC input 5-20V, and safely plug i
 
 Use the Type C USB.  This is connected to the on-board UART.  The port will provide both a COM port and allow you to display the serial print output with Arduino IDE.
 
-![ESP32S3 Dev Module](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/Arduino%20S3.png)
+![ESP32S3 Dev Module](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Guides/Arduino%20S3.png)
 
 
 ### Select the Board

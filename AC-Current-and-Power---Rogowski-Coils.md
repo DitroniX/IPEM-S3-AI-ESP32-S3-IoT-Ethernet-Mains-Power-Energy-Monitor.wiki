@@ -24,9 +24,9 @@ An air-core coil avoids magnetic-core saturation. Its output still depends on cu
 
 The Pulse PA3202NL is the rigid coil used in the Atmel reference. The conductor passes through its fixed aperture. The raw output is proportional to the rate of change of current.
 
-[PA3202NL Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/PA320xNL_Series_DS.pdf)
+[PA3202NL Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Datasheets/PA320xNL_Series_DS.pdf)
 
-![PA3202NL](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/PA3202NL%20Transformer%20Pulse%20Electronics.jpg)
+![PA3202NL](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Images/PA3202NL%20Transformer%20Pulse%20Electronics.jpg)
 
 #### PA3202NL output examples
 
@@ -54,7 +54,7 @@ These flexible current transformers are generally used for high current measurin
 
 Rogowski Current Transformers are non-invasive current sensing and are suitable for whole-building, industrial, multi-circuit, or solar monitoring.
 
-![Meatrol MRC-36, MRC-24 and MRC-16 flexible Rogowski coils, left to right](https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/Meatrol-MRC-coils-cropped.svg)
+![Meatrol MRC-36, MRC-24 and MRC-16 flexible Rogowski coils, left to right](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/Meatrol-MRC-coils-cropped.svg)
 
 *Meatrol flexible Rogowski coils, left to right: MRC-36, MRC-24, and MRC-16.*
 
@@ -157,4 +157,4 @@ For the jumper trace and voltage-output clamp bench test, see [AC Current and Po
 
 ## Configuration graphics
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-CT-and-Rogowski-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-CT-and-Rogowski-Selection.png" alt="IPEM S3-AI CT and Rogowski Selection" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-CT-and-Rogowski-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-CT-and-Rogowski-Selection.png" alt="IPEM S3-AI CT and Rogowski Selection" width="2000" /></a>

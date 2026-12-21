@@ -4,14 +4,14 @@
 
 ## Expansion header locations on the board
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Expansion-Header-Locations.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-Expansion-Header-Locations.png" alt="J3 and J5 locations with pin 1 marked" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-Expansion-Header-Locations.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-Expansion-Header-Locations.png" alt="J3 and J5 locations with pin 1 marked" width="2000" /></a>
 
 Both red pin-one markers identify the GND end in the board's component-side view. See the separate numbered pinouts for signal assignments.
 
 
 ## J3 - 12-way expansion
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" alt="12-way expansion header pinout" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" alt="12-way expansion header pinout" width="2000" /></a>
 
 The graphic follows the supplied **PCB top view, with pin 1 on the right**. A view into a cable housing may be mirrored; identify pin 1 and verify continuity before connecting a harness.
 
@@ -34,7 +34,7 @@ There are twelve signal contacts. The connector's mechanical hold-down pads are 
 
 ## J5 - 6-way SPI expansion
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" alt="6-way SPI expansion header pinout" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-6-Way-SPI-Expansion-Header-Pinout.png" alt="6-way SPI expansion header pinout" width="2000" /></a>
 
 This graphic also follows the **PCB top view, pin 1 on the right**. J5 shares the metering SPI bus; it is not the W5500 Ethernet bus.
 

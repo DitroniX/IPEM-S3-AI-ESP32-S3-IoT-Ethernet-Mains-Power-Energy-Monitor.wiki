@@ -9,7 +9,7 @@ The **IPEM S3-AI** includes a Texas Instruments TMP102.
 
 ### Datasheet
 
-[TMP102 Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/TMP102%20Temperature%20Sensor%20Datasheet.pdf)
+[TMP102 Datasheet](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Datasheets/TMP102%20Temperature%20Sensor%20Datasheet.pdf)
 
 ### I2C
 

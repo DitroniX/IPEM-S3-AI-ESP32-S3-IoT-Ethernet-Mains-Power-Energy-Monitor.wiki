@@ -14,11 +14,11 @@ Any errors, omissions and comments welcomed
 
 ## IPEM S3-AI ATM90E36A Registers
 
-### [XLS](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20ATM90E36%20ATM90E32%20Registers.xlsx) (Excel Spreadsheet)
+### [XLS](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Registers/IPEM%20S3-AI%20ATM90E36%20ATM90E32%20Registers.xlsx) (Excel Spreadsheet)
 
 Use the [download raw file] to save the XLS file locally.
 
-### [PDF View](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-AI%20ATM90E36%20Registers.pdf) (Formatted for A3 Landscape).
+### [PDF View](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Registers/IPEM%20S3-AI%20ATM90E36%20Registers.pdf) (Formatted for A3 Landscape).
 
 ## Firmware example values
 

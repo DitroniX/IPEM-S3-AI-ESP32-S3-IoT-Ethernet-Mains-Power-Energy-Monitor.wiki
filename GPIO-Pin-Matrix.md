@@ -1,8 +1,8 @@
 ## IPEM S3 AI - GPIO Pin Matrix
 
-![IPEM S3AI Pin Matrix - GPIO Order](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/EPEM%20S3%20AI%20Pin%20Matrix%20-%20GPIO%20Order.png)
+![IPEM S3AI Pin Matrix - GPIO Order](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Diagrams/EPEM%20S3%20AI%20Pin%20Matrix%20-%20GPIO%20Order.png)
 
-![IPEM S3AI Pin Matrix - Pin Order](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/EPEM%20S3%20AI%20Pin%20Matrix%20-%20Pin%20Order.png)
+![IPEM S3AI Pin Matrix - Pin Order](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Diagrams/EPEM%20S3%20AI%20Pin%20Matrix%20-%20Pin%20Order.png)
 
 ## SPI ATM (ATM90E36A, MicroSD, Expansion Port)
 

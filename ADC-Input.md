@@ -2,7 +2,7 @@
 
 The green ADC IN/GND terminal accepts an external DC measurement signal. It is separate from the orange board-power input. JP4 selects which input path reaches the ADS1115.
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-ADC-Input-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-ADC-Input-Selection.png" alt="ADC range and JP4 orientation" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-ADC-Input-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-ADC-Input-Selection.png" alt="ADC range and JP4 orientation" width="2000" /></a>
 
 | Selection | JP4 jumper | External range | ADS1115 input |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Welcome to the **IPEM S3~Ai** FAQ
 
-![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Datasheets%20and%20Information/IPEM%20S3-A3%20PreProduction%20Top.jpg)  
+![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Images/IPEM%20S3-A3%20PreProduction%20Top.jpg)  
 
 ## What Voltage range can the board can be powered from?
 

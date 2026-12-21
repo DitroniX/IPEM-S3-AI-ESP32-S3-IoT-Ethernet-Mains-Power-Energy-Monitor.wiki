@@ -6,7 +6,7 @@ The S3 I2C bus connects its onboard sensors, EEPROM and RTC, and is available on
 
 ## Expansion connections
 
-<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" alt="12-way expansion header with I2C pins" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Diagrams/IPEM-S3AI-12-Way-Expansion-Header-Pinout.png" alt="12-way expansion header with I2C pins" width="2000" /></a>
 
 | J3 pin | Signal | ESP32-S3 GPIO |
 |---:|---|---:|
