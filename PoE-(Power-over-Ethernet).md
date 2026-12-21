@@ -70,7 +70,22 @@ The [Board devices and interfaces diagram](https://github.com/DitroniX/IPEM-S3-A
 [Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.
 
 
-## Configuration graphics
+## JP6 preload jumper and status checks
+
+### Locate JP6 on the board
+
+The highlighted JP6 two-pin header is beside the User/PGM button, near the PrePoE marking. It is the optional PoE preload link.
+<a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-Jumper-Location.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-Jumper-Location.png" alt="JP6 PoE preload jumper location on the S3 board" width="2000" /></a>
+
+- Normally leave JP6 open when PoE remains stable.
+- If the PoE supply disconnects under a very light load, disconnect power, fit one jumper across JP6, then test the actual switch or injector.
+- The preload adds continuous power consumption and is not a universal fix for every dropout.
+
+### Preload function and voltage indicators
+
+The companion graphic below explains the preload choices and the separate HV input and PoE 12V output indicators.
+
+
 
 <a href="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-and-Status.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/wiki/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/IPEM-S3AI-PoE-Preload-and-Status.png" alt="IPEM S3-AI PoE Preload and Status" width="2000" /></a>
 
