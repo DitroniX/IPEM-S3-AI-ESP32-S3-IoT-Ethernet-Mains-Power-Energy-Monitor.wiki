@@ -13,13 +13,15 @@ Open a diagram in a new tab. The browser fits it to the window; click the image 
 <!-- board-diagram:end -->
 
 
-## Latest revision: 1.2611.104
+## Schematic PDF downloads
 
-The three-sheet IPEM S3-AI schematic identifies the board devices, interfaces, power supplies, and jumper connections. Both versions below cover the same revision.
+The three-sheet schematic covers the board devices, interfaces, power supplies and jumper connections. Both PDFs below cover revision **1.2611.104**.
 
-- [Standard schematic (PDF)](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Schematics/IPEM%20S3-AI%20ESP32-S3%20ATM90E36A%201.2611.104%20Schematic.pdf)
-- [Black schematic version (PDF)](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Schematics/IPEM%20S3-AI%20ESP32-S3%20ATM90E36A%201.2611.104%20Schematic%20BK.pdf)
+The colour PDF helps distinguish signals and connections when viewing the schematic on screen. The BK (black) PDF gives fine lines and small component labels stronger contrast, which can make them clearer on some printers, particularly in monochrome. Choose the version that reads best on your printer, and always use the drawing revision that matches your board.
 
+| Board revision | Colour PDF | BK (black) PDF |
+| --- | --- | --- |
+| 104 — 1.2611.104 | [Colour](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Schematics/IPEM%20S3-AI%20ESP32-S3%20ATM90E36A%201.2611.104%20Schematic.pdf) | [BK (black)](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Schematics/IPEM%20S3-AI%20ESP32-S3%20ATM90E36A%201.2611.104%20Schematic%20BK.pdf) |
 
 ## Related illustrated guides
 
