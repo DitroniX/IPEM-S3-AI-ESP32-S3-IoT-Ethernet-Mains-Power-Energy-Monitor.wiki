@@ -45,3 +45,7 @@ Component side and underside of the black production board. Select either photo 
 ![IPEM S3-AI DIN enclosure](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20-%20DIN%20Enclosure.png)
 
 </details>
+
+## Board testing
+
+See the [Board under test guide](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Under-Test) for the bench photograph, functional checks and Bring-Up Test firmware.
