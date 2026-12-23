@@ -2,6 +2,10 @@
 
 **Jumpers are supplied with the board.** These removable links fit the board's 2 mm pitch headers. On a three-pin header, one jumper selects either pins 1-2 or pins 2-3. Disconnect all power sources before changing any setting.
 
+## On this page
+
+[Jumper groups](#jumper-groups) · [Board power](#board-power) · [Single phase](#single-phase) · [Split phase](#split-phase) · [Three phase](#three-phase) · [3P + N](#three-phase-with-neutral-current-measurement) · [CT / Rogowski](#ct-and-rogowski-selection) · [Power / SPI / DMA](#metering-power-and-interface-modes) · [ADC range](#adc-range) · [OneWire / OPTO / PWM](#onewire-and-optopwm) · [RS485 termination](#rs485-termination) · [Configuration graphics](#configuration-graphics) · [Related guides](#related-illustrated-guides)
+
 <a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM-S3AI-Jumper-Reference.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM-S3AI-Jumper-Reference.png" alt="Example of a removable jumper" width="200" /></a>
 
 ## Jumper groups

@@ -1,27 +1,47 @@
-# Welcome to the IPEM S3-AI ESP32-S3 IoT Ethernet Mains Power Energy Monitor Wiki Pages
+# IPEM S3-AI
+
+**IPEM S3-AI** monitors mains voltage, current, power and energy for home, solar and industrial projects, combining an ESP32-S3, CT or Rogowski sensor inputs, Ethernet, Wi-Fi and isolated PoE.
 
 <!-- ditronix-guide-links -->
 ## Find a guide
 
-[Getting started](https://docs.ditronix.net/projects/ipem-s3-ai/ABC-of-Set-Up-and-Configuration) · [Jumper settings](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations) · [FAQ](https://docs.ditronix.net/projects/ipem-s3-ai/FAQ) · [Board devices](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Devices-and-Functions) · [Discussions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/discussions)
+[Getting started](https://docs.ditronix.net/projects/ipem-s3-ai/ABC-of-Set-Up-and-Configuration) · [Jumper settings](https://docs.ditronix.net/projects/ipem-s3-ai/Jumper-Configurations) · [FAQ](https://docs.ditronix.net/projects/ipem-s3-ai/FAQ) · [Board devices](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Devices-and-Functions) · [Board updates](https://docs.ditronix.net/projects/ipem-s3-ai/Updates) · [Discussions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/discussions)
 <!-- /ditronix-guide-links -->
 
-[Read the project updates](Updates).
+## Board at a glance
+
+| What it offers | Details |
+| --- | --- |
+| Power and energy monitoring | ATM90E36A metering, with jumper configurations for single-phase, split-phase and three-phase installations. |
+| Current sensors | Four current inputs for CT clamps or Rogowski coils, with per-channel selection. |
+| Networking | W5500 Ethernet on a dedicated SPI bus, plus ESP32-S3 Wi-Fi and Bluetooth LE. |
+| Power options | USB, external AC/DC input or isolated Power over Ethernet. |
+| Interfaces and control | RS485, ADS1115 ADC inputs, expansion headers and jumper-selected OPTO/PWM or OneWire operation. |
+| Time and storage | DS3231SN real-time clock with optional battery backup, plus a microSD socket. |
+| Development | Arduino examples and PlatformIO projects for testing, custom firmware and integration. |
+
+## Production board
+
+<p class="board-photos">
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20SDK%20Board.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20SDK%20Board.png" alt="IPEM S3-AI production board - component side" width="320"></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20SDK%20Board%20Bottom.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20SDK%20Board%20Bottom.png" alt="IPEM S3-AI production board - underside" width="320"></a>
+</p>
+
+Component side and underside of the black production board. Select either photo for the full-size view.
+
+## Hardware and setup
+
+[Board devices and functions](Board-Devices-and-Functions) explains the fitted devices, interfaces and firmware references.
+
+[Graphical board overview and printable PDF](Board-Devices-and-Interfaces-Diagram) · [Schematic diagrams](Schematic-Diagrams) · [Expansion ports and pinouts](Expansion-Ports-and-Pinouts)
 
 [CT Clamps](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---CT-Clamps) · [Rogowski Coils](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/AC-Current-and-Power---Rogowski-Coils) · [ATM90E36A firmware example values](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/ATM90E36A-firmware-example-values)
 
+<details>
+<summary>Product overview and DIN enclosure</summary>
 
-![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Images/IPEM%20S3-AI%20-%20Overview.png)
+![IPEM S3-AI product overview](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20-%20Overview.png)
 
-![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Images/IPEM%20S3-AI%20-%20DIN%20Enclosure.png)
+![IPEM S3-AI DIN enclosure](https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Images/IPEM%20S3-AI%20-%20DIN%20Enclosure.png)
 
-
-![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Images/IPEM%20S3-A3%20PreProduction%20Top.jpg)  
-![IPEM S3-AI](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Images/IPEM%20S3-A3%20PreProduction%20Bottom.jpg)
-
-## Related board reference
-
-[Board devices and functions](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Functions) explains the fitted devices, their purpose, interfaces, and relevant firmware drivers.
-
-
-[Graphical board diagram and printable PDF](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Board-Devices-and-Interfaces-Diagram) · [Schematic diagrams](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/wiki/Schematic-Diagrams)
+</details>
