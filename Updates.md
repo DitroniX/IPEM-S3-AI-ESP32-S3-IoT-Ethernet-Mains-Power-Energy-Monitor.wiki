@@ -12,9 +12,9 @@ This page tracks updates to IPEM S3-AI, including board revisions, releases and 
 
 - **14 December 2026 · Wiki pages reorganised.** On the Docs site, Wiki Home comes first and the other guides are listed alphabetically. Project updates now have their own page.
 
-- **2026-12-10** · Released [IPEM S3-AI Bring-Up Test firmware v1.2612.01](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/) for pre-shipment testing of rev 104 boards. It reports PASS, FAIL and SKIP and shows live three-phase voltage and current on an optional OLED.
-
 ## Repository update history
+
+- **2026-12-10** · Released [IPEM S3-AI Bring-Up Test firmware v1.2612.01](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/PlatformIO/IPEM%20S3-AI%20ESP32-S3%20Bring%20Up%20Test/) for pre-shipment testing of rev 104 boards. It reports PASS, FAIL and SKIP and shows live three-phase voltage and current on an optional OLED.
 
 - **2026-11-12** · First production released.  More boards on order to fulfil increased orders
 
