@@ -46,6 +46,10 @@ Component side and underside of the black production board. Select either photo 
 
 </details>
 
+## DMA learning examples
+
+[DMA Basics and visual setup](ATM90E36A-DMA-Mode) · [DMA Examples and Testing](ATM90E36A-DMA-Examples) · [Canonical DMA code](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/DMA) · [Home Assistant / ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
+
 ## Board testing
 
 See the [Board under test guide](https://docs.ditronix.net/projects/ipem-s3-ai/Board-Under-Test) for the bench photograph, functional checks and Bring-Up Test firmware.
