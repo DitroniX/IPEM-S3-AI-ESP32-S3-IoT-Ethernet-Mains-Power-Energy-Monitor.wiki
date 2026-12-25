@@ -66,3 +66,5 @@ These are capabilities of the metering IC or possible host processing, not a cla
 - [Microchip ATM90E36A datasheet](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf), SPI/DMA interface sections 4.2–4.3
 
 The editable two-page [Visio master](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Jumpers/Source/IPEM-S3AI-GPIO42-SPI-DMA.vsdx) retains the original board photograph. PNGs are exported and then masked using the established artwork workflow.
+
+[Measured waveform comparisons](https://docs.ditronix.net/projects/ipem-s3-ai/ATM90E36A-DMA-Waveform-Comparisons) · [Understanding and adapting the commented code](https://docs.ditronix.net/code/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/Code/DMA/WIP/docs/_files/CODE_TOUR.md/)
