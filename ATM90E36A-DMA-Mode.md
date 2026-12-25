@@ -1,6 +1,6 @@
-# ATM90E36A DMA Mode â€” Basics
+# ATM90E36A DMA Mode — Basics
 
-[DMA examples and testing](ATM90E36A-DMA-Examples) Â· [DMA firmware and PC tools](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/DMA) Â· [Home Assistant / ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
+[DMA examples and testing](ATM90E36A-DMA-Examples) · [DMA firmware and PC tools](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/DMA) · [Home Assistant / ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
 
 ## What is DMA?
 
@@ -13,18 +13,18 @@ The ATM's waveform-output mode and the ESP32's own receive DMA are two related b
 ## Getting going: power mode first, then JP9
 
 1. **Disconnect all supplies** before changing jumpers: USB, PoE and any external AC/DC source.
-2. Set **PM0 / JP14 High and PM1 / JP17 High**, using **pins 1â€“2 on both**. This is **Normal mode**, identified by the board's Normal-mode markings. Check both links, not just one.
+2. Set **PM0 / JP14 High and PM1 / JP17 High**, using **pins 1–2 on both**. This is **Normal mode**, identified by the board's Normal-mode markings. Check both links, not just one.
 3. For the switchable example, **remove JP9 completely**. Leave all three pins exposed: no pair bridged, and no shunt parked across two pins.
 4. Reconnect the established isolated low-voltage sensing fixture and USB. Begin with the CT load off.
 5. Continue to [DMA Examples and Testing](ATM90E36A-DMA-Examples) to upload `dma_switchable`, prove register access and capture samples.
 
 PM0 and PM1 select the ATM's **power/measurement mode**. JP9 selects its **SPI/DMA interface mode**. These are separate settings. See [Power Mode Troubleshooting](Power-Mode-Error---Not-Correct-Data-from-ATM90E36A) for the existing illustrated power-mode guide.
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" alt="IPEM S3-AI board: JP9 completely removed for GPIO42 control; PM0 and PM1 both High, Normal mode, pins 1-2" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" alt="IPEM S3-AI board: JP9 completely removed for GPIO42 control; PM0 and PM1 both High, Normal mode, pins 1-2" width="2000" /></a>
 
-## JP9 interface-mode selection â€” visual guide
+## JP9 interface-mode selection — visual guide
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" alt="JP9 visual table: pins 2-3 Low for fixed SPI; pins 1-2 High for fixed DMA; all three pins open for GPIO42-controlled switching" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" alt="JP9 visual table: pins 2-3 Low for fixed SPI; pins 1-2 High for fixed DMA; all three pins open for GPIO42-controlled switching" width="2000" /></a>
 
 Pin 1 is at the top in these illustrations, matching the board view. In fixed SPI, the ESP32 is master and the ATM is slave. In fixed DMA, the ATM is master and the ESP32 receives. With JP9 removed, firmware selects either role using GPIO42. The modes operate in sequence; they do not run simultaneously on the same bus.
 
@@ -51,7 +51,7 @@ The ATM's registers and raw waveform stream provide a broad starting point:
 - **Real, reactive and apparent power:** metering-register values; appropriately calibrated waveform processing can also estimate power.
 - **Power factor and phase angle:** meter parameters and comparisons of corresponding voltage/current channels.
 - **Import/export energy:** accumulation through the appropriate meter registers, or illustrative integration of calibrated power over a known capture interval.
-- **Harmonics and distortion:** ATM DFT/THD-related registers and host-side spectral analysis. The PC example estimates voltage harmonics 1â€“15 from the saved waveform.
+- **Harmonics and distortion:** ATM DFT/THD-related registers and host-side spectral analysis. The PC example estimates voltage harmonics 1–15 from the saved waveform.
 - **Neutral current and phase comparisons:** inspect neutral current and compare correctly wired, calibrated channels for imbalance.
 - **Events and waveform changes:** the ATM's sag, phase-loss and warning functions, alongside application-specific event detection from saved samples.
 
@@ -63,6 +63,6 @@ These are capabilities of the metering IC or possible host processing, not a cla
 - [Canonical S3 DMA firmware, ESPHome variants and PC tools](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/DMA)
 - [DMA with Home Assistant and ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
 - [Jumper configurations](Jumper-Configurations), [GPIO pin matrix](GPIO-Pin-Matrix), [ATM90E36A registers](ATM90E36A-Registers)
-- [Microchip ATM90E36A datasheet](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf), SPI/DMA interface sections 4.2â€“4.3
+- [Microchip ATM90E36A datasheet](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf), SPI/DMA interface sections 4.2–4.3
 
 The editable two-page [Visio master](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/blob/main/Documents/Jumpers/Source/IPEM-S3AI-GPIO42-SPI-DMA.vsdx) retains the original board photograph. PNGs are exported and then masked using the established artwork workflow.
