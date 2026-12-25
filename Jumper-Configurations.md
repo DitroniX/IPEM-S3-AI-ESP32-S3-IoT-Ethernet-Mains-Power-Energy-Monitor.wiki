@@ -28,7 +28,7 @@ Use isolated AC on AC1 and fit the illustrated JP32/JP33 sharing links. Select t
 
 ## Split phase
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-Split-Phase-Baseline.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/main/Documents/Jumpers/IPEM-S3AI-Split-Phase-Baseline.png" alt="Split-phase baseline" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/bf2b2cb002c0d7e3d95cfc8c92d6bb48fe29b989/Documents/Jumpers/IPEM-S3AI-Split-Phase-Baseline.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/bf2b2cb002c0d7e3d95cfc8c92d6bb48fe29b989/Documents/Jumpers/IPEM-S3AI-Split-Phase-Baseline.png" alt="Split-phase baseline" width="2000" /></a>
 
 Use AC1 and AC3 references, remove JP32/JP33, use CT1 and CT3, and fit all six designated split-phase links. The illustrated unused channels do not receive CT selector jumpers.
 

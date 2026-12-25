@@ -13,20 +13,20 @@ The ATM's waveform-output mode and the ESP32's own receive DMA are two related b
 ## Getting going: power mode first, then JP9
 
 1. **Disconnect all supplies** before changing jumpers: USB, PoE and any external AC/DC source.
-2. Set **PM0 / JP14 High and PM1 / JP17 High**, using **pins 1–2 on both**. This is **Normal mode**, identified by the board's Normal-mode markings. Check both links, not just one.
+2. Set **PM0 / JP14 High and PM1 / JP17 High**, using the **bottom pair, pins 1-2, on both PM headers** (pin 1 is at the bottom). This is **Normal mode**, identified by the board's Normal-mode markings. Check both links, not just one.
 3. For the switchable example, **remove JP9 completely**. Leave all three pins exposed: no pair bridged, and no shunt parked across two pins.
 4. Reconnect the established isolated low-voltage sensing fixture and USB. Begin with the CT load off.
 5. Continue to [DMA Examples and Testing](ATM90E36A-DMA-Examples) to upload `dma_switchable`, prove register access and capture samples.
 
 PM0 and PM1 select the ATM's **power/measurement mode**. JP9 selects its **SPI/DMA interface mode**. These are separate settings. See [Power Mode Troubleshooting](Power-Mode-Error---Not-Correct-Data-from-ATM90E36A) for the existing illustrated power-mode guide.
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" alt="IPEM S3-AI board: JP9 completely removed for GPIO42 control; PM0 and PM1 both High, Normal mode, pins 1-2" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/bf2b2cb002c0d7e3d95cfc8c92d6bb48fe29b989/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/bf2b2cb002c0d7e3d95cfc8c92d6bb48fe29b989/Documents/Jumpers/IPEM-S3AI-GPIO42-SPI-DMA.png" alt="IPEM S3-AI board: JP9 completely removed for GPIO42 control; PM0 and PM1 both High, Normal mode, pins 1-2" width="2000" /></a>
 
 ## JP9 interface-mode selection — visual guide
 
-<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/8ac4128303410151b292233c30123737cc36e11e/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" alt="JP9 visual table: pins 2-3 Low for fixed SPI; pins 1-2 High for fixed DMA; all three pins open for GPIO42-controlled switching" width="2000" /></a>
+<a href="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/bf2b2cb002c0d7e3d95cfc8c92d6bb48fe29b989/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/bf2b2cb002c0d7e3d95cfc8c92d6bb48fe29b989/Documents/Jumpers/IPEM-S3AI-JP9-Mode-Selection.png" alt="JP9 visual table: pins 2-3 Low for fixed SPI; pins 1-2 High for fixed DMA; all three pins open for GPIO42-controlled switching" width="2000" /></a>
 
-Pin 1 is at the top in these illustrations, matching the board view. In fixed SPI, the ESP32 is master and the ATM is slave. In fixed DMA, the ATM is master and the ESP32 receives. With JP9 removed, firmware selects either role using GPIO42. The modes operate in sequence; they do not run simultaneously on the same bus.
+**The headers have different orientations in the board view.** JP9 has pin 1 at the top in its visual table. PM0/PM1 have pin 1 at the bottom: their bottom pairs (pins 1-2) select High / Normal. The PCB line bars mark the default jumper positions. GPIO-controlled switching is an intentional departure from the fixed SPI default: JP9 is removed completely. In fixed SPI, the ESP32 is master and the ATM is slave. In fixed DMA, the ATM is master and the ESP32 receives. With JP9 removed, firmware selects either role using GPIO42. The modes operate in sequence; they do not run simultaneously on the same bus.
 
 **Never drive GPIO42 against a fitted JP9 shunt.** For GPIO-controlled switching, the shunt must be completely removed. The guide's standalone jumper photograph represents the removed shunt, not a link to fit on JP9.
 
