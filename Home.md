@@ -1,5 +1,7 @@
 # IPEM S3-AI
 
+[DMA Computer Setup](https://docs.ditronix.net/projects/ipem-s3-ai/ATM90E36A-DMA-Computer-Setup) — install the tools, download the examples and run the first SPI check.
+
 **IPEM S3-AI** monitors mains voltage, current, power and energy for home, solar and industrial projects, combining an ESP32-S3, CT or Rogowski sensor inputs, Ethernet, Wi-Fi and isolated PoE.
 
 <!-- ditronix-guide-links -->
