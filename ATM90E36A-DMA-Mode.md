@@ -1,6 +1,6 @@
 # ATM90E36A DMA Mode — Basics
 
-[DMA examples and testing](ATM90E36A-DMA-Examples) · [DMA firmware and PC tools](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/DMA) · [Home Assistant / ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
+[DMA examples and testing](ATM90E36A-DMA-Examples) · [DMA firmware and PC tools](https://docs.ditronix.net/code/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/Code/DMA/) · [Home Assistant / ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
 
 ## What is DMA?
 
@@ -60,7 +60,7 @@ These are capabilities of the metering IC or possible host processing, not a cla
 ## Further reading
 
 - [DMA Examples and Testing](ATM90E36A-DMA-Examples)
-- [Canonical S3 DMA firmware, ESPHome variants and PC tools](https://github.com/DitroniX/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/tree/main/Code/DMA)
+- [Canonical S3 DMA firmware, ESPHome variants and PC tools](https://docs.ditronix.net/code/IPEM-S3-AI-ESP32-S3-IoT-Ethernet-Mains-Power-Energy-Monitor/Code/DMA/)
 - [DMA with Home Assistant and ESPHome](https://docs.ditronix.net/projects/home-assistant/DMA-with-IPEM-S3-AI)
 - [Jumper configurations](Jumper-Configurations), [GPIO pin matrix](GPIO-Pin-Matrix), [ATM90E36A registers](ATM90E36A-Registers)
 - [Microchip ATM90E36A datasheet](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-46004-SE-M90E36A-Datasheet.pdf), SPI/DMA interface sections 4.2–4.3
